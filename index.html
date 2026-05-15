@@ -195,7 +195,7 @@
         .search-box {
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 10px;
             background: var(--glass-default);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -220,19 +220,9 @@
             transform: translateY(-1px);
         }
 
-        .search-icon {
-            flex-shrink: 0;
-            color: rgba(255, 255, 255, 0.45);
-            transition: color 400ms ease;
-        }
-
-        .search-box.focused .search-icon {
-            color: var(--accent);
-        }
-
         .engine-select {
             flex-shrink: 0;
-            max-width: 112px;
+            max-width: 118px;
             height: 34px;
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 10px;
@@ -307,6 +297,32 @@
         .clear-btn:hover {
             background: rgba(255, 255, 255, 0.16);
             color: #fff;
+        }
+
+        .search-submit-btn {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            border: 1px solid rgba(108, 142, 224, 0.28);
+            background: rgba(108, 142, 224, 0.78);
+            color: #fff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 160ms ease, background 180ms ease, box-shadow 180ms ease;
+            box-shadow: 0 6px 20px rgba(108, 142, 224, 0.18);
+        }
+
+        .search-submit-btn:hover {
+            background: rgba(139, 168, 243, 0.88);
+            box-shadow: 0 8px 26px rgba(108, 142, 224, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .search-submit-btn:active {
+            transform: scale(0.96);
         }
 
         .group-tabs {
@@ -910,12 +926,18 @@
             }
 
             .engine-select {
-                max-width: 94px;
+                max-width: 92px;
                 font-size: 12px;
             }
 
             .search-box input {
                 font-size: 14px;
+            }
+
+            .search-submit-btn {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
             }
 
             .form-grid {
@@ -963,11 +985,13 @@
         <div class="search-wrapper" id="searchWrapper">
             <div class="search-glow-ring" id="glowRing"></div>
             <div class="search-box" id="searchBox">
-                <i data-lucide="search" class="search-icon" style="width:20px;height:20px;"></i>
                 <select class="engine-select" id="engineSelect" aria-label="选择搜索引擎"></select>
                 <input type="text" id="searchInput" placeholder="搜索或输入网址..." autocomplete="off">
                 <button class="clear-btn" id="clearBtn" aria-label="清除" type="button">
                     <i data-lucide="x" style="width:14px;height:14px;"></i>
+                </button>
+                <button class="search-submit-btn" id="searchSubmitBtn" aria-label="搜索" type="button" title="搜索">
+                    <i data-lucide="search" style="width:18px;height:18px;"></i>
                 </button>
             </div>
         </div>
@@ -1105,6 +1129,7 @@
             const searchBox = document.getElementById('searchBox');
             const searchInput = document.getElementById('searchInput');
             const clearBtn = document.getElementById('clearBtn');
+            const searchSubmitBtn = document.getElementById('searchSubmitBtn');
             const glowRing = document.getElementById('glowRing');
             const blurOverlay = document.getElementById('blurOverlay');
             const blurTint = document.getElementById('blurTint');
@@ -1371,7 +1396,7 @@
                 });
 
                 searchBox.addEventListener('click', function(event) {
-                    if (event.target === clearBtn || clearBtn.contains(event.target) || event.target === engineSelect) return;
+                    if (event.target === clearBtn || clearBtn.contains(event.target) || event.target === engineSelect || event.target === searchSubmitBtn || searchSubmitBtn.contains(event.target)) return;
                     activateSearch();
                     searchInput.focus();
                 });
@@ -1408,6 +1433,12 @@
                     searchInput.focus();
                     particles.length = 0;
                     renderCards();
+                });
+
+                searchSubmitBtn.addEventListener('click', function(event) {
+                    event.stopPropagation();
+                    event.preventDefault();
+                    handleSearchSubmit();
                 });
 
                 engineSelect.addEventListener('change', function() {
