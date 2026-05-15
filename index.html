@@ -1250,6 +1250,7 @@
             let isEditMode = false;
             let draggingSiteId = null;
             let pendingInsertAfterId = null;
+            const cardElementCache = new Map();
             let isFocused = false;
             let particles = [];
             let particleCanvasW = 0;
@@ -1470,47 +1471,43 @@
                     `;
                     return;
                 }
-                cardsGrid.innerHTML = '';
+                const fragment = document.createDocumentFragment();
                 filtered.forEach((site, index) => {
-                    cardsGrid.appendChild(createCard(site, index));
+                    const card = getOrCreateCard(site);
+                    updateCardElement(card, site, index);
+                    fragment.appendChild(card);
                 });
                 if (isEditMode) {
-                    cardsGrid.appendChild(createAddSlot(filtered));
+                    fragment.appendChild(createAddSlot(filtered));
                 }
+                cardsGrid.replaceChildren(fragment);
+                pruneCardElementCache();
                 lucide.createIcons();
             }
 
-            function createCard(site, index) {
+            function getOrCreateCard(site) {
+                if (!cardElementCache.has(site.id)) {
+                    cardElementCache.set(site.id, createCard(site));
+                }
+                return cardElementCache.get(site.id);
+            }
+
+            function createCard(site) {
                 const card = document.createElement('a');
-                card.href = site.url;
                 card.target = '_blank';
                 card.rel = 'noopener noreferrer';
-                card.className = [
-                    'site-card',
-                    site.featured ? 'featured' : '',
-                    site.size === 'wide' ? 'size-wide' : '',
-                    site.id === selectedSiteId ? 'selected' : '',
-                    site.id === draggingSiteId ? 'dragging' : ''
-                ].filter(Boolean).join(' ');
-                card.draggable = isEditMode;
                 card.dataset.siteId = site.id;
-                card.style.animationDelay = (index * 45) + 'ms';
-                card.setAttribute('data-name', site.name.toLowerCase());
-                card.setAttribute('data-domain', site.domain.toLowerCase());
-                card.setAttribute('data-desc', site.desc.toLowerCase());
-                card.setAttribute('data-tags', (site.tags || []).join(' ').toLowerCase());
 
                 const iconWrap = document.createElement('div');
                 iconWrap.className = 'card-icon-wrap';
                 const img = document.createElement('img');
-                img.src = site.icon || 'https://logo.clearbit.com/' + site.domain + '?size=80';
-                img.alt = site.name;
                 img.loading = 'lazy';
                 img.onerror = function() {
+                    const currentSite = findSiteById(card.dataset.siteId) || site;
                     const fallback = document.createElement('div');
                     fallback.className = 'fallback-icon';
-                    fallback.style.background = site.color || '#555';
-                    fallback.textContent = site.name.charAt(0).toUpperCase();
+                    fallback.style.background = currentSite.color || '#555';
+                    fallback.textContent = currentSite.name.charAt(0).toUpperCase();
                     iconWrap.innerHTML = '';
                     iconWrap.appendChild(fallback);
                 };
@@ -1530,24 +1527,17 @@
                 card.appendChild(iconWrap);
                 card.appendChild(textDiv);
 
-                if (site.featured) {
-                    const badge = document.createElement('span');
-                    badge.className = 'featured-badge';
-                    badge.textContent = '常用';
-                    card.appendChild(badge);
-                }
-
                 const customizeBtn = document.createElement('button');
                 customizeBtn.className = 'card-customize-btn';
                 customizeBtn.type = 'button';
-                customizeBtn.title = '自定义 ' + site.name;
-                customizeBtn.setAttribute('aria-label', '自定义 ' + site.name);
                 customizeBtn.innerHTML = '<i data-lucide="sliders-horizontal" style="width:15px;height:15px;"></i>';
                 customizeBtn.addEventListener('click', function(event) {
                     event.preventDefault();
                     event.stopPropagation();
-                    selectSite(site.id);
-                    startEditing(site);
+                    const currentSite = findSiteById(card.dataset.siteId);
+                    if (!currentSite) return;
+                    selectSite(currentSite.id);
+                    startEditing(currentSite);
                     openDrawer();
                 });
                 card.appendChild(customizeBtn);
@@ -1555,7 +1545,7 @@
                 card.addEventListener('click', function(event) {
                     if (isEditMode) {
                         event.preventDefault();
-                        selectSite(site.id);
+                        selectSite(card.dataset.siteId);
                         return;
                     }
                     const iconEl = card.querySelector('.card-icon-wrap');
@@ -1571,19 +1561,98 @@
                     spawnClickRipple(rect.left + rect.width / 2, rect.top + rect.height / 2);
                 });
 
-                if (isEditMode) {
-                    card.addEventListener('dragstart', event => handleCardDragStart(event, site.id));
-                    card.addEventListener('dragover', event => handleCardDragOver(event, site.id));
-                    card.addEventListener('dragenter', event => event.currentTarget.classList.add('drag-over'));
-                    card.addEventListener('dragleave', event => event.currentTarget.classList.remove('drag-over'));
-                    card.addEventListener('drop', event => {
-                        event.preventDefault();
-                        event.currentTarget.classList.remove('drag-over');
-                    });
-                    card.addEventListener('dragend', handleCardDragEnd);
-                }
+                card.addEventListener('dragstart', event => handleCardDragStart(event, card.dataset.siteId));
+                card.addEventListener('dragover', event => handleCardDragOver(event, card.dataset.siteId));
+                card.addEventListener('dragenter', event => event.currentTarget.classList.add('drag-over'));
+                card.addEventListener('dragleave', event => event.currentTarget.classList.remove('drag-over'));
+                card.addEventListener('drop', event => {
+                    event.preventDefault();
+                    event.currentTarget.classList.remove('drag-over');
+                });
+                card.addEventListener('dragend', handleCardDragEnd);
 
                 return card;
+            }
+
+            function updateCardElement(card, site, index) {
+                card.href = site.url;
+                card.className = [
+                    'site-card',
+                    site.featured ? 'featured' : '',
+                    site.size === 'wide' ? 'size-wide' : '',
+                    site.id === selectedSiteId ? 'selected' : '',
+                    site.id === draggingSiteId ? 'dragging' : ''
+                ].filter(Boolean).join(' ');
+                card.draggable = isEditMode;
+                card.dataset.siteId = site.id;
+                card.style.animationDelay = (index * 45) + 'ms';
+                card.setAttribute('data-name', site.name.toLowerCase());
+                card.setAttribute('data-domain', site.domain.toLowerCase());
+                card.setAttribute('data-desc', site.desc.toLowerCase());
+                card.setAttribute('data-tags', (site.tags || []).join(' ').toLowerCase());
+
+                const iconWrap = card.querySelector('.card-icon-wrap');
+                const iconSrc = site.icon || 'https://logo.clearbit.com/' + site.domain + '?size=80';
+                const existingImg = iconWrap.querySelector('img');
+                const failedIconSrc = iconWrap.dataset.iconFailed;
+                if (failedIconSrc === iconSrc) {
+                    let fallback = iconWrap.querySelector('.fallback-icon');
+                    if (!fallback) {
+                        iconWrap.innerHTML = '';
+                        fallback = document.createElement('div');
+                        fallback.className = 'fallback-icon';
+                        iconWrap.appendChild(fallback);
+                    }
+                    fallback.style.background = site.color || '#555';
+                    fallback.textContent = site.name.charAt(0).toUpperCase();
+                } else if (!existingImg || iconWrap.dataset.iconSrc !== iconSrc) {
+                    iconWrap.innerHTML = '';
+                    const img = document.createElement('img');
+                    img.src = iconSrc;
+                    img.alt = site.name;
+                    img.loading = 'lazy';
+                    img.onerror = function() {
+                        iconWrap.dataset.iconFailed = iconSrc;
+                        const fallback = document.createElement('div');
+                        fallback.className = 'fallback-icon';
+                        fallback.style.background = site.color || '#555';
+                        fallback.textContent = site.name.charAt(0).toUpperCase();
+                        iconWrap.innerHTML = '';
+                        iconWrap.appendChild(fallback);
+                    };
+                    iconWrap.appendChild(img);
+                    iconWrap.dataset.iconSrc = iconSrc;
+                    delete iconWrap.dataset.iconFailed;
+                } else {
+                    existingImg.alt = site.name;
+                }
+
+                card.querySelector('.card-name').textContent = site.name;
+                card.querySelector('.card-desc').textContent = site.desc || site.domain;
+                let badge = card.querySelector('.featured-badge');
+                if (site.featured && !badge) {
+                    badge = document.createElement('span');
+                    badge.className = 'featured-badge';
+                    badge.textContent = '常用';
+                    card.insertBefore(badge, card.querySelector('.card-customize-btn'));
+                } else if (!site.featured && badge) {
+                    badge.remove();
+                }
+
+                const customizeBtn = card.querySelector('.card-customize-btn');
+                customizeBtn.title = '自定义 ' + site.name;
+                customizeBtn.setAttribute('aria-label', '自定义 ' + site.name);
+            }
+
+            function pruneCardElementCache() {
+                const liveIds = new Set(state.sites.map(site => site.id));
+                for (const id of cardElementCache.keys()) {
+                    if (!liveIds.has(id)) cardElementCache.delete(id);
+                }
+            }
+
+            function findSiteById(siteId) {
+                return state.sites.find(site => site.id === siteId) || null;
             }
 
             function createAddSlot(filteredSites) {
