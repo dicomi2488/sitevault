@@ -1061,6 +1061,61 @@
             accent-color: var(--accent);
         }
 
+        .toast-stack {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 70;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: min(320px, calc(100vw - 36px));
+            pointer-events: none;
+        }
+
+        .toast {
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 12px;
+            background: rgba(10, 14, 22, 0.94);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+            padding: 12px;
+            overflow: hidden;
+        }
+
+        .toast-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .toast-body {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .toast-progress {
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .toast-progress > span {
+            display: block;
+            height: 100%;
+            width: 0%;
+            border-radius: inherit;
+            background: #6C8EE0;
+            transition: width 180ms ease;
+        }
+
         .actions-row {
             display: flex;
             flex-wrap: wrap;
@@ -1431,6 +1486,7 @@
     <div id="blurOverlay"></div>
     <div id="blurTint"></div>
     <canvas id="particleCanvas"></canvas>
+    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
 
     <div class="topbar">
         <button class="icon-button" id="manageBtn" type="button" aria-label="编辑网站" title="编辑网站">
@@ -1697,6 +1753,7 @@
     <script>
         (function() {
             const STORAGE_KEY = 'lucentHubState:v3';
+            const FIRST_ICON_WARMUP_KEY = 'lucentHubState:v3:firstWarmup';
             const ICON_LOAD_TIMEOUT_MS = 3000;
             const defaultEngines = [
                 { id: 'bing', name: 'Bing', url: 'https://www.bing.com/search?q={query}', icon: 'https://www.bing.com/favicon.ico', builtin: true },
@@ -1827,6 +1884,7 @@
             const clearLocalDataBtn = document.getElementById('clearLocalDataBtn');
             const backupImportInput = document.getElementById('backupImportInput');
             const settingsStatus = document.getElementById('settingsStatus');
+            const toastStack = document.getElementById('toastStack');
             const particleCanvas = document.getElementById('particleCanvas');
             const pCtx = particleCanvas.getContext('2d');
             const hexCanvas = document.getElementById('hexCanvas');
@@ -1844,6 +1902,7 @@
                 renderCards();
                 renderManager();
                 bindEvents();
+                runFirstLaunchIconWarmup();
                 resizeParticleCanvas();
                 resizeHexCanvas();
                 particleLoop();
@@ -2539,6 +2598,7 @@
                 const confirmed = confirm('清除所有本地数据？这会删除本地保存的网站、分组、搜索引擎、设置和备份状态。');
                 if (!confirmed) return;
                 localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem(FIRST_ICON_WARMUP_KEY);
                 state.sites = cloneDefaultSites();
                 state.engines = cloneDefaultEngines();
                 state.selectedEngine = 'bing';
@@ -2652,6 +2712,75 @@
                     serverSites: state.serverSites,
                     settings: state.settings
                 };
+            }
+
+            function runFirstLaunchIconWarmup() {
+                if (localStorage.getItem(FIRST_ICON_WARMUP_KEY)) return;
+                localStorage.setItem(FIRST_ICON_WARMUP_KEY, '1');
+                const warmupSites = state.sites;
+                if (!warmupSites.length) return;
+                const toast = createToast('首次加载', '正在获取全部网站图标');
+                warmupSiteIcons(warmupSites, toast).catch(error => {
+                    console.warn('首次图标获取失败。', error);
+                    updateToast(toast, 1, '全部网站图标获取完成');
+                });
+            }
+
+            async function warmupSiteIcons(sites, toast) {
+                let done = 0;
+                let saved = 0;
+                for (const site of sites) {
+                    const icon = await findReachableSiteIcon(site);
+                    done += 1;
+                    if (icon && site.icon !== icon) {
+                        site.icon = icon;
+                        saved += 1;
+                    }
+                    updateToastProgress(toast, done / sites.length, `${done} / ${sites.length}`);
+                    saveState();
+                }
+                renderCards();
+                renderManager();
+                updateToast(toast, 1, saved ? `已保存 ${saved} 个图标` : '全部网站图标已就绪');
+                window.setTimeout(() => removeToast(toast), 2200);
+            }
+
+            function createToast(title, body) {
+                if (!toastStack) return null;
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.innerHTML = `
+                    <div class="toast-title">
+                        <span>${escapeHtml(title)}</span>
+                        <span class="toast-count">0%</span>
+                    </div>
+                    <div class="toast-body">${escapeHtml(body)}</div>
+                    <div class="toast-progress"><span></span></div>
+                `;
+                toastStack.appendChild(toast);
+                return toast;
+            }
+
+            function updateToast(toast, progress, body) {
+                if (!toast) return;
+                const bodyEl = toast.querySelector('.toast-body');
+                const countEl = toast.querySelector('.toast-count');
+                if (bodyEl && body) bodyEl.textContent = body;
+                if (countEl) countEl.textContent = Math.round(progress * 100) + '%';
+                updateToastProgress(toast, progress);
+            }
+
+            function updateToastProgress(toast, progress, countText = '') {
+                if (!toast) return;
+                const bar = toast.querySelector('.toast-progress > span');
+                const countEl = toast.querySelector('.toast-count');
+                if (bar) bar.style.width = Math.max(0, Math.min(100, Math.round(progress * 100))) + '%';
+                if (countEl && countText) countEl.textContent = countText;
+            }
+
+            function removeToast(toast) {
+                if (!toast) return;
+                toast.remove();
             }
 
             async function handleBackupImport(event) {
