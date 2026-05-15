@@ -27,6 +27,8 @@
             --success: #4ADE80;
             --card-radius: 16px;
             --search-radius: 14px;
+            --cards-per-row: 4;
+            --cards-max-width: 900px;
             --blur-initial: 10px;
             --blur-active: 40px;
             --transition-blur: 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -505,7 +507,7 @@
 
         .group-tabs {
             width: 100%;
-            max-width: 900px;
+            max-width: var(--cards-max-width);
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
@@ -587,11 +589,11 @@
 
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(var(--cards-per-row), 1fr);
             grid-auto-flow: dense;
             gap: 14px;
             width: 100%;
-            max-width: 900px;
+            max-width: var(--cards-max-width);
             padding: 0;
             transition: opacity 500ms ease, filter 500ms ease;
         }
@@ -912,7 +914,7 @@
 
         .drawer-module-tabs {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 8px;
             margin-bottom: 14px;
         }
@@ -1021,6 +1023,41 @@
         .checkbox-row input {
             width: 16px;
             height: 16px;
+            accent-color: var(--accent);
+        }
+
+        .setting-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 12px;
+            align-items: center;
+            min-height: 46px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 9px 10px;
+        }
+
+        .setting-row.full {
+            grid-column: 1 / -1;
+        }
+
+        .setting-row strong {
+            display: block;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        .setting-row span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .setting-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
             accent-color: var(--accent);
         }
 
@@ -1448,6 +1485,10 @@
                 <i data-lucide="search" style="width:14px;height:14px;"></i>
                 搜索
             </button>
+            <button class="drawer-module-tab" type="button" data-module-target="settings">
+                <i data-lucide="settings-2" style="width:14px;height:14px;"></i>
+                设置
+            </button>
         </div>
 
         <section class="panel" id="sitePanel" data-module-panel="site">
@@ -1604,6 +1645,45 @@
             <div class="engine-list" id="engineManagerList"></div>
         </section>
 
+        <section class="panel" id="settingsPanel" data-module-panel="settings" hidden>
+            <div class="panel-title">
+                <h3>导航设置</h3>
+            </div>
+            <div class="form-grid">
+                <label class="setting-row full">
+                    <span>
+                        <strong>自动更新网站</strong>
+                        <span>HTML 内置网站变化时自动合并新增、更新和删除。</span>
+                    </span>
+                    <input id="autoUpdateSites" type="checkbox">
+                </label>
+                <div class="form-field">
+                    <label for="cardsPerRow">每行卡片数</label>
+                    <input id="cardsPerRow" type="number" min="2" max="8" step="1">
+                </div>
+                <div class="form-field">
+                    <label for="cardsMaxWidth">每行宽度 px</label>
+                    <input id="cardsMaxWidth" type="number" min="560" max="1440" step="20">
+                </div>
+            </div>
+            <div class="actions-row">
+                <button class="secondary-button" id="fetchAllIconsBtn" type="button">
+                    <i data-lucide="image" style="width:16px;height:16px;"></i>
+                    获取全部图标
+                </button>
+                <button class="secondary-button" id="exportBackupBtn" type="button">
+                    <i data-lucide="download" style="width:16px;height:16px;"></i>
+                    导出备份
+                </button>
+                <button class="secondary-button" id="importBackupBtn" type="button">
+                    <i data-lucide="upload" style="width:16px;height:16px;"></i>
+                    导入备份
+                </button>
+                <input id="backupImportInput" type="file" accept="application/json,.json" hidden>
+            </div>
+            <p class="status-line" id="settingsStatus"></p>
+        </section>
+
     </aside>
 
     <script>
@@ -1654,6 +1734,11 @@
             ];
 
             const currentServerSites = buildServerSiteSnapshots(defaultSites);
+            const defaultSettings = {
+                autoUpdateSites: true,
+                cardsPerRow: 4,
+                cardsMaxWidth: 900
+            };
             const state = loadState();
             let activeGroup = '全部';
             let editingSiteId = null;
@@ -1700,6 +1785,7 @@
             const sitePanel = document.getElementById('sitePanel');
             const groupPanel = document.getElementById('groupPanel');
             const searchPanel = document.getElementById('searchPanel');
+            const settingsPanel = document.getElementById('settingsPanel');
             const siteForm = document.getElementById('siteForm');
             const siteFormTitle = document.getElementById('siteFormTitle');
             const siteFormStatus = document.getElementById('siteFormStatus');
@@ -1719,6 +1805,14 @@
             const cancelEditBtn = document.getElementById('cancelEditBtn');
             const deleteCurrentBtn = document.getElementById('deleteCurrentBtn');
             const resetDataBtn = document.getElementById('resetDataBtn');
+            const autoUpdateSitesInput = document.getElementById('autoUpdateSites');
+            const cardsPerRowInput = document.getElementById('cardsPerRow');
+            const cardsMaxWidthInput = document.getElementById('cardsMaxWidth');
+            const fetchAllIconsBtn = document.getElementById('fetchAllIconsBtn');
+            const exportBackupBtn = document.getElementById('exportBackupBtn');
+            const importBackupBtn = document.getElementById('importBackupBtn');
+            const backupImportInput = document.getElementById('backupImportInput');
+            const settingsStatus = document.getElementById('settingsStatus');
             const particleCanvas = document.getElementById('particleCanvas');
             const pCtx = particleCanvas.getContext('2d');
             const hexCanvas = document.getElementById('hexCanvas');
@@ -1727,9 +1821,11 @@
             init();
 
             function init() {
+                applyLayoutSettings();
                 renderEngines();
                 setupCustomSelects();
                 showDrawerModule('site');
+                renderSettingsPanel();
                 renderGroups();
                 renderCards();
                 renderManager();
@@ -1756,17 +1852,20 @@
                     engines: fallbackEngines,
                     selectedEngine: 'bing',
                     groupOrder: buildGroupOrder(fallbackSites),
-                    serverSites: cloneServerSiteSnapshots(currentServerSites)
+                    serverSites: cloneServerSiteSnapshots(currentServerSites),
+                    settings: normalizeSettings()
                 };
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (!raw) return fallback;
                     const parsed = JSON.parse(raw);
+                    const settings = normalizeSettings(parsed.settings);
                     const previousServerSites = normalizeServerSiteSnapshots(parsed.serverSites);
                     const baselineSites = previousServerSites.length ? previousServerSites : currentServerSites;
                     const storedSites = Array.isArray(parsed.sites) && parsed.sites.length ? parsed.sites.map(normalizeSite) : fallback.sites;
                     const sitesWithSources = attachDefaultSourceKeys(storedSites, baselineSites);
-                    const sites = mergeServerSiteChanges(sitesWithSources, baselineSites, currentServerSites);
+                    const shouldSyncSites = settings.autoUpdateSites && haveServerSitesChanged(baselineSites, currentServerSites);
+                    const sites = shouldSyncSites ? mergeServerSiteChanges(sitesWithSources, baselineSites, currentServerSites) : sitesWithSources;
                     const engines = normalizeEngines(parsed.engines);
                     const selectedEngine = engines.some(engine => engine.id === parsed.selectedEngine) ? parsed.selectedEngine : 'bing';
                     const nextState = {
@@ -1774,9 +1873,10 @@
                         engines,
                         selectedEngine,
                         groupOrder: normalizeGroupOrder(parsed.groupOrder, sites),
-                        serverSites: cloneServerSiteSnapshots(currentServerSites)
+                        serverSites: cloneServerSiteSnapshots(shouldSyncSites || !previousServerSites.length ? currentServerSites : previousServerSites),
+                        settings
                     };
-                    if (!previousServerSites.length || haveServerSitesChanged(previousServerSites, currentServerSites)) {
+                    if (!previousServerSites.length || shouldSyncSites) {
                         persistStateData(nextState);
                     }
                     return nextState;
@@ -1796,7 +1896,8 @@
                     engines: data.engines,
                     selectedEngine: data.selectedEngine,
                     groupOrder: data.groupOrder,
-                    serverSites: cloneServerSiteSnapshots(data.serverSites || currentServerSites)
+                    serverSites: cloneServerSiteSnapshots(data.serverSites || currentServerSites),
+                    settings: normalizeSettings(data.settings)
                 }));
             }
 
@@ -1924,6 +2025,17 @@
                 return mergedSites;
             }
 
+            function applyServerSiteSync() {
+                const previousServerSites = normalizeServerSiteSnapshots(state.serverSites);
+                const baselineSites = previousServerSites.length ? previousServerSites : currentServerSites;
+                const changed = haveServerSitesChanged(baselineSites, currentServerSites);
+                const sitesWithSources = attachDefaultSourceKeys(state.sites.map(normalizeSite), baselineSites);
+                state.sites = changed ? mergeServerSiteChanges(sitesWithSources, baselineSites, currentServerSites) : sitesWithSources;
+                state.serverSites = cloneServerSiteSnapshots(currentServerSites);
+                state.groupOrder = normalizeGroupOrder(state.groupOrder, state.sites);
+                return changed;
+            }
+
             function haveServerSitesChanged(previousSites, nextSites) {
                 const previousByKey = mapServerSitesByKey(previousSites);
                 const nextByKey = mapServerSitesByKey(nextSites);
@@ -2004,6 +2116,22 @@
 
             function normalizeSize(value) {
                 return value === 'wide' ? 'wide' : 'normal';
+            }
+
+            function normalizeSettings(settings = {}) {
+                const cardsPerRow = clampNumber(settings.cardsPerRow, 2, 8, defaultSettings.cardsPerRow);
+                const cardsMaxWidth = clampNumber(settings.cardsMaxWidth, 560, 1440, defaultSettings.cardsMaxWidth);
+                return {
+                    autoUpdateSites: settings.autoUpdateSites !== false,
+                    cardsPerRow,
+                    cardsMaxWidth
+                };
+            }
+
+            function clampNumber(value, min, max, fallback) {
+                const number = Number(value);
+                if (!Number.isFinite(number)) return fallback;
+                return Math.min(max, Math.max(min, Math.round(number)));
             }
 
             function normalizeTags(value) {
@@ -2274,6 +2402,202 @@
                 if (!parent) return;
                 img.removeAttribute('src');
                 parent.textContent = initial;
+            }
+
+            function applyLayoutSettings() {
+                document.documentElement.style.setProperty('--cards-per-row', String(state.settings.cardsPerRow));
+                document.documentElement.style.setProperty('--cards-max-width', state.settings.cardsMaxWidth + 'px');
+                positionGroupAddButton();
+            }
+
+            function renderSettingsPanel() {
+                autoUpdateSitesInput.checked = state.settings.autoUpdateSites;
+                cardsPerRowInput.value = String(state.settings.cardsPerRow);
+                cardsMaxWidthInput.value = String(state.settings.cardsMaxWidth);
+            }
+
+            function setSettingsStatus(message, isError = false) {
+                settingsStatus.textContent = message;
+                settingsStatus.style.color = isError ? '#FCA5A5' : 'var(--text-muted)';
+            }
+
+            function handleAutoUpdateSettingChange() {
+                state.settings.autoUpdateSites = autoUpdateSitesInput.checked;
+                if (state.settings.autoUpdateSites) {
+                    const changed = applyServerSiteSync();
+                    saveState();
+                    renderGroups();
+                    renderCards();
+                    renderManager();
+                    renderGroupManager();
+                    setSettingsStatus(changed ? '已开启自动更新，并同步了当前 HTML 的网站变化。' : '已开启自动更新，当前没有可同步的网站变化。');
+                    return;
+                }
+                saveState();
+                setSettingsStatus('已关闭自动更新网站。');
+            }
+
+            function handleLayoutSettingChange() {
+                state.settings = normalizeSettings({
+                    ...state.settings,
+                    cardsPerRow: cardsPerRowInput.value,
+                    cardsMaxWidth: cardsMaxWidthInput.value
+                });
+                renderSettingsPanel();
+                applyLayoutSettings();
+                saveState();
+                renderGroups();
+                renderCards();
+                setSettingsStatus('布局设置已保存。');
+            }
+
+            async function fetchAllSiteIcons() {
+                fetchAllIconsBtn.disabled = true;
+                let saved = 0;
+                let failed = 0;
+                try {
+                    for (let index = 0; index < state.sites.length; index += 1) {
+                        const site = state.sites[index];
+                        setSettingsStatus(`正在获取图标：${index + 1} / ${state.sites.length}`);
+                        const icon = await findReachableSiteIcon(site);
+                        if (icon) {
+                            if (site.icon !== icon) saved += 1;
+                            site.icon = icon;
+                        } else {
+                            failed += 1;
+                        }
+                    }
+                    saveState();
+                    renderCards();
+                    renderManager();
+                    setSettingsStatus(`图标获取完成：保存 ${saved} 个，失败 ${failed} 个。`, failed > 0);
+                } finally {
+                    fetchAllIconsBtn.disabled = false;
+                }
+            }
+
+            async function findReachableSiteIcon(site) {
+                const candidates = getSiteIconCandidates(site);
+                for (const iconUrl of candidates) {
+                    if (await canLoadImage(iconUrl)) return iconUrl;
+                }
+                return '';
+            }
+
+            function getSiteIconCandidates(site) {
+                const domain = site.domain || getDomain(site.url);
+                return [...new Set([
+                    normalizeIconUrl(site.icon),
+                    getFaviconUrl(site.url),
+                    domain ? `https://icons.duckduckgo.com/ip3/${domain}.ico` : '',
+                    site.url ? `https://www.google.com/s2/favicons?sz=64&domain_url=${encodeURIComponent(site.url)}` : '',
+                    domain ? `https://logo.clearbit.com/${domain}?size=80` : ''
+                ].filter(Boolean))];
+            }
+
+            function canLoadImage(url) {
+                return new Promise(resolve => {
+                    const img = new Image();
+                    const timer = window.setTimeout(() => {
+                        img.src = '';
+                        resolve(false);
+                    }, ICON_LOAD_TIMEOUT_MS);
+                    img.onload = function() {
+                        window.clearTimeout(timer);
+                        resolve(Boolean(img.naturalWidth));
+                    };
+                    img.onerror = function() {
+                        window.clearTimeout(timer);
+                        resolve(false);
+                    };
+                    img.referrerPolicy = 'no-referrer';
+                    img.src = url;
+                });
+            }
+
+            function exportBackup() {
+                const backup = {
+                    app: 'Lucent Hub',
+                    version: 1,
+                    exportedAt: new Date().toISOString(),
+                    state: createBackupState()
+                };
+                const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'lucent-hub-backup-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json';
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                URL.revokeObjectURL(url);
+                setSettingsStatus('备份已导出。');
+            }
+
+            function createBackupState() {
+                return {
+                    sites: state.sites,
+                    engines: state.engines,
+                    selectedEngine: state.selectedEngine,
+                    groupOrder: state.groupOrder,
+                    serverSites: state.serverSites,
+                    settings: state.settings
+                };
+            }
+
+            async function handleBackupImport(event) {
+                const file = event.target.files && event.target.files[0];
+                if (!file) return;
+                try {
+                    const confirmed = confirm('导入备份会覆盖当前本地配置，继续？');
+                    if (!confirmed) return;
+                    const text = await readFileText(file);
+                    const backup = normalizeBackupData(JSON.parse(text));
+                    Object.assign(state, backup);
+                    applyLayoutSettings();
+                    saveState();
+                    resetForm();
+                    renderEngines();
+                    renderSettingsPanel();
+                    showDrawerModule(activeDrawerModule);
+                    renderGroups();
+                    renderCards();
+                    renderManager();
+                    renderGroupManager();
+                    setSettingsStatus('备份已导入。');
+                } catch (error) {
+                    console.warn('导入备份失败。', error);
+                    setSettingsStatus('备份导入失败，请检查 JSON 文件。', true);
+                } finally {
+                    backupImportInput.value = '';
+                }
+            }
+
+            function readFileText(file) {
+                if (file.text) return file.text();
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(String(reader.result || ''));
+                    reader.onerror = () => reject(reader.error);
+                    reader.readAsText(file);
+                });
+            }
+
+            function normalizeBackupData(data) {
+                const source = data && data.state ? data.state : data;
+                if (!source || !Array.isArray(source.sites)) throw new Error('Invalid backup');
+                const sites = source.sites.map(normalizeSite).filter(site => site.url && site.domain);
+                const nextSites = sites.length ? sites : cloneDefaultSites();
+                const engines = normalizeEngines(source.engines);
+                const serverSites = normalizeServerSiteSnapshots(source.serverSites);
+                return {
+                    sites: nextSites,
+                    engines,
+                    selectedEngine: engines.some(engine => engine.id === source.selectedEngine) ? source.selectedEngine : 'bing',
+                    groupOrder: normalizeGroupOrder(source.groupOrder, nextSites),
+                    serverSites: serverSites.length ? serverSites : cloneServerSiteSnapshots(currentServerSites),
+                    settings: normalizeSettings(source.settings)
+                };
             }
 
             function renderGroups() {
@@ -2938,7 +3262,7 @@
                 }, { passive: true });
 
                 manageBtn.addEventListener('click', () => toggleEditMode());
-                settingsBtn.addEventListener('click', () => openDrawer('site'));
+                settingsBtn.addEventListener('click', () => openDrawer('settings'));
                 closeDrawerBtn.addEventListener('click', closeDrawer);
                 drawerBackdrop.addEventListener('click', closeDrawer);
                 drawerModuleTabs.addEventListener('click', function(event) {
@@ -3008,6 +3332,13 @@
                     setSiteGroupMembership(checkbox.dataset.siteId, editingGroupName, checkbox.checked);
                 });
                 resetDataBtn.addEventListener('click', resetData);
+                autoUpdateSitesInput.addEventListener('change', handleAutoUpdateSettingChange);
+                cardsPerRowInput.addEventListener('change', handleLayoutSettingChange);
+                cardsMaxWidthInput.addEventListener('change', handleLayoutSettingChange);
+                fetchAllIconsBtn.addEventListener('click', fetchAllSiteIcons);
+                exportBackupBtn.addEventListener('click', exportBackup);
+                importBackupBtn.addEventListener('click', () => backupImportInput.click());
+                backupImportInput.addEventListener('change', handleBackupImport);
                 engineForm.addEventListener('submit', handleEngineSubmit);
                 engineManagerList.addEventListener('click', function(event) {
                     const button = event.target.closest('button[data-action="delete-engine"]');
@@ -3072,7 +3403,7 @@
 
             function showDrawerModule(module) {
                 activeDrawerModule = module;
-                [sitePanel, groupPanel, searchPanel].forEach(panel => {
+                [sitePanel, groupPanel, searchPanel, settingsPanel].forEach(panel => {
                     panel.hidden = panel.dataset.modulePanel !== module;
                 });
                 drawerModuleTabs.querySelectorAll('[data-module-target]').forEach(button => {
@@ -3082,6 +3413,7 @@
                 if (module === 'search') syncCustomSelect(defaultEngineSelect);
                 if (module === 'site') renderManager();
                 if (module === 'group') renderGroupManager();
+                if (module === 'settings') renderSettingsPanel();
             }
 
             function showSitePanel() {
@@ -3097,6 +3429,10 @@
                 showDrawerModule('search');
             }
 
+            function showSettingsPanel() {
+                showDrawerModule('settings');
+            }
+
             function handleDrawerModuleSwitch(module) {
                 if (module === 'site') {
                     showSitePanel();
@@ -3109,6 +3445,10 @@
                 }
                 if (module === 'search') {
                     showSearchPanel();
+                    return;
+                }
+                if (module === 'settings') {
+                    showSettingsPanel();
                 }
             }
 
