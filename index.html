@@ -1608,6 +1608,7 @@
     <script>
         (function() {
             const STORAGE_KEY = 'lucentHubState:v3';
+            const ICON_LOAD_TIMEOUT_MS = 3000;
             const defaultEngines = [
                 { id: 'bing', name: 'Bing', url: 'https://www.bing.com/search?q={query}', icon: 'https://www.bing.com/favicon.ico', builtin: true },
                 { id: 'google', name: 'Google', url: 'https://www.google.com/search?q={query}', icon: 'https://www.google.com/favicon.ico', builtin: true },
@@ -1665,6 +1666,7 @@
             let pendingInsertAfterId = null;
             const cardElementCache = new Map();
             const customSelects = new Map();
+            const iconLoadTimers = new WeakMap();
             let isFocused = false;
             let particles = [];
             let particleCanvasW = 0;
@@ -2236,14 +2238,41 @@
             }
 
             function attachIconFallbacks(root) {
+                if (!root) return;
                 root.querySelectorAll('.custom-select-icon img, .engine-icon img').forEach(img => {
+                    const pendingTimer = iconLoadTimers.get(img);
+                    if (pendingTimer) window.clearTimeout(pendingTimer);
                     img.onerror = function() {
-                        const initial = img.closest('[data-initial]')?.dataset.initial || img.closest('.custom-select-icon, .engine-icon')?.dataset.initial || '';
-                        const parent = img.parentElement;
-                        if (!parent) return;
-                        parent.textContent = initial;
+                        fallbackEngineIcon(img);
                     };
+                    img.onload = function() {
+                        clearIconLoadTimer(img);
+                        if (!img.naturalWidth) fallbackEngineIcon(img);
+                    };
+                    if (img.complete) {
+                        if (!img.naturalWidth) fallbackEngineIcon(img);
+                        return;
+                    }
+                    iconLoadTimers.set(img, window.setTimeout(() => {
+                        fallbackEngineIcon(img);
+                    }, ICON_LOAD_TIMEOUT_MS));
                 });
+            }
+
+            function clearIconLoadTimer(img) {
+                const timer = iconLoadTimers.get(img);
+                if (!timer) return;
+                window.clearTimeout(timer);
+                iconLoadTimers.delete(img);
+            }
+
+            function fallbackEngineIcon(img) {
+                clearIconLoadTimer(img);
+                const initial = img.closest('[data-initial]')?.dataset.initial || img.closest('.custom-select-icon, .engine-icon')?.dataset.initial || '';
+                const parent = img.parentElement;
+                if (!parent) return;
+                img.removeAttribute('src');
+                parent.textContent = initial;
             }
 
             function renderGroups() {
