@@ -1360,6 +1360,9 @@
 
     <div class="topbar">
         <button class="icon-button" id="manageBtn" type="button" aria-label="编辑网站" title="编辑网站">
+            <i data-lucide="pencil" style="width:18px;height:18px;"></i>
+        </button>
+        <button class="icon-button" id="settingsBtn" type="button" aria-label="导航管理" title="导航管理">
             <i data-lucide="settings-2" style="width:18px;height:18px;"></i>
         </button>
     </div>
@@ -1650,6 +1653,7 @@
             const drawer = document.getElementById('drawer');
             const drawerBackdrop = document.getElementById('drawerBackdrop');
             const manageBtn = document.getElementById('manageBtn');
+            const settingsBtn = document.getElementById('settingsBtn');
             const closeDrawerBtn = document.getElementById('closeDrawerBtn');
             const drawerModuleTabs = document.getElementById('drawerModuleTabs');
             const sitePanel = document.getElementById('sitePanel');
@@ -2652,6 +2656,7 @@
                 }, { passive: true });
 
                 manageBtn.addEventListener('click', () => toggleEditMode());
+                settingsBtn.addEventListener('click', () => openDrawer('manager'));
                 closeDrawerBtn.addEventListener('click', closeDrawer);
                 drawerBackdrop.addEventListener('click', closeDrawer);
                 drawerModuleTabs.addEventListener('click', function(event) {
@@ -2714,7 +2719,7 @@
                 manageBtn.setAttribute('aria-label', isEditMode ? '退出编辑' : '编辑网站');
                 manageBtn.innerHTML = isEditMode
                     ? '<i data-lucide="check" style="width:18px;height:18px;"></i>'
-                    : '<i data-lucide="settings-2" style="width:18px;height:18px;"></i>';
+                    : '<i data-lucide="pencil" style="width:18px;height:18px;"></i>';
                 renderGroups();
                 renderCards();
                 lucide.createIcons();
