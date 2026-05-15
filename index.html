@@ -286,6 +286,42 @@
             white-space: nowrap;
         }
 
+        .custom-select-value,
+        .custom-select-option-main {
+            min-width: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .custom-select-icon,
+        .engine-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+            background: #1D2636;
+            color: #D8E2F3;
+            flex: 0 0 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .custom-select-icon:empty {
+            display: none;
+        }
+
+        .custom-select-icon img,
+        .engine-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
         .custom-select-button i {
             flex: 0 0 auto;
             color: #9AA7BC;
@@ -344,6 +380,13 @@
             text-align: left;
             font-size: 13px;
             font-weight: 600;
+        }
+
+        .custom-select-option-main span:last-child {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .custom-select-option:hover {
@@ -1062,6 +1105,23 @@
             gap: 6px;
         }
 
+        .engine-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+            max-height: 260px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .engine-list .manager-item-info {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+
         .group-site-list {
             display: flex;
             flex-direction: column;
@@ -1299,10 +1359,6 @@
     <canvas id="particleCanvas"></canvas>
 
     <div class="topbar">
-        <button class="text-button" id="addSiteTopBtn" type="button" title="添加网站">
-            <i data-lucide="plus" style="width:16px;height:16px;"></i>
-            添加
-        </button>
         <button class="icon-button" id="manageBtn" type="button" aria-label="编辑网站" title="编辑网站">
             <i data-lucide="settings-2" style="width:18px;height:18px;"></i>
         </button>
@@ -1469,6 +1525,37 @@
                     恢复默认
                 </button>
             </div>
+            <form id="engineForm" style="margin-top:14px;">
+                <div class="panel-title">
+                    <h3>添加搜索引擎</h3>
+                </div>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="engineName">名称</label>
+                        <input id="engineName" name="name" required maxlength="28" placeholder="Kagi">
+                    </div>
+                    <div class="form-field">
+                        <label for="engineIcon">图标 URL</label>
+                        <input id="engineIcon" name="icon" placeholder="留空自动读取">
+                    </div>
+                    <div class="form-field full">
+                        <label for="engineUrl">搜索 URL</label>
+                        <input id="engineUrl" name="url" required placeholder="https://example.com/search?q={query}">
+                    </div>
+                </div>
+                <div class="actions-row">
+                    <button class="primary-button" type="submit">
+                        <i data-lucide="plus" style="width:16px;height:16px;"></i>
+                        添加引擎
+                    </button>
+                </div>
+                <p class="status-line" id="engineFormStatus"></p>
+            </form>
+
+            <div class="panel-title" style="margin-top:14px;">
+                <h3>搜索引擎列表</h3>
+            </div>
+            <div class="engine-list" id="engineManagerList"></div>
         </section>
 
         <section class="panel" id="managerPanel" data-module-panel="manager" hidden>
@@ -1483,12 +1570,12 @@
         (function() {
             const STORAGE_KEY = 'lucentHubState:v3';
             const defaultEngines = [
-                { id: 'bing', name: 'Bing', url: 'https://www.bing.com/search?q={query}' },
-                { id: 'google', name: 'Google', url: 'https://www.google.com/search?q={query}' },
-                { id: 'baidu', name: '百度', url: 'https://www.baidu.com/s?wd={query}' },
-                { id: 'github', name: 'GitHub', url: 'https://github.com/search?q={query}' },
-                { id: 'mdn', name: 'MDN', url: 'https://developer.mozilla.org/zh-CN/search?q={query}' },
-                { id: 'stackoverflow', name: 'Stack Overflow', url: 'https://stackoverflow.com/search?q={query}' }
+                { id: 'bing', name: 'Bing', url: 'https://www.bing.com/search?q={query}', icon: 'https://www.bing.com/favicon.ico', builtin: true },
+                { id: 'google', name: 'Google', url: 'https://www.google.com/search?q={query}', icon: 'https://www.google.com/favicon.ico', builtin: true },
+                { id: 'baidu', name: '百度', url: 'https://www.baidu.com/s?wd={query}', icon: 'https://www.baidu.com/favicon.ico', builtin: true },
+                { id: 'github', name: 'GitHub', url: 'https://github.com/search?q={query}', icon: 'https://github.com/favicon.ico', builtin: true },
+                { id: 'mdn', name: 'MDN', url: 'https://developer.mozilla.org/zh-CN/search?q={query}', icon: 'https://developer.mozilla.org/favicon-48x48.cbbd161b.png', builtin: true },
+                { id: 'stackoverflow', name: 'Stack Overflow', url: 'https://stackoverflow.com/search?q={query}', icon: 'https://stackoverflow.com/favicon.ico', builtin: true }
             ];
             const defaultSites = [
                 { id: cryptoId(), name: '1Panel.cn', domain: '1panel.cn', url: 'https://1panel.cn/', desc: '国产现代化开源 Linux 面板，容器化部署与运维入口。', tags: ['服务器', '技术', '代理'], featured: true, color: '#1D9BF0' },
@@ -1563,7 +1650,6 @@
             const drawer = document.getElementById('drawer');
             const drawerBackdrop = document.getElementById('drawerBackdrop');
             const manageBtn = document.getElementById('manageBtn');
-            const addSiteTopBtn = document.getElementById('addSiteTopBtn');
             const closeDrawerBtn = document.getElementById('closeDrawerBtn');
             const drawerModuleTabs = document.getElementById('drawerModuleTabs');
             const sitePanel = document.getElementById('sitePanel');
@@ -1580,6 +1666,9 @@
             const groupSiteList = document.getElementById('groupSiteList');
             const cancelGroupEditBtn = document.getElementById('cancelGroupEditBtn');
             const deleteGroupBtn = document.getElementById('deleteGroupBtn');
+            const engineForm = document.getElementById('engineForm');
+            const engineFormStatus = document.getElementById('engineFormStatus');
+            const engineManagerList = document.getElementById('engineManagerList');
             const managerList = document.getElementById('managerList');
             const groupList = document.getElementById('groupList');
             const cancelEditBtn = document.getElementById('cancelEditBtn');
@@ -1616,9 +1705,10 @@
 
             function loadState() {
                 const fallbackSites = cloneDefaultSites();
+                const fallbackEngines = cloneDefaultEngines();
                 const fallback = {
                     sites: fallbackSites,
-                    engines: defaultEngines,
+                    engines: fallbackEngines,
                     selectedEngine: 'bing',
                     groupOrder: buildGroupOrder(fallbackSites)
                 };
@@ -1627,10 +1717,12 @@
                     if (!raw) return fallback;
                     const parsed = JSON.parse(raw);
                     const sites = Array.isArray(parsed.sites) && parsed.sites.length ? parsed.sites.map(normalizeSite) : fallback.sites;
+                    const engines = normalizeEngines(parsed.engines);
+                    const selectedEngine = engines.some(engine => engine.id === parsed.selectedEngine) ? parsed.selectedEngine : 'bing';
                     return {
                         sites,
-                        engines: defaultEngines,
-                        selectedEngine: parsed.selectedEngine || 'bing',
+                        engines,
+                        selectedEngine,
                         groupOrder: normalizeGroupOrder(parsed.groupOrder, sites)
                     };
                 } catch (error) {
@@ -1642,9 +1734,14 @@
             function saveState() {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
                     sites: state.sites,
+                    engines: state.engines,
                     selectedEngine: state.selectedEngine,
                     groupOrder: state.groupOrder
                 }));
+            }
+
+            function cloneDefaultEngines() {
+                return defaultEngines.map(engine => ({ ...engine, builtin: true }));
             }
 
             function cloneDefaultSites() {
@@ -1673,6 +1770,34 @@
                     featured: Boolean(site.featured),
                     size: normalizeSize(site.size || (site.featured ? 'wide' : 'normal')),
                     color: String(site.color || '#6C8EE0').trim()
+                };
+            }
+
+            function normalizeEngines(engines) {
+                const builtins = cloneDefaultEngines();
+                const builtinIds = new Set(builtins.map(engine => engine.id));
+                const customEngines = Array.isArray(engines)
+                    ? engines
+                        .filter(engine => !builtinIds.has(String(engine && engine.id || '').trim()))
+                        .map(engine => normalizeEngine(engine, builtinIds))
+                        .filter(Boolean)
+                    : [];
+                return [...builtins, ...customEngines];
+            }
+
+            function normalizeEngine(engine, reservedIds = new Set()) {
+                const name = String(engine && engine.name || '').trim();
+                const url = normalizeSearchUrl(engine && engine.url);
+                if (!name || !url) return null;
+                const existingId = String(engine.id || '').trim();
+                const id = existingId && !reservedIds.has(existingId) ? existingId : cryptoId();
+                const icon = normalizeIconUrl(engine.icon) || getFaviconUrl(url);
+                return {
+                    id,
+                    name,
+                    url,
+                    icon,
+                    builtin: false
                 };
             }
 
@@ -1720,11 +1845,37 @@
                 return 'https://' + trimmed;
             }
 
+            function normalizeSearchUrl(value) {
+                const normalized = normalizeUrl(value);
+                if (!normalized || !normalized.includes('{query}')) return '';
+                try {
+                    new URL(normalized.replace('{query}', 'test'));
+                    return normalized;
+                } catch {
+                    return '';
+                }
+            }
+
+            function normalizeIconUrl(value) {
+                const trimmed = String(value || '').trim();
+                if (!trimmed) return '';
+                if (/^(https?:\/\/|data:image\/)/i.test(trimmed)) return trimmed;
+                return normalizeUrl(trimmed);
+            }
+
             function getDomain(url) {
                 try {
                     return new URL(normalizeUrl(url)).hostname.replace(/^www\./, '');
                 } catch {
                     return String(url || '').replace(/^https?:\/\//i, '').split('/')[0].replace(/^www\./, '');
+                }
+            }
+
+            function getFaviconUrl(url) {
+                try {
+                    return new URL('/favicon.ico', normalizeUrl(String(url || '').replace('{query}', 'test'))).href;
+                } catch {
+                    return '';
                 }
             }
 
@@ -1748,13 +1899,17 @@
             }
 
             function renderEngines() {
-                const optionsHtml = state.engines.map(engine => `<option value="${escapeHtml(engine.id)}">${escapeHtml(engine.name)}</option>`).join('');
+                if (!state.engines.some(engine => engine.id === state.selectedEngine)) {
+                    state.selectedEngine = state.engines[0] ? state.engines[0].id : 'bing';
+                }
+                const optionsHtml = state.engines.map(engine => `<option value="${escapeHtml(engine.id)}" data-icon="${escapeHtml(engine.icon || '')}" data-initial="${escapeHtml(engine.name.charAt(0).toUpperCase())}">${escapeHtml(engine.name)}</option>`).join('');
                 engineSelect.innerHTML = optionsHtml;
                 defaultEngineSelect.innerHTML = optionsHtml;
                 engineSelect.value = state.selectedEngine;
                 defaultEngineSelect.value = state.selectedEngine;
                 refreshCustomSelect(engineSelect);
                 refreshCustomSelect(defaultEngineSelect);
+                renderEngineManager();
             }
 
             function setupCustomSelects() {
@@ -1771,7 +1926,7 @@
                         button.type = 'button';
                         button.setAttribute('aria-haspopup', 'listbox');
                         button.setAttribute('aria-expanded', 'false');
-                        button.innerHTML = '<span class="custom-select-label"></span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i>';
+                        button.innerHTML = '<span class="custom-select-value"><span class="custom-select-icon"></span><span class="custom-select-label"></span></span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i>';
 
                         const menu = document.createElement('div');
                         menu.className = 'custom-select-menu';
@@ -1808,10 +1963,14 @@
                 if (!wrapper) return;
                 const menu = wrapper.querySelector('.custom-select-menu');
                 menu.innerHTML = [...select.options].map(option => `
-                    <button class="custom-select-option" type="button" role="option" data-value="${escapeHtml(option.value)}">
-                        <span>${escapeHtml(option.textContent)}</span>
+                    <button class="custom-select-option" type="button" role="option" data-value="${escapeHtml(option.value)}" data-icon="${escapeHtml(option.dataset.icon || '')}" data-initial="${escapeHtml(option.dataset.initial || '')}">
+                        <span class="custom-select-option-main">
+                            ${renderSelectIcon(option.dataset.icon || '', option.dataset.initial || '')}
+                            <span>${escapeHtml(option.textContent)}</span>
+                        </span>
                     </button>
                 `).join('');
+                attachIconFallbacks(menu);
                 menu.querySelectorAll('.custom-select-option').forEach(optionButton => {
                     optionButton.addEventListener('click', event => {
                         event.preventDefault();
@@ -1830,6 +1989,7 @@
                 const selectedOption = select.options[select.selectedIndex] || select.options[0];
                 const label = wrapper.querySelector('.custom-select-label');
                 if (label) label.textContent = selectedOption ? selectedOption.textContent : '';
+                setSelectIcon(wrapper.querySelector('.custom-select-icon'), selectedOption ? selectedOption.dataset.icon : '', selectedOption ? selectedOption.dataset.initial : '');
                 wrapper.querySelectorAll('.custom-select-option').forEach(optionButton => {
                     const isSelected = optionButton.dataset.value === select.value;
                     optionButton.classList.toggle('selected', isSelected);
@@ -1858,6 +2018,34 @@
                     if (button) button.setAttribute('aria-expanded', 'false');
                 });
                 searchWrapper.classList.toggle('select-menu-open', searchSelectOpen);
+            }
+
+            function renderSelectIcon(icon, initial) {
+                if (icon) {
+                    return `<span class="custom-select-icon"><img src="${escapeHtml(icon)}" alt=""></span>`;
+                }
+                if (initial) {
+                    return `<span class="custom-select-icon">${escapeHtml(initial)}</span>`;
+                }
+                return '';
+            }
+
+            function setSelectIcon(container, icon, initial) {
+                if (!container) return;
+                container.dataset.initial = initial || '';
+                container.innerHTML = renderSelectIcon(icon || '', initial || '').replace(/^<span class="custom-select-icon">|<\/span>$/g, '');
+                attachIconFallbacks(container);
+            }
+
+            function attachIconFallbacks(root) {
+                root.querySelectorAll('.custom-select-icon img, .engine-icon img').forEach(img => {
+                    img.onerror = function() {
+                        const initial = img.closest('[data-initial]')?.dataset.initial || img.closest('.custom-select-icon, .engine-icon')?.dataset.initial || '';
+                        const parent = img.parentElement;
+                        if (!parent) return;
+                        parent.textContent = initial;
+                    };
+                });
             }
 
             function renderGroups() {
@@ -2245,7 +2433,7 @@
 
             function renderManager() {
                 if (!state.sites.length) {
-                    managerList.innerHTML = '<div class="empty-state"><strong>暂无网站</strong><span>用上方表单添加你的第一个入口。</span></div>';
+                    managerList.innerHTML = '<div class="empty-state"><strong>暂无网站</strong><span>切到网站模块添加你的第一个入口。</span></div>';
                     return;
                 }
                 managerList.innerHTML = getOrderedSites().map(site => `
@@ -2264,6 +2452,32 @@
                         </div>
                     </div>
                 `).join('');
+                lucide.createIcons();
+            }
+
+            function renderEngineManager() {
+                if (!engineManagerList) return;
+                engineManagerList.innerHTML = state.engines.map(engine => {
+                    const initial = engine.name.charAt(0).toUpperCase();
+                    const deleteButton = engine.builtin ? '' : `
+                        <button class="mini-button danger" type="button" data-action="delete-engine" data-engine-id="${escapeHtml(engine.id)}" title="删除 ${escapeHtml(engine.name)}">
+                            <i data-lucide="trash-2" style="width:15px;height:15px;"></i>
+                        </button>
+                    `;
+                    return `
+                        <div class="manager-item" data-engine-id="${escapeHtml(engine.id)}" data-initial="${escapeHtml(initial)}">
+                            <div class="manager-item-info">
+                                <span class="engine-icon" data-initial="${escapeHtml(initial)}">${engine.icon ? `<img src="${escapeHtml(engine.icon)}" alt="">` : escapeHtml(initial)}</span>
+                                <span>
+                                    <strong>${escapeHtml(engine.name)}${engine.builtin ? ' · 默认' : ''}</strong>
+                                    <span>${escapeHtml(engine.url)}</span>
+                                </span>
+                            </div>
+                            <div class="manager-item-actions">${deleteButton}</div>
+                        </div>
+                    `;
+                }).join('');
+                attachIconFallbacks(engineManagerList);
                 lucide.createIcons();
             }
 
@@ -2438,11 +2652,6 @@
                 }, { passive: true });
 
                 manageBtn.addEventListener('click', () => toggleEditMode());
-                addSiteTopBtn.addEventListener('click', function() {
-                    prepareAddSite(null);
-                    openDrawer();
-                    setTimeout(() => document.getElementById('siteName').focus(), 120);
-                });
                 closeDrawerBtn.addEventListener('click', closeDrawer);
                 drawerBackdrop.addEventListener('click', closeDrawer);
                 drawerModuleTabs.addEventListener('click', function(event) {
@@ -2473,6 +2682,12 @@
                     setSiteGroupMembership(checkbox.dataset.siteId, editingGroupName, checkbox.checked);
                 });
                 resetDataBtn.addEventListener('click', resetData);
+                engineForm.addEventListener('submit', handleEngineSubmit);
+                engineManagerList.addEventListener('click', function(event) {
+                    const button = event.target.closest('button[data-action="delete-engine"]');
+                    if (!button) return;
+                    deleteEngine(button.dataset.engineId);
+                });
                 siteForm.addEventListener('submit', handleSiteSubmit);
 
                 managerList.addEventListener('click', function(event) {
@@ -2759,6 +2974,53 @@
                 groupFormStatus.style.color = isError ? '#FCA5A5' : 'var(--text-muted)';
             }
 
+            function handleEngineSubmit(event) {
+                event.preventDefault();
+                const data = new FormData(engineForm);
+                const name = String(data.get('name') || '').trim();
+                const url = normalizeSearchUrl(data.get('url'));
+                if (!name || !url) {
+                    setEngineStatus('请输入名称，并确保搜索 URL 包含 {query}。', true);
+                    return;
+                }
+                if (state.engines.some(engine => engine.name.toLowerCase() === name.toLowerCase())) {
+                    setEngineStatus('这个搜索引擎名称已经存在。', true);
+                    return;
+                }
+                const engine = {
+                    id: cryptoId(),
+                    name,
+                    url,
+                    icon: normalizeIconUrl(data.get('icon')) || getFaviconUrl(url),
+                    builtin: false
+                };
+                state.engines.push(engine);
+                state.selectedEngine = engine.id;
+                saveState();
+                engineForm.reset();
+                setEngineStatus('搜索引擎已添加。');
+                renderEngines();
+            }
+
+            function deleteEngine(engineId) {
+                const engine = state.engines.find(item => item.id === engineId);
+                if (!engine || engine.builtin) return;
+                const confirmed = confirm('删除搜索引擎「' + engine.name + '」？');
+                if (!confirmed) return;
+                state.engines = state.engines.filter(item => item.id !== engineId);
+                if (state.selectedEngine === engineId) {
+                    state.selectedEngine = state.engines[0] ? state.engines[0].id : 'bing';
+                }
+                saveState();
+                setEngineStatus('搜索引擎已删除。');
+                renderEngines();
+            }
+
+            function setEngineStatus(message, isError = false) {
+                engineFormStatus.textContent = message;
+                engineFormStatus.style.color = isError ? '#FCA5A5' : 'var(--text-muted)';
+            }
+
             function activateSearch() {
                 if (isFocused) return;
                 isFocused = true;
@@ -2911,9 +3173,10 @@
             }
 
             function resetData() {
-                const confirmed = confirm('恢复默认数据会清除你当前保存的网站配置，继续？');
+                const confirmed = confirm('恢复默认数据会清除你当前保存的网站和搜索引擎配置，继续？');
                 if (!confirmed) return;
                 state.sites = cloneDefaultSites();
+                state.engines = cloneDefaultEngines();
                 state.groupOrder = buildGroupOrder(state.sites);
                 state.selectedEngine = 'bing';
                 activeGroup = '全部';
