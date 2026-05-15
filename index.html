@@ -381,6 +381,7 @@
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
+            grid-auto-flow: dense;
             gap: 14px;
             width: 100%;
             max-width: 900px;
@@ -1886,10 +1887,8 @@
                             return;
                         }
                         site.tags = tags.filter(tag => tag !== group);
-                        if (activeGroup === group) activeGroup = '全部';
                     } else {
                         site.tags = [...tags, group];
-                        activeGroup = group;
                     }
                     site.group = site.tags[0];
                 }
