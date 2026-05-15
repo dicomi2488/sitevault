@@ -394,6 +394,9 @@
         .group-add-btn {
             width: 34px;
             min-height: 34px;
+            position: absolute;
+            top: 0;
+            left: calc(100% + 8px);
             border: 1px dashed rgba(180, 198, 231, 0.30);
             border-radius: 10px;
             background: rgba(245, 247, 250, 0.05);
@@ -949,6 +952,11 @@
             width: 16px;
             height: 16px;
             accent-color: var(--accent);
+        }
+
+        .group-site-row.all {
+            border-style: dashed;
+            background: rgba(108, 142, 224, 0.10);
         }
 
         .group-site-row strong {
@@ -1598,6 +1606,19 @@
                 `).join('') + addGroupButton;
                 groupList.innerHTML = groups.filter(group => group !== '全部' && group !== '常用').map(group => `<option value="${escapeHtml(group)}"></option>`).join('');
                 lucide.createIcons();
+                positionGroupAddButton();
+            }
+
+            function positionGroupAddButton() {
+                const addButton = groupTabs.querySelector('.group-add-btn');
+                if (!addButton) return;
+                const managedTabs = [...groupTabs.querySelectorAll('.group-tab[data-group]')].filter(tab => isManagedGroup(tab.dataset.group));
+                const anchor = managedTabs[managedTabs.length - 1] || groupTabs.querySelector('.group-tab[data-group]');
+                if (!anchor) return;
+                const groupRect = groupTabs.getBoundingClientRect();
+                const anchorRect = anchor.getBoundingClientRect();
+                addButton.style.left = Math.round(anchorRect.right - groupRect.left + 8) + 'px';
+                addButton.style.top = Math.round(anchorRect.top - groupRect.top) + 'px';
             }
 
             function getGroupTabClasses(group, selectedSite) {
@@ -1979,6 +2000,7 @@
                 window.addEventListener('resize', () => {
                     resizeParticleCanvas();
                     resizeHexCanvas();
+                    positionGroupAddButton();
                 });
 
                 searchBox.addEventListener('click', function(event) {
@@ -2162,6 +2184,11 @@
                     if (editingGroupName) deleteGroup(editingGroupName);
                 });
                 groupSiteList.addEventListener('change', function(event) {
+                    const allCheckbox = event.target.closest('input[data-action="toggle-group-all"]');
+                    if (allCheckbox && editingGroupName) {
+                        setAllSiteGroupMembership(editingGroupName, allCheckbox.checked);
+                        return;
+                    }
                     const checkbox = event.target.closest('input[data-site-id]');
                     if (!checkbox || !editingGroupName) return;
                     setSiteGroupMembership(checkbox.dataset.siteId, editingGroupName, checkbox.checked);
@@ -2343,15 +2370,31 @@
                     groupSiteList.innerHTML = '<div class="empty-state"><strong>保存分组后管理网站</strong><span>添加分组名后，可以批量勾选网站归属。</span></div>';
                     return;
                 }
-                groupSiteList.innerHTML = state.sites.map(site => `
+                if (!state.sites.length) {
+                    groupSiteList.innerHTML = '<div class="empty-state"><strong>暂无网站</strong><span>添加网站后可以批量管理分组归属。</span></div>';
+                    return;
+                }
+                const selectedCount = state.sites.filter(site => isSiteInGroup(site, group)).length;
+                const allSelected = selectedCount === state.sites.length;
+                groupSiteList.innerHTML = `
+                    <label class="group-site-row all">
+                        <input type="checkbox" data-action="toggle-group-all" ${allSelected ? 'checked' : ''}>
+                        <span>
+                            <strong>全选</strong>
+                            <span>${selectedCount} / ${state.sites.length} 个网站已在该分组</span>
+                        </span>
+                    </label>
+                ` + state.sites.map(site => `
                     <label class="group-site-row">
-                        <input type="checkbox" data-site-id="${escapeHtml(site.id)}" ${site.tags.includes(group) ? 'checked' : ''}>
+                        <input type="checkbox" data-site-id="${escapeHtml(site.id)}" ${isSiteInGroup(site, group) ? 'checked' : ''}>
                         <span>
                             <strong>${escapeHtml(site.name)}</strong>
                             <span>${escapeHtml(site.domain)}</span>
                         </span>
                     </label>
                 `).join('');
+                const allCheckbox = groupSiteList.querySelector('input[data-action="toggle-group-all"]');
+                if (allCheckbox) allCheckbox.indeterminate = selectedCount > 0 && !allSelected;
             }
 
             function setSiteGroupMembership(siteId, group, checked) {
@@ -2367,6 +2410,26 @@
                     ensureGroups(site.tags);
                 }
                 site.group = site.tags[0];
+                saveState();
+                renderGroups();
+                renderCards();
+                renderManager();
+                renderGroupSiteList(group);
+            }
+
+            function setAllSiteGroupMembership(group, checked) {
+                if (!isManagedGroup(group)) return;
+                state.sites.forEach(site => {
+                    const tags = normalizeTags(site.tags || site.group || '未分组');
+                    if (checked) {
+                        site.tags = tags.includes(group) ? tags : [...tags, group];
+                    } else {
+                        const nextTags = tags.filter(tag => tag !== group);
+                        site.tags = nextTags.length ? nextTags : ['未分组'];
+                    }
+                    site.group = site.tags[0];
+                });
+                ensureGroups([group]);
                 saveState();
                 renderGroups();
                 renderCards();
