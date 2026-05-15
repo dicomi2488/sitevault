@@ -166,6 +166,13 @@
             transform: scale(0.97);
         }
 
+        .icon-button.active,
+        .text-button.active {
+            background: rgba(108, 142, 224, 0.22);
+            border-color: rgba(108, 142, 224, 0.45);
+            color: #fff;
+        }
+
         .search-wrapper {
             position: relative;
             width: 100%;
@@ -361,6 +368,16 @@
             color: var(--text-primary);
         }
 
+        .group-tab.linked {
+            background: rgba(74, 222, 128, 0.12);
+            border-color: rgba(74, 222, 128, 0.36);
+            color: #D1FAE5;
+        }
+
+        .group-tab.linked.active {
+            box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.18), 0 0 18px rgba(74, 222, 128, 0.12);
+        }
+
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -409,8 +426,32 @@
             transition: transform 120ms ease;
         }
 
-        .site-card.featured {
+        .site-card.size-wide {
             grid-column: span 2;
+        }
+
+        .site-card.selected {
+            border-color: rgba(74, 222, 128, 0.42);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(74, 222, 128, 0.12), 0 10px 30px rgba(0, 0, 0, 0.34);
+        }
+
+        body.edit-mode .site-card {
+            cursor: grab;
+            padding-bottom: 38px;
+        }
+
+        body.edit-mode .site-card:active {
+            cursor: grabbing;
+        }
+
+        .site-card.dragging {
+            opacity: 0.45;
+            transform: scale(0.98);
+        }
+
+        .site-card.drag-over {
+            border-color: rgba(108, 142, 224, 0.55);
+            box-shadow: 0 0 0 2px rgba(108, 142, 224, 0.18), 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
         .card-icon-wrap {
@@ -481,28 +522,28 @@
             opacity: 0.8;
         }
 
-        .site-card.featured .card-icon-wrap {
+        .site-card.size-wide .card-icon-wrap {
             width: 48px;
             height: 48px;
             border-radius: 12px;
         }
 
-        .site-card.featured .card-icon-wrap img {
+        .site-card.size-wide .card-icon-wrap img {
             width: 34px;
             height: 34px;
         }
 
-        .site-card.featured .fallback-icon {
+        .site-card.size-wide .fallback-icon {
             width: 34px;
             height: 34px;
             font-size: 17px;
         }
 
-        .site-card.featured .card-name {
+        .site-card.size-wide .card-name {
             font-size: 15px;
         }
 
-        .site-card.featured .card-desc {
+        .site-card.size-wide .card-desc {
             font-size: 12px;
         }
 
@@ -515,6 +556,61 @@
             border-radius: 999px;
             white-space: nowrap;
             flex-shrink: 0;
+        }
+
+        .card-customize-btn {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(10, 14, 22, 0.78);
+            color: rgba(255, 255, 255, 0.86);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            transition: background 160ms ease, transform 160ms ease, border-color 160ms ease;
+        }
+
+        .card-customize-btn:hover {
+            background: rgba(108, 142, 224, 0.24);
+            border-color: rgba(108, 142, 224, 0.42);
+            transform: translateY(-1px);
+        }
+
+        body.edit-mode .card-customize-btn {
+            display: inline-flex;
+        }
+
+        .add-slot {
+            min-height: 74px;
+            border: 1px dashed rgba(180, 198, 231, 0.38);
+            border-radius: var(--card-radius);
+            background: rgba(245, 247, 250, 0.035);
+            color: var(--text-secondary);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            cursor: pointer;
+            transition: background 180ms ease, border-color 180ms ease, transform 160ms ease;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        body.edit-mode .add-slot {
+            display: inline-flex;
+        }
+
+        .add-slot:hover,
+        .add-slot.drag-over {
+            background: rgba(108, 142, 224, 0.11);
+            border-color: rgba(108, 142, 224, 0.55);
+            transform: translateY(-1px);
         }
 
         .empty-state {
@@ -865,7 +961,7 @@
                 max-width: 100%;
             }
 
-            .site-card.featured {
+            .site-card.size-wide {
                 grid-column: span 2;
             }
 
@@ -899,19 +995,19 @@
                 font-size: 10px;
             }
 
-            .site-card.featured .card-icon-wrap {
+            .site-card.size-wide .card-icon-wrap {
                 width: 38px;
                 height: 38px;
                 border-radius: 10px;
             }
 
-            .site-card.featured .card-icon-wrap img,
-            .site-card.featured .fallback-icon {
+            .site-card.size-wide .card-icon-wrap img,
+            .site-card.size-wide .fallback-icon {
                 width: 26px;
                 height: 26px;
             }
 
-            .site-card.featured .card-name {
+            .site-card.size-wide .card-name {
                 font-size: 13px;
             }
 
@@ -951,7 +1047,7 @@
                 gap: 9px;
             }
 
-            .site-card.featured {
+            .site-card.size-wide {
                 grid-column: span 1;
             }
 
@@ -976,7 +1072,7 @@
             <i data-lucide="plus" style="width:16px;height:16px;"></i>
             添加
         </button>
-        <button class="icon-button" id="manageBtn" type="button" aria-label="管理网站" title="管理网站">
+        <button class="icon-button" id="manageBtn" type="button" aria-label="编辑网站" title="编辑网站">
             <i data-lucide="settings-2" style="width:18px;height:18px;"></i>
         </button>
     </div>
@@ -1035,9 +1131,20 @@
                         <label for="siteDesc">描述</label>
                         <input id="siteDesc" name="desc" maxlength="64" placeholder="代码托管与协作平台">
                     </div>
+                    <div class="form-field full">
+                        <label for="siteIcon">图标 URL</label>
+                        <input id="siteIcon" name="icon" placeholder="留空时自动读取网站图标">
+                    </div>
                     <div class="form-field">
                         <label for="siteColor">颜色</label>
                         <input id="siteColor" name="color" placeholder="#6C8EE0" maxlength="16">
+                    </div>
+                    <div class="form-field">
+                        <label for="siteSize">卡片大小</label>
+                        <select id="siteSize" name="size">
+                            <option value="normal">标准</option>
+                            <option value="wide">宽卡片</option>
+                        </select>
                     </div>
                     <label class="checkbox-row">
                         <input id="siteFeatured" name="featured" type="checkbox">
@@ -1052,6 +1159,10 @@
                     <button class="secondary-button" id="cancelEditBtn" type="button">
                         <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i>
                         取消编辑
+                    </button>
+                    <button class="danger-button" id="deleteCurrentBtn" type="button" hidden>
+                        <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+                        删除
                     </button>
                 </div>
                 <p class="status-line" id="siteFormStatus"></p>
@@ -1133,6 +1244,10 @@
             const state = loadState();
             let activeGroup = '全部';
             let editingSiteId = null;
+            let selectedSiteId = null;
+            let isEditMode = false;
+            let draggingSiteId = null;
+            let pendingInsertAfterId = null;
             let isFocused = false;
             let particles = [];
             let particleCanvasW = 0;
@@ -1167,6 +1282,7 @@
             const managerList = document.getElementById('managerList');
             const groupList = document.getElementById('groupList');
             const cancelEditBtn = document.getElementById('cancelEditBtn');
+            const deleteCurrentBtn = document.getElementById('deleteCurrentBtn');
             const resetDataBtn = document.getElementById('resetDataBtn');
             const particleCanvas = document.getElementById('particleCanvas');
             const pCtx = particleCanvas.getContext('2d');
@@ -1228,7 +1344,8 @@
                     ...site,
                     id: cryptoId(),
                     tags: [...site.tags],
-                    group: site.tags[0]
+                    group: site.tags[0],
+                    size: site.size || (site.featured ? 'wide' : 'normal')
                 }));
             }
 
@@ -1242,11 +1359,17 @@
                     domain,
                     url,
                     desc: String(site.desc || '').trim(),
+                    icon: String(site.icon || '').trim(),
                     tags,
                     group: tags[0],
                     featured: Boolean(site.featured),
+                    size: normalizeSize(site.size || (site.featured ? 'wide' : 'normal')),
                     color: String(site.color || '#6C8EE0').trim()
                 };
+            }
+
+            function normalizeSize(value) {
+                return value === 'wide' ? 'wide' : 'normal';
             }
 
             function normalizeTags(value) {
@@ -1288,20 +1411,7 @@
             }
 
             function getOrderedSites() {
-                const hour = new Date().getHours();
-                const scored = state.sites.map((site, index) => {
-                    let score = index;
-                    if (site.featured) score -= 1000;
-                    if (hour >= 6 && hour < 12 && hasAnyTag(site, ['技术', '资源', '服务器'])) score -= 30;
-                    if (hour >= 12 && hour < 18 && hasAnyTag(site, ['技术', '论坛', '代理'])) score -= 30;
-                    if (hour >= 18 && hour < 23 && hasAnyTag(site, ['资源', '论坛', '云盘'])) score -= 30;
-                    return { site, score };
-                });
-                return scored.sort((a, b) => a.score - b.score).map(item => item.site);
-            }
-
-            function hasAnyTag(site, tags) {
-                return tags.some(tag => (site.tags || []).includes(tag));
+                return state.sites;
             }
 
             function renderEngines() {
@@ -1315,8 +1425,9 @@
             function renderGroups() {
                 const groups = getGroups();
                 if (!groups.includes(activeGroup)) activeGroup = '全部';
+                const selectedSite = getSelectedSite();
                 groupTabs.innerHTML = groups.map(group => `
-                    <button class="group-tab ${group === activeGroup ? 'active' : ''}" type="button" data-group="${escapeHtml(group)}">
+                    <button class="group-tab ${getGroupTabClasses(group, selectedSite)}" type="button" data-group="${escapeHtml(group)}">
                         ${group === '常用' ? '<i data-lucide="star" style="width:14px;height:14px;"></i>' : ''}
                         <span>${escapeHtml(formatGroupLabel(group))}</span>
                     </button>
@@ -1325,13 +1436,30 @@
                 lucide.createIcons();
             }
 
+            function getGroupTabClasses(group, selectedSite) {
+                const classes = ['group-tab'];
+                if (group === activeGroup) classes.push('active');
+                if (isEditMode && selectedSite && isSiteInGroup(selectedSite, group)) classes.push('linked');
+                return classes.join(' ');
+            }
+
+            function isSiteInGroup(site, group) {
+                if (group === '常用') return site.featured;
+                if (group === '全部') return false;
+                return (site.tags || []).includes(group);
+            }
+
             function formatGroupLabel(group) {
                 return group === '全部' || group === '常用' ? group : '#' + group;
             }
 
+            function getSelectedSite() {
+                return state.sites.find(site => site.id === selectedSiteId) || null;
+            }
+
             function renderCards() {
                 const filtered = getFilteredSites();
-                if (!filtered.length) {
+                if (!filtered.length && !isEditMode) {
                     cardsGrid.innerHTML = `
                         <div class="empty-state">
                             <strong>没有匹配的网站</strong>
@@ -1344,6 +1472,9 @@
                 filtered.forEach((site, index) => {
                     cardsGrid.appendChild(createCard(site, index));
                 });
+                if (isEditMode) {
+                    cardsGrid.appendChild(createAddSlot(filtered));
+                }
                 lucide.createIcons();
             }
 
@@ -1352,7 +1483,15 @@
                 card.href = site.url;
                 card.target = '_blank';
                 card.rel = 'noopener noreferrer';
-                card.className = 'site-card' + (site.featured ? ' featured' : '');
+                card.className = [
+                    'site-card',
+                    site.featured ? 'featured' : '',
+                    site.size === 'wide' ? 'size-wide' : '',
+                    site.id === selectedSiteId ? 'selected' : '',
+                    site.id === draggingSiteId ? 'dragging' : ''
+                ].filter(Boolean).join(' ');
+                card.draggable = isEditMode;
+                card.dataset.siteId = site.id;
                 card.style.animationDelay = (index * 45) + 'ms';
                 card.setAttribute('data-name', site.name.toLowerCase());
                 card.setAttribute('data-domain', site.domain.toLowerCase());
@@ -1362,7 +1501,7 @@
                 const iconWrap = document.createElement('div');
                 iconWrap.className = 'card-icon-wrap';
                 const img = document.createElement('img');
-                img.src = 'https://logo.clearbit.com/' + site.domain + '?size=80';
+                img.src = site.icon || 'https://logo.clearbit.com/' + site.domain + '?size=80';
                 img.alt = site.name;
                 img.loading = 'lazy';
                 img.onerror = function() {
@@ -1396,7 +1535,27 @@
                     card.appendChild(badge);
                 }
 
-                card.addEventListener('click', function() {
+                const customizeBtn = document.createElement('button');
+                customizeBtn.className = 'card-customize-btn';
+                customizeBtn.type = 'button';
+                customizeBtn.title = '自定义 ' + site.name;
+                customizeBtn.setAttribute('aria-label', '自定义 ' + site.name);
+                customizeBtn.innerHTML = '<i data-lucide="sliders-horizontal" style="width:15px;height:15px;"></i>';
+                customizeBtn.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    selectSite(site.id);
+                    startEditing(site);
+                    openDrawer();
+                });
+                card.appendChild(customizeBtn);
+
+                card.addEventListener('click', function(event) {
+                    if (isEditMode) {
+                        event.preventDefault();
+                        selectSite(site.id);
+                        return;
+                    }
                     const iconEl = card.querySelector('.card-icon-wrap');
                     if (iconEl) {
                         iconEl.style.transform = 'scale(1.15)';
@@ -1410,7 +1569,108 @@
                     spawnClickRipple(rect.left + rect.width / 2, rect.top + rect.height / 2);
                 });
 
+                if (isEditMode) {
+                    card.addEventListener('dragstart', event => handleCardDragStart(event, site.id));
+                    card.addEventListener('dragover', event => handleCardDragOver(event, site.id));
+                    card.addEventListener('dragenter', event => event.currentTarget.classList.add('drag-over'));
+                    card.addEventListener('dragleave', event => event.currentTarget.classList.remove('drag-over'));
+                    card.addEventListener('drop', event => {
+                        event.preventDefault();
+                        event.currentTarget.classList.remove('drag-over');
+                    });
+                    card.addEventListener('dragend', handleCardDragEnd);
+                }
+
                 return card;
+            }
+
+            function createAddSlot(filteredSites) {
+                const slot = document.createElement('button');
+                slot.className = 'add-slot';
+                slot.type = 'button';
+                slot.dataset.afterId = filteredSites.length ? filteredSites[filteredSites.length - 1].id : '';
+                slot.innerHTML = '<i data-lucide="plus" style="width:17px;height:17px;"></i><span>添加网站</span>';
+                slot.addEventListener('click', function() {
+                    prepareAddSite(slot.dataset.afterId || null);
+                    openDrawer();
+                    setTimeout(() => document.getElementById('siteName').focus(), 120);
+                });
+                slot.addEventListener('dragover', function(event) {
+                    event.preventDefault();
+                    slot.classList.add('drag-over');
+                    moveDraggedSiteAfter(slot.dataset.afterId || null);
+                });
+                slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+                slot.addEventListener('drop', function(event) {
+                    event.preventDefault();
+                    slot.classList.remove('drag-over');
+                });
+                return slot;
+            }
+
+            function selectSite(siteId) {
+                selectedSiteId = siteId;
+                const site = getSelectedSite();
+                if (site && activeGroup !== '全部' && activeGroup !== '常用' && !(site.tags || []).includes(activeGroup)) {
+                    activeGroup = site.tags[0] || '全部';
+                }
+                renderGroups();
+                renderCards();
+            }
+
+            function handleCardDragStart(event, siteId) {
+                draggingSiteId = siteId;
+                selectedSiteId = siteId;
+                event.dataTransfer.effectAllowed = 'move';
+                event.dataTransfer.setData('text/plain', siteId);
+                renderGroups();
+                setTimeout(() => {
+                    const card = [...cardsGrid.querySelectorAll('[data-site-id]')].find(element => element.dataset.siteId === siteId);
+                    if (card) card.classList.add('dragging');
+                }, 0);
+            }
+
+            function handleCardDragOver(event, targetSiteId) {
+                event.preventDefault();
+                if (!draggingSiteId || draggingSiteId === targetSiteId) return;
+                event.dataTransfer.dropEffect = 'move';
+                moveDraggedSiteBefore(targetSiteId);
+            }
+
+            function handleCardDragEnd() {
+                if (!draggingSiteId) return;
+                draggingSiteId = null;
+                saveState();
+                renderGroups();
+                renderCards();
+                renderManager();
+            }
+
+            function moveDraggedSiteBefore(targetSiteId) {
+                if (!draggingSiteId || draggingSiteId === targetSiteId) return;
+                const fromIndex = state.sites.findIndex(site => site.id === draggingSiteId);
+                const targetIndex = state.sites.findIndex(site => site.id === targetSiteId);
+                if (fromIndex < 0 || targetIndex < 0) return;
+                const [moved] = state.sites.splice(fromIndex, 1);
+                const insertIndex = state.sites.findIndex(site => site.id === targetSiteId);
+                state.sites.splice(insertIndex, 0, moved);
+                saveState();
+                renderCards();
+            }
+
+            function moveDraggedSiteAfter(afterSiteId) {
+                if (!draggingSiteId) return;
+                const fromIndex = state.sites.findIndex(site => site.id === draggingSiteId);
+                if (fromIndex < 0) return;
+                const [moved] = state.sites.splice(fromIndex, 1);
+                if (!afterSiteId) {
+                    state.sites.push(moved);
+                } else {
+                    const afterIndex = state.sites.findIndex(site => site.id === afterSiteId);
+                    state.sites.splice(afterIndex >= 0 ? afterIndex + 1 : state.sites.length, 0, moved);
+                }
+                saveState();
+                renderCards();
             }
 
             function renderManager() {
@@ -1505,7 +1765,12 @@
                 groupTabs.addEventListener('click', function(event) {
                     const tab = event.target.closest('.group-tab');
                     if (!tab) return;
-                    activeGroup = tab.dataset.group;
+                    const group = tab.dataset.group;
+                    if (isEditMode && selectedSiteId && group !== '全部') {
+                        toggleSelectedSiteGroup(group);
+                        return;
+                    }
+                    activeGroup = group;
                     renderGroups();
                     renderCards();
                 });
@@ -1513,6 +1778,7 @@
                 document.addEventListener('keydown', function(event) {
                     if (event.key === 'Escape') {
                         if (drawer.classList.contains('open')) closeDrawer();
+                        else if (isEditMode) toggleEditMode(false);
                         else if (isFocused) {
                             searchInput.value = '';
                             clearBtn.classList.remove('visible');
@@ -1534,6 +1800,14 @@
                     }
                 });
 
+                document.addEventListener('dragend', function() {
+                    if (draggingSiteId) handleCardDragEnd();
+                });
+
+                document.addEventListener('drop', function() {
+                    if (draggingSiteId) handleCardDragEnd();
+                });
+
                 document.addEventListener('mousemove', function(event) {
                     mouseX = event.clientX;
                     mouseY = event.clientY;
@@ -1546,15 +1820,18 @@
                     }
                 }, { passive: true });
 
-                manageBtn.addEventListener('click', openDrawer);
+                manageBtn.addEventListener('click', () => toggleEditMode());
                 addSiteTopBtn.addEventListener('click', function() {
-                    resetForm();
+                    prepareAddSite(null);
                     openDrawer();
                     setTimeout(() => document.getElementById('siteName').focus(), 120);
                 });
                 closeDrawerBtn.addEventListener('click', closeDrawer);
                 drawerBackdrop.addEventListener('click', closeDrawer);
                 cancelEditBtn.addEventListener('click', resetForm);
+                deleteCurrentBtn.addEventListener('click', function() {
+                    if (editingSiteId) deleteSite(editingSiteId);
+                });
                 resetDataBtn.addEventListener('click', resetData);
                 siteForm.addEventListener('submit', handleSiteSubmit);
 
@@ -1567,6 +1844,51 @@
                     if (button.dataset.action === 'edit') startEditing(site);
                     if (button.dataset.action === 'delete') deleteSite(site.id);
                 });
+            }
+
+            function toggleEditMode(force) {
+                isEditMode = typeof force === 'boolean' ? force : !isEditMode;
+                if (!isEditMode) {
+                    selectedSiteId = null;
+                    draggingSiteId = null;
+                    closeDrawer();
+                }
+                document.body.classList.toggle('edit-mode', isEditMode);
+                manageBtn.classList.toggle('active', isEditMode);
+                manageBtn.title = isEditMode ? '退出编辑' : '编辑网站';
+                manageBtn.setAttribute('aria-label', isEditMode ? '退出编辑' : '编辑网站');
+                manageBtn.innerHTML = isEditMode
+                    ? '<i data-lucide="check" style="width:18px;height:18px;"></i>'
+                    : '<i data-lucide="settings-2" style="width:18px;height:18px;"></i>';
+                renderGroups();
+                renderCards();
+                lucide.createIcons();
+            }
+
+            function toggleSelectedSiteGroup(group) {
+                const site = getSelectedSite();
+                if (!site) return;
+                if (group === '常用') {
+                    site.featured = !site.featured;
+                } else {
+                    const tags = normalizeTags(site.tags || site.group || '未分组');
+                    if (tags.includes(group)) {
+                        if (tags.length === 1) {
+                            setStatus('至少保留一个标签。', true);
+                            return;
+                        }
+                        site.tags = tags.filter(tag => tag !== group);
+                        if (activeGroup === group) activeGroup = '全部';
+                    } else {
+                        site.tags = [...tags, group];
+                        activeGroup = group;
+                    }
+                    site.group = site.tags[0];
+                }
+                saveState();
+                renderGroups();
+                renderCards();
+                renderManager();
             }
 
             function activateSearch() {
@@ -1625,7 +1947,9 @@
                     tags: data.get('tags') || data.get('group'),
                     url: data.get('url'),
                     desc: data.get('desc'),
+                    icon: data.get('icon'),
                     color: data.get('color') || '#6C8EE0',
+                    size: data.get('size'),
                     featured: document.getElementById('siteFeatured').checked
                 });
                 if (!site.url || !site.domain) {
@@ -1634,9 +1958,11 @@
                 }
                 if (editingSiteId) {
                     state.sites = state.sites.map(entry => entry.id === editingSiteId ? site : entry);
+                    selectedSiteId = site.id;
                     setStatus('网站已更新。');
                 } else {
-                    state.sites.push(site);
+                    insertSite(site);
+                    selectedSiteId = site.id;
                     setStatus('网站已添加。');
                 }
                 saveState();
@@ -1648,13 +1974,17 @@
 
             function startEditing(site) {
                 editingSiteId = site.id;
+                pendingInsertAfterId = null;
                 siteFormTitle.textContent = '编辑网站';
                 document.getElementById('siteName').value = site.name;
                 document.getElementById('siteGroup').value = (site.tags || [site.group]).filter(Boolean).join(' ');
                 document.getElementById('siteUrl').value = site.url;
                 document.getElementById('siteDesc').value = site.desc;
+                document.getElementById('siteIcon').value = site.icon || '';
                 document.getElementById('siteColor').value = site.color;
+                document.getElementById('siteSize').value = normalizeSize(site.size);
                 document.getElementById('siteFeatured').checked = site.featured;
+                deleteCurrentBtn.hidden = false;
                 setStatus('正在编辑：' + site.name);
                 document.getElementById('siteName').focus();
             }
@@ -1665,20 +1995,46 @@
                 const confirmed = confirm('删除「' + site.name + '」？');
                 if (!confirmed) return;
                 state.sites = state.sites.filter(entry => entry.id !== siteId);
+                if (selectedSiteId === siteId) selectedSiteId = null;
                 if (editingSiteId === siteId) resetForm(false);
                 saveState();
                 renderGroups();
                 renderCards();
                 renderManager();
                 setStatus('已删除：' + site.name);
+                if (!editingSiteId) closeDrawer();
             }
 
             function resetForm(clearStatus = true) {
                 editingSiteId = null;
+                pendingInsertAfterId = null;
                 siteForm.reset();
                 document.getElementById('siteColor').value = '#6C8EE0';
+                document.getElementById('siteSize').value = 'normal';
+                document.getElementById('siteFeatured').checked = activeGroup === '常用';
+                deleteCurrentBtn.hidden = true;
                 siteFormTitle.textContent = '添加网站';
                 if (clearStatus) setStatus('');
+            }
+
+            function prepareAddSite(afterSiteId) {
+                resetForm();
+                pendingInsertAfterId = afterSiteId;
+                const tagInput = document.getElementById('siteGroup');
+                if (activeGroup !== '全部' && activeGroup !== '常用') {
+                    tagInput.value = activeGroup;
+                }
+                document.getElementById('siteFeatured').checked = activeGroup === '常用';
+                siteFormTitle.textContent = '添加网站';
+            }
+
+            function insertSite(site) {
+                if (!pendingInsertAfterId) {
+                    state.sites.push(site);
+                    return;
+                }
+                const afterIndex = state.sites.findIndex(entry => entry.id === pendingInsertAfterId);
+                state.sites.splice(afterIndex >= 0 ? afterIndex + 1 : state.sites.length, 0, site);
             }
 
             function resetData() {
@@ -1687,6 +2043,7 @@
                 state.sites = cloneDefaultSites();
                 state.selectedEngine = 'bing';
                 activeGroup = '全部';
+                selectedSiteId = null;
                 saveState();
                 resetForm();
                 renderEngines();
