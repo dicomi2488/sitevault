@@ -12,6 +12,7 @@
     <style>
         :root {
             --bg-deep: #0B0E14;
+            --custom-background-image: none;
             --glass-default: rgba(245, 247, 250, 0.08);
             --glass-hover: rgba(245, 247, 250, 0.14);
             --glass-elevated: rgba(245, 247, 250, 0.10);
@@ -61,7 +62,12 @@
         }
 
         body {
-            background: var(--bg-deep);
+            background-color: var(--bg-deep);
+            background-image: var(--custom-background-image);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             color: var(--text-primary);
             font-family: 'DM Sans', system-ui, sans-serif;
             overflow-x: hidden;
@@ -1010,6 +1016,47 @@
             font-size: 13px;
         }
 
+        .background-setting {
+            display: grid;
+            gap: 10px;
+            grid-column: 1 / -1;
+        }
+
+        .background-preview {
+            min-height: 96px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: flex-end;
+            padding: 10px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.3;
+            overflow: hidden;
+        }
+
+        .background-preview.has-image {
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+        }
+
+        .background-url-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .background-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
         .checkbox-row {
             min-height: 38px;
             display: inline-flex;
@@ -1721,6 +1768,36 @@
                     <label for="cardsMaxWidth">每行宽度 px</label>
                     <input id="cardsMaxWidth" type="number" min="560" max="1440" step="20">
                 </div>
+                <div class="background-setting">
+                    <div class="setting-row full">
+                        <span>
+                            <strong>修改背景</strong>
+                            <span>支持上传图片或填写图片 URL。</span>
+                        </span>
+                        <input id="backgroundFileInput" type="file" accept="image/*" hidden>
+                        <div class="background-actions">
+                            <button class="secondary-button" id="backgroundUploadBtn" type="button">
+                                <i data-lucide="upload" style="width:16px;height:16px;"></i>
+                                上传图片
+                            </button>
+                            <button class="secondary-button" id="backgroundClearBtn" type="button">
+                                <i data-lucide="eraser" style="width:16px;height:16px;"></i>
+                                清除背景
+                            </button>
+                        </div>
+                    </div>
+                    <div class="background-url-row">
+                        <div class="form-field full" style="margin:0;">
+                            <label for="backgroundUrl">背景图片 URL</label>
+                            <input id="backgroundUrl" placeholder="https://example.com/background.jpg">
+                        </div>
+                        <button class="secondary-button" id="backgroundApplyUrlBtn" type="button" style="align-self:end;">
+                            <i data-lucide="check" style="width:16px;height:16px;"></i>
+                            应用
+                        </button>
+                    </div>
+                    <div class="background-preview" id="backgroundPreview">未设置背景</div>
+                </div>
             </div>
             <div class="actions-row">
                 <button class="secondary-button" id="fetchAllIconsBtn" type="button">
@@ -1805,7 +1882,11 @@
             const defaultSettings = {
                 autoUpdateSites: true,
                 cardsPerRow: 4,
-                cardsMaxWidth: 900
+                cardsMaxWidth: 900,
+                background: {
+                    type: 'none',
+                    value: ''
+                }
             };
             const state = loadState();
             let activeGroup = '全部';
@@ -1877,6 +1958,12 @@
             const autoUpdateSitesInput = document.getElementById('autoUpdateSites');
             const cardsPerRowInput = document.getElementById('cardsPerRow');
             const cardsMaxWidthInput = document.getElementById('cardsMaxWidth');
+            const backgroundFileInput = document.getElementById('backgroundFileInput');
+            const backgroundUploadBtn = document.getElementById('backgroundUploadBtn');
+            const backgroundClearBtn = document.getElementById('backgroundClearBtn');
+            const backgroundUrlInput = document.getElementById('backgroundUrl');
+            const backgroundApplyUrlBtn = document.getElementById('backgroundApplyUrlBtn');
+            const backgroundPreview = document.getElementById('backgroundPreview');
             const fetchAllIconsBtn = document.getElementById('fetchAllIconsBtn');
             const resetSettingsBtn = document.getElementById('resetSettingsBtn');
             const exportBackupBtn = document.getElementById('exportBackupBtn');
@@ -1894,6 +1981,7 @@
 
             function init() {
                 applyLayoutSettings();
+                applyBackgroundSettings();
                 renderEngines();
                 setupCustomSelects();
                 showDrawerModule('site');
@@ -2200,11 +2288,19 @@
             function normalizeSettings(settings = {}) {
                 const cardsPerRow = clampNumber(settings.cardsPerRow, 2, 8, defaultSettings.cardsPerRow);
                 const cardsMaxWidth = clampNumber(settings.cardsMaxWidth, 560, 1440, defaultSettings.cardsMaxWidth);
+                const background = normalizeBackgroundSettings(settings.background);
                 return {
                     autoUpdateSites: settings.autoUpdateSites !== false,
                     cardsPerRow,
-                    cardsMaxWidth
+                    cardsMaxWidth,
+                    background
                 };
+            }
+
+            function normalizeBackgroundSettings(background = {}) {
+                const type = background && background.type === 'image' ? 'image' : 'none';
+                const value = type === 'image' ? String(background.value || '').trim() : '';
+                return { type, value };
             }
 
             function clampNumber(value, min, max, fallback) {
@@ -2543,10 +2639,39 @@
                 positionGroupAddButton();
             }
 
+            function applyBackgroundSettings() {
+                const background = normalizeBackgroundSettings(state.settings.background);
+                state.settings.background = background;
+                document.documentElement.style.setProperty('--custom-background-image', background.type === 'image' && background.value ? `url("${escapeCssUrl(background.value)}")` : 'none');
+                document.body.classList.toggle('has-custom-background', background.type === 'image' && Boolean(background.value));
+                renderBackgroundPreview();
+            }
+
+            function escapeCssUrl(value) {
+                return String(value || '').replace(/"/g, '\\"');
+            }
+
+            function renderBackgroundPreview() {
+                if (!backgroundPreview) return;
+                const background = normalizeBackgroundSettings(state.settings.background);
+                if (background.type === 'image' && background.value) {
+                    backgroundPreview.classList.add('has-image');
+                    backgroundPreview.style.backgroundImage = `url("${escapeCssUrl(background.value)}")`;
+                    backgroundPreview.textContent = background.value.startsWith('data:image/') ? '本地图片已设置' : background.value;
+                } else {
+                    backgroundPreview.classList.remove('has-image');
+                    backgroundPreview.style.backgroundImage = 'none';
+                    backgroundPreview.textContent = '未设置背景';
+                }
+                if (backgroundUrlInput) backgroundUrlInput.value = background.type === 'image' ? background.value : '';
+            }
+
             function renderSettingsPanel() {
                 autoUpdateSitesInput.checked = state.settings.autoUpdateSites;
                 cardsPerRowInput.value = String(state.settings.cardsPerRow);
                 cardsMaxWidthInput.value = String(state.settings.cardsMaxWidth);
+                if (backgroundUrlInput) backgroundUrlInput.value = state.settings.background?.type === 'image' ? state.settings.background.value : '';
+                renderBackgroundPreview();
             }
 
             function setSettingsStatus(message, isError = false) {
@@ -2578,16 +2703,71 @@
                 });
                 renderSettingsPanel();
                 applyLayoutSettings();
+                applyBackgroundSettings();
                 saveState();
                 renderGroups();
                 renderCards();
                 setSettingsStatus('布局设置已保存。');
             }
 
+            function handleBackgroundUploadClick() {
+                if (backgroundFileInput) backgroundFileInput.click();
+            }
+
+            async function handleBackgroundFileChange(event) {
+                const file = event.target.files && event.target.files[0];
+                if (!file) return;
+                try {
+                    const dataUrl = await readFileAsDataUrl(file);
+                    setBackgroundSetting(dataUrl);
+                    setSettingsStatus('背景已从本地文件加载。');
+                } catch (error) {
+                    console.warn('背景上传失败。', error);
+                    setSettingsStatus('背景上传失败。', true);
+                } finally {
+                    if (backgroundFileInput) backgroundFileInput.value = '';
+                }
+            }
+
+            function handleBackgroundUrlApply() {
+                const value = normalizeIconUrl(backgroundUrlInput ? backgroundUrlInput.value : '');
+                if (!value) {
+                    setSettingsStatus('请输入有效的图片 URL。', true);
+                    return;
+                }
+                setBackgroundSetting(value);
+                setSettingsStatus('背景已应用并保存。');
+            }
+
+            function handleBackgroundClear() {
+                setBackgroundSetting('');
+                setSettingsStatus('背景已清除。');
+            }
+
+            function setBackgroundSetting(value) {
+                state.settings = normalizeSettings({
+                    ...state.settings,
+                    background: value ? { type: 'image', value } : { type: 'none', value: '' }
+                });
+                applyBackgroundSettings();
+                saveState();
+                renderSettingsPanel();
+            }
+
+            function readFileAsDataUrl(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(String(reader.result || ''));
+                    reader.onerror = () => reject(reader.error);
+                    reader.readAsDataURL(file);
+                });
+            }
+
             function resetSettings() {
                 state.settings = normalizeSettings(defaultSettings);
                 renderSettingsPanel();
                 applyLayoutSettings();
+                applyBackgroundSettings();
                 saveState();
                 renderGroups();
                 renderCards();
@@ -2609,6 +2789,7 @@
                 selectedSiteId = null;
                 editingGroupName = null;
                 applyLayoutSettings();
+                applyBackgroundSettings();
                 resetForm();
                 renderEngines();
                 renderSettingsPanel();
@@ -2793,6 +2974,7 @@
                     const backup = normalizeBackupData(JSON.parse(text));
                     Object.assign(state, backup);
                     applyLayoutSettings();
+                    applyBackgroundSettings();
                     saveState();
                     resetForm();
                     renderEngines();
@@ -3573,6 +3755,10 @@
                 autoUpdateSitesInput.addEventListener('change', handleAutoUpdateSettingChange);
                 cardsPerRowInput.addEventListener('change', handleLayoutSettingChange);
                 cardsMaxWidthInput.addEventListener('change', handleLayoutSettingChange);
+                if (backgroundUploadBtn) backgroundUploadBtn.addEventListener('click', handleBackgroundUploadClick);
+                if (backgroundFileInput) backgroundFileInput.addEventListener('change', handleBackgroundFileChange);
+                if (backgroundApplyUrlBtn) backgroundApplyUrlBtn.addEventListener('click', handleBackgroundUrlApply);
+                if (backgroundClearBtn) backgroundClearBtn.addEventListener('click', handleBackgroundClear);
                 fetchAllIconsBtn.addEventListener('click', fetchAllSiteIcons);
                 resetSettingsBtn.addEventListener('click', resetSettings);
                 exportBackupBtn.addEventListener('click', exportBackup);
