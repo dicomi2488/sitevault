@@ -1632,6 +1632,7 @@
                 { id: cryptoId(), name: 'Z.org', domain: 'z.org', url: 'https://z.org/', desc: '短域名邮箱与聊天、社区等综合服务。', tags: ['邮箱'], featured: false, color: '#111827' }
             ];
 
+            const currentServerSites = buildServerSiteSnapshots(defaultSites);
             const state = loadState();
             let activeGroup = '全部';
             let editingSiteId = null;
@@ -1732,21 +1733,31 @@
                     sites: fallbackSites,
                     engines: fallbackEngines,
                     selectedEngine: 'bing',
-                    groupOrder: buildGroupOrder(fallbackSites)
+                    groupOrder: buildGroupOrder(fallbackSites),
+                    serverSites: cloneServerSiteSnapshots(currentServerSites)
                 };
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (!raw) return fallback;
                     const parsed = JSON.parse(raw);
-                    const sites = Array.isArray(parsed.sites) && parsed.sites.length ? parsed.sites.map(normalizeSite) : fallback.sites;
+                    const previousServerSites = normalizeServerSiteSnapshots(parsed.serverSites);
+                    const baselineSites = previousServerSites.length ? previousServerSites : currentServerSites;
+                    const storedSites = Array.isArray(parsed.sites) && parsed.sites.length ? parsed.sites.map(normalizeSite) : fallback.sites;
+                    const sitesWithSources = attachDefaultSourceKeys(storedSites, baselineSites);
+                    const sites = mergeServerSiteChanges(sitesWithSources, baselineSites, currentServerSites);
                     const engines = normalizeEngines(parsed.engines);
                     const selectedEngine = engines.some(engine => engine.id === parsed.selectedEngine) ? parsed.selectedEngine : 'bing';
-                    return {
+                    const nextState = {
                         sites,
                         engines,
                         selectedEngine,
-                        groupOrder: normalizeGroupOrder(parsed.groupOrder, sites)
+                        groupOrder: normalizeGroupOrder(parsed.groupOrder, sites),
+                        serverSites: cloneServerSiteSnapshots(currentServerSites)
                     };
+                    if (!previousServerSites.length || haveServerSitesChanged(previousServerSites, currentServerSites)) {
+                        persistStateData(nextState);
+                    }
+                    return nextState;
                 } catch (error) {
                     console.warn('无法读取本地配置，已使用默认数据。', error);
                     return fallback;
@@ -1754,11 +1765,16 @@
             }
 
             function saveState() {
+                persistStateData(state);
+            }
+
+            function persistStateData(data) {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    sites: state.sites,
-                    engines: state.engines,
-                    selectedEngine: state.selectedEngine,
-                    groupOrder: state.groupOrder
+                    sites: data.sites,
+                    engines: data.engines,
+                    selectedEngine: data.selectedEngine,
+                    groupOrder: data.groupOrder,
+                    serverSites: cloneServerSiteSnapshots(data.serverSites || currentServerSites)
                 }));
             }
 
@@ -1767,19 +1783,14 @@
             }
 
             function cloneDefaultSites() {
-                return defaultSites.map(site => ({
-                    ...site,
-                    id: cryptoId(),
-                    tags: [...site.tags],
-                    group: site.tags[0],
-                    size: site.size || (site.featured ? 'wide' : 'normal')
-                }));
+                return currentServerSites.map(site => createLocalSiteFromServer(site));
             }
 
             function normalizeSite(site) {
                 const url = normalizeUrl(site.url || site.domain || '');
                 const domain = site.domain || getDomain(url);
                 const tags = normalizeTags(site.tags || site.group || '未分组');
+                const sourceKey = normalizeSiteKey(site.sourceKey || site.defaultKey || site.serverKey || '');
                 return {
                     id: site.id || cryptoId(),
                     name: String(site.name || domain || '未命名').trim(),
@@ -1791,8 +1802,154 @@
                     group: tags[0],
                     featured: Boolean(site.featured),
                     size: normalizeSize(site.size || (site.featured ? 'wide' : 'normal')),
-                    color: String(site.color || '#6C8EE0').trim()
+                    color: String(site.color || '#6C8EE0').trim(),
+                    sourceKey
                 };
+            }
+
+            function buildServerSiteSnapshots(sites) {
+                const seen = new Set();
+                return (Array.isArray(sites) ? sites : [])
+                    .map(normalizeServerSiteSnapshot)
+                    .filter(Boolean)
+                    .filter(site => {
+                        if (seen.has(site.key)) return false;
+                        seen.add(site.key);
+                        return true;
+                    });
+            }
+
+            function normalizeServerSiteSnapshots(sites) {
+                return buildServerSiteSnapshots(sites);
+            }
+
+            function normalizeServerSiteSnapshot(site) {
+                const normalized = normalizeSite(site || {});
+                const key = normalizeSiteKey(site && site.key || normalized.name || normalized.domain || normalized.url);
+                if (!key) return null;
+                return {
+                    key,
+                    name: normalized.name,
+                    domain: normalized.domain,
+                    url: normalized.url,
+                    desc: normalized.desc,
+                    icon: normalized.icon,
+                    tags: [...normalized.tags],
+                    group: normalized.tags[0],
+                    featured: normalized.featured,
+                    size: normalized.size,
+                    color: normalized.color
+                };
+            }
+
+            function cloneServerSiteSnapshots(sites) {
+                return (Array.isArray(sites) ? sites : []).map(site => ({
+                    ...site,
+                    tags: [...site.tags]
+                }));
+            }
+
+            function createLocalSiteFromServer(serverSite, existingSite = null) {
+                return normalizeSite({
+                    ...serverSite,
+                    id: existingSite && existingSite.id ? existingSite.id : cryptoId(),
+                    sourceKey: serverSite.key
+                });
+            }
+
+            function attachDefaultSourceKeys(sites, serverSites) {
+                const serverByKey = mapServerSitesByKey(serverSites);
+                const usedKeys = new Set();
+                return sites.map(site => {
+                    if (site.sourceKey && serverByKey.has(site.sourceKey)) {
+                        usedKeys.add(site.sourceKey);
+                        return site;
+                    }
+                    const key = getSiteIdentityKey(site);
+                    if (!key || !serverByKey.has(key) || usedKeys.has(key)) return site;
+                    usedKeys.add(key);
+                    return { ...site, sourceKey: key };
+                });
+            }
+
+            function mergeServerSiteChanges(localSites, previousServerSites, nextServerSites) {
+                if (!previousServerSites.length || !haveServerSitesChanged(previousServerSites, nextServerSites)) return localSites;
+                const previousByKey = mapServerSitesByKey(previousServerSites);
+                const nextByKey = mapServerSitesByKey(nextServerSites);
+                let mergedSites = [...localSites];
+
+                previousByKey.forEach((previousSite, key) => {
+                    if (nextByKey.has(key)) return;
+                    const localSite = findLocalSiteByServerKey(mergedSites, key);
+                    if (!localSite) return;
+                    if (!isLocalSiteEdited(localSite, previousSite)) {
+                        mergedSites = mergedSites.filter(site => site.id !== localSite.id);
+                    }
+                });
+
+                nextServerSites.forEach(nextSite => {
+                    const previousSite = previousByKey.get(nextSite.key);
+                    const localSite = findLocalSiteByServerKey(mergedSites, nextSite.key);
+                    if (!previousSite) {
+                        if (!localSite) mergedSites.push(createLocalSiteFromServer(nextSite));
+                        return;
+                    }
+                    if (!localSite || areSitePayloadsEqual(previousSite, nextSite)) return;
+                    const updatedSite = createLocalSiteFromServer(nextSite, localSite);
+                    mergedSites = mergedSites.map(site => site.id === localSite.id ? updatedSite : site);
+                });
+
+                return mergedSites;
+            }
+
+            function haveServerSitesChanged(previousSites, nextSites) {
+                const previousByKey = mapServerSitesByKey(previousSites);
+                const nextByKey = mapServerSitesByKey(nextSites);
+                if (previousByKey.size !== nextByKey.size) return true;
+                for (const [key, nextSite] of nextByKey) {
+                    const previousSite = previousByKey.get(key);
+                    if (!previousSite || !areSitePayloadsEqual(previousSite, nextSite)) return true;
+                }
+                return false;
+            }
+
+            function mapServerSitesByKey(sites) {
+                return new Map((Array.isArray(sites) ? sites : []).filter(site => site && site.key).map(site => [site.key, site]));
+            }
+
+            function findLocalSiteByServerKey(sites, key) {
+                return sites.find(site => site.sourceKey === key) || sites.find(site => getSiteIdentityKey(site) === key) || null;
+            }
+
+            function isLocalSiteEdited(localSite, serverSite) {
+                return !areSitePayloadsEqual(localSite, serverSite);
+            }
+
+            function areSitePayloadsEqual(left, right) {
+                return JSON.stringify(getComparableSitePayload(left)) === JSON.stringify(getComparableSitePayload(right));
+            }
+
+            function getComparableSitePayload(site) {
+                const normalized = normalizeSite(site || {});
+                return {
+                    name: normalized.name,
+                    domain: normalized.domain,
+                    url: normalized.url,
+                    desc: normalized.desc,
+                    icon: normalized.icon,
+                    tags: normalized.tags,
+                    featured: normalized.featured,
+                    size: normalized.size,
+                    color: normalized.color
+                };
+            }
+
+            function getSiteIdentityKey(site) {
+                return normalizeSiteKey(site && (site.name || site.domain || site.url));
+            }
+
+            function normalizeSiteKey(value) {
+                return String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
             }
 
             function normalizeEngines(engines) {
@@ -3195,6 +3352,7 @@
             function handleSiteSubmit(event) {
                 event.preventDefault();
                 const data = new FormData(siteForm);
+                const existingSite = editingSiteId ? state.sites.find(entry => entry.id === editingSiteId) : null;
                 const site = normalizeSite({
                     id: editingSiteId || cryptoId(),
                     name: data.get('name'),
@@ -3204,7 +3362,8 @@
                     icon: data.get('icon'),
                     color: data.get('color') || '#6C8EE0',
                     size: data.get('size'),
-                    featured: document.getElementById('siteFeatured').checked
+                    featured: document.getElementById('siteFeatured').checked,
+                    sourceKey: existingSite ? existingSite.sourceKey : ''
                 });
                 if (!site.url || !site.domain) {
                     setStatus('请输入有效网址。', true);
@@ -3302,6 +3461,7 @@
                 state.engines = cloneDefaultEngines();
                 state.groupOrder = buildGroupOrder(state.sites);
                 state.selectedEngine = 'bing';
+                state.serverSites = cloneServerSiteSnapshots(currentServerSites);
                 activeGroup = '全部';
                 selectedSiteId = null;
                 editingGroupName = null;
