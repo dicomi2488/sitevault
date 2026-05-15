@@ -436,7 +436,9 @@
         }
 
         body.edit-mode .site-card {
+            animation: none;
             cursor: grab;
+            opacity: 1;
             padding-bottom: 38px;
         }
 
@@ -1598,7 +1600,7 @@
                 slot.addEventListener('dragover', function(event) {
                     event.preventDefault();
                     slot.classList.add('drag-over');
-                    moveDraggedSiteAfter(slot.dataset.afterId || null);
+                    moveDraggedCardToEnd();
                 });
                 slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
                 slot.addEventListener('drop', function(event) {
@@ -1610,12 +1612,14 @@
 
             function selectSite(siteId) {
                 selectedSiteId = siteId;
-                const site = getSelectedSite();
-                if (site && activeGroup !== '全部' && activeGroup !== '常用' && !(site.tags || []).includes(activeGroup)) {
-                    activeGroup = site.tags[0] || '全部';
-                }
                 renderGroups();
-                renderCards();
+                updateCardSelectionClasses();
+            }
+
+            function updateCardSelectionClasses() {
+                cardsGrid.querySelectorAll('.site-card[data-site-id]').forEach(card => {
+                    card.classList.toggle('selected', card.dataset.siteId === selectedSiteId);
+                });
             }
 
             function handleCardDragStart(event, siteId) {
@@ -1624,21 +1628,21 @@
                 event.dataTransfer.effectAllowed = 'move';
                 event.dataTransfer.setData('text/plain', siteId);
                 renderGroups();
-                setTimeout(() => {
-                    const card = [...cardsGrid.querySelectorAll('[data-site-id]')].find(element => element.dataset.siteId === siteId);
-                    if (card) card.classList.add('dragging');
-                }, 0);
+                updateCardSelectionClasses();
+                const card = getCardElement(siteId);
+                if (card) card.classList.add('dragging');
             }
 
             function handleCardDragOver(event, targetSiteId) {
                 event.preventDefault();
                 if (!draggingSiteId || draggingSiteId === targetSiteId) return;
                 event.dataTransfer.dropEffect = 'move';
-                moveDraggedSiteBefore(targetSiteId);
+                moveDraggedCardBefore(targetSiteId);
             }
 
             function handleCardDragEnd() {
                 if (!draggingSiteId) return;
+                commitVisibleCardOrder();
                 draggingSiteId = null;
                 saveState();
                 renderGroups();
@@ -1646,31 +1650,35 @@
                 renderManager();
             }
 
-            function moveDraggedSiteBefore(targetSiteId) {
+            function moveDraggedCardBefore(targetSiteId) {
                 if (!draggingSiteId || draggingSiteId === targetSiteId) return;
-                const fromIndex = state.sites.findIndex(site => site.id === draggingSiteId);
-                const targetIndex = state.sites.findIndex(site => site.id === targetSiteId);
-                if (fromIndex < 0 || targetIndex < 0) return;
-                const [moved] = state.sites.splice(fromIndex, 1);
-                const insertIndex = state.sites.findIndex(site => site.id === targetSiteId);
-                state.sites.splice(insertIndex, 0, moved);
-                saveState();
-                renderCards();
+                const draggedCard = getCardElement(draggingSiteId);
+                const targetCard = getCardElement(targetSiteId);
+                if (!draggedCard || !targetCard || draggedCard === targetCard) return;
+                cardsGrid.insertBefore(draggedCard, targetCard);
             }
 
-            function moveDraggedSiteAfter(afterSiteId) {
+            function moveDraggedCardToEnd() {
                 if (!draggingSiteId) return;
-                const fromIndex = state.sites.findIndex(site => site.id === draggingSiteId);
-                if (fromIndex < 0) return;
-                const [moved] = state.sites.splice(fromIndex, 1);
-                if (!afterSiteId) {
-                    state.sites.push(moved);
-                } else {
-                    const afterIndex = state.sites.findIndex(site => site.id === afterSiteId);
-                    state.sites.splice(afterIndex >= 0 ? afterIndex + 1 : state.sites.length, 0, moved);
-                }
-                saveState();
-                renderCards();
+                const draggedCard = getCardElement(draggingSiteId);
+                const addSlot = cardsGrid.querySelector('.add-slot');
+                if (!draggedCard) return;
+                cardsGrid.insertBefore(draggedCard, addSlot);
+            }
+
+            function getCardElement(siteId) {
+                return [...cardsGrid.querySelectorAll('.site-card[data-site-id]')].find(card => card.dataset.siteId === siteId) || null;
+            }
+
+            function commitVisibleCardOrder() {
+                const orderedIds = [...cardsGrid.querySelectorAll('.site-card[data-site-id]')].map(card => card.dataset.siteId);
+                if (!orderedIds.length) return;
+                const orderedSet = new Set(orderedIds);
+                const orderedSites = orderedIds
+                    .map(id => state.sites.find(site => site.id === id))
+                    .filter(Boolean);
+                let cursor = 0;
+                state.sites = state.sites.map(site => orderedSet.has(site.id) ? orderedSites[cursor++] : site);
             }
 
             function renderManager() {
