@@ -1753,6 +1753,7 @@
             const cardElementCache = new Map();
             const customSelects = new Map();
             const iconLoadTimers = new WeakMap();
+            const engineIconCacheTasks = new Map();
             let isFocused = false;
             let particles = [];
             let particleCanvasW = 0;
@@ -2087,14 +2088,20 @@
             }
 
             function normalizeEngines(engines) {
-                const builtins = cloneDefaultEngines();
+                const storedEngines = Array.isArray(engines) ? engines : [];
+                const builtins = cloneDefaultEngines().map(engine => {
+                    const storedEngine = storedEngines.find(item => String(item && item.id || '').trim() === engine.id);
+                    const storedIcon = normalizeIconUrl(storedEngine && storedEngine.icon);
+                    return {
+                        ...engine,
+                        icon: isInlineImageUrl(storedIcon) ? storedIcon : engine.icon
+                    };
+                });
                 const builtinIds = new Set(builtins.map(engine => engine.id));
-                const customEngines = Array.isArray(engines)
-                    ? engines
+                const customEngines = storedEngines
                         .filter(engine => !builtinIds.has(String(engine && engine.id || '').trim()))
                         .map(engine => normalizeEngine(engine, builtinIds))
-                        .filter(Boolean)
-                    : [];
+                        .filter(Boolean);
                 return [...builtins, ...customEngines];
             }
 
@@ -2190,6 +2197,10 @@
                 if (!trimmed) return '';
                 if (/^(https?:\/\/|data:image\/)/i.test(trimmed)) return trimmed;
                 return normalizeUrl(trimmed);
+            }
+
+            function isInlineImageUrl(value) {
+                return /^data:image\//i.test(String(value || '').trim());
             }
 
             function getDomain(url) {
@@ -2294,7 +2305,7 @@
                 menu.innerHTML = [...select.options].map(option => `
                     <button class="custom-select-option" type="button" role="option" data-value="${escapeHtml(option.value)}" data-icon="${escapeHtml(option.dataset.icon || '')}" data-initial="${escapeHtml(option.dataset.initial || '')}">
                         <span class="custom-select-option-main">
-                            ${renderSelectIcon(option.dataset.icon || '', option.dataset.initial || '')}
+                            ${renderSelectIcon(option.dataset.icon || '', option.dataset.initial || '', option.value)}
                             <span>${escapeHtml(option.textContent)}</span>
                         </span>
                     </button>
@@ -2318,7 +2329,7 @@
                 const selectedOption = select.options[select.selectedIndex] || select.options[0];
                 const label = wrapper.querySelector('.custom-select-label');
                 if (label) label.textContent = selectedOption ? selectedOption.textContent : '';
-                setSelectIcon(wrapper.querySelector('.custom-select-icon'), selectedOption ? selectedOption.dataset.icon : '', selectedOption ? selectedOption.dataset.initial : '');
+                setSelectIcon(wrapper.querySelector('.custom-select-icon'), selectedOption ? selectedOption.dataset.icon : '', selectedOption ? selectedOption.dataset.initial : '', selectedOption ? selectedOption.value : '');
                 wrapper.querySelectorAll('.custom-select-option').forEach(optionButton => {
                     const isSelected = optionButton.dataset.value === select.value;
                     optionButton.classList.toggle('selected', isSelected);
@@ -2349,20 +2360,21 @@
                 searchWrapper.classList.toggle('select-menu-open', searchSelectOpen);
             }
 
-            function renderSelectIcon(icon, initial) {
+            function renderSelectIcon(icon, initial, engineId = '') {
                 if (icon) {
-                    return `<span class="custom-select-icon"><img src="${escapeHtml(icon)}" alt=""></span>`;
+                    return `<span class="custom-select-icon" data-engine-id="${escapeHtml(engineId)}"><img src="${escapeHtml(icon)}" data-engine-id="${escapeHtml(engineId)}" alt=""></span>`;
                 }
                 if (initial) {
-                    return `<span class="custom-select-icon">${escapeHtml(initial)}</span>`;
+                    return `<span class="custom-select-icon" data-engine-id="${escapeHtml(engineId)}">${escapeHtml(initial)}</span>`;
                 }
                 return '';
             }
 
-            function setSelectIcon(container, icon, initial) {
+            function setSelectIcon(container, icon, initial, engineId = '') {
                 if (!container) return;
                 container.dataset.initial = initial || '';
-                container.innerHTML = renderSelectIcon(icon || '', initial || '').replace(/^<span class="custom-select-icon">|<\/span>$/g, '');
+                container.dataset.engineId = engineId || '';
+                container.innerHTML = renderSelectIcon(icon || '', initial || '', engineId || '').replace(/^<span class="custom-select-icon"[^>]*>|<\/span>$/g, '');
                 attachIconFallbacks(container);
             }
 
@@ -2377,9 +2389,11 @@
                     img.onload = function() {
                         clearIconLoadTimer(img);
                         if (!img.naturalWidth) fallbackEngineIcon(img);
+                        else cacheLoadedEngineIcon(img);
                     };
                     if (img.complete) {
                         if (!img.naturalWidth) fallbackEngineIcon(img);
+                        else cacheLoadedEngineIcon(img);
                         return;
                     }
                     iconLoadTimers.set(img, window.setTimeout(() => {
@@ -2402,6 +2416,53 @@
                 if (!parent) return;
                 img.removeAttribute('src');
                 parent.textContent = initial;
+            }
+
+            function cacheLoadedEngineIcon(img) {
+                const engineId = img.dataset.engineId || img.closest('[data-engine-id]')?.dataset.engineId || '';
+                const iconUrl = img.currentSrc || img.src;
+                if (!engineId || !iconUrl || isInlineImageUrl(iconUrl) || engineIconCacheTasks.has(engineId)) return;
+                const engine = state.engines.find(item => item.id === engineId);
+                if (!engine || engine.icon !== iconUrl) return;
+                const task = imageUrlToDataUrl(iconUrl)
+                    .then(dataUrl => {
+                        if (!dataUrl) return;
+                        const currentEngine = state.engines.find(item => item.id === engineId);
+                        if (!currentEngine || currentEngine.icon !== iconUrl) return;
+                        currentEngine.icon = dataUrl;
+                        saveState();
+                        renderEngines();
+                    })
+                    .catch(() => {})
+                    .finally(() => engineIconCacheTasks.delete(engineId));
+                engineIconCacheTasks.set(engineId, task);
+            }
+
+            async function imageUrlToDataUrl(url) {
+                if (typeof fetch !== 'function' || typeof FileReader !== 'function') return '';
+                const controller = new AbortController();
+                const timer = window.setTimeout(() => controller.abort(), ICON_LOAD_TIMEOUT_MS);
+                try {
+                    const response = await fetch(url, {
+                        cache: 'force-cache',
+                        signal: controller.signal
+                    });
+                    if (!response.ok) return '';
+                    const blob = await response.blob();
+                    if (!blob.type.startsWith('image/') || blob.size > 128 * 1024) return '';
+                    return await blobToDataUrl(blob);
+                } finally {
+                    window.clearTimeout(timer);
+                }
+            }
+
+            function blobToDataUrl(blob) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(String(reader.result || ''));
+                    reader.onerror = () => reject(reader.error);
+                    reader.readAsDataURL(blob);
+                });
             }
 
             function applyLayoutSettings() {
@@ -3077,7 +3138,7 @@
                     return `
                         <div class="manager-item" data-engine-id="${escapeHtml(engine.id)}" data-initial="${escapeHtml(initial)}">
                             <div class="manager-item-info">
-                                <span class="engine-icon" data-initial="${escapeHtml(initial)}">${engine.icon ? `<img src="${escapeHtml(engine.icon)}" alt="">` : escapeHtml(initial)}</span>
+                                <span class="engine-icon" data-engine-id="${escapeHtml(engine.id)}" data-initial="${escapeHtml(initial)}">${engine.icon ? `<img src="${escapeHtml(engine.icon)}" data-engine-id="${escapeHtml(engine.id)}" alt="">` : escapeHtml(initial)}</span>
                                 <span>
                                     <strong>${escapeHtml(engine.name)}${engine.builtin ? ' · 默认' : ''}</strong>
                                     <span>${escapeHtml(engine.url)}</span>
