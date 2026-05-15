@@ -1671,6 +1671,10 @@
                     <i data-lucide="image" style="width:16px;height:16px;"></i>
                     获取全部图标
                 </button>
+                <button class="secondary-button" id="resetSettingsBtn" type="button">
+                    <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i>
+                    恢复默认设置
+                </button>
                 <button class="secondary-button" id="exportBackupBtn" type="button">
                     <i data-lucide="download" style="width:16px;height:16px;"></i>
                     导出备份
@@ -1810,6 +1814,7 @@
             const cardsPerRowInput = document.getElementById('cardsPerRow');
             const cardsMaxWidthInput = document.getElementById('cardsMaxWidth');
             const fetchAllIconsBtn = document.getElementById('fetchAllIconsBtn');
+            const resetSettingsBtn = document.getElementById('resetSettingsBtn');
             const exportBackupBtn = document.getElementById('exportBackupBtn');
             const importBackupBtn = document.getElementById('importBackupBtn');
             const backupImportInput = document.getElementById('backupImportInput');
@@ -2510,6 +2515,16 @@
                 renderGroups();
                 renderCards();
                 setSettingsStatus('布局设置已保存。');
+            }
+
+            function resetSettings() {
+                state.settings = normalizeSettings(defaultSettings);
+                renderSettingsPanel();
+                applyLayoutSettings();
+                saveState();
+                renderGroups();
+                renderCards();
+                setSettingsStatus('设置已恢复默认。');
             }
 
             async function fetchAllSiteIcons() {
@@ -3397,6 +3412,7 @@
                 cardsPerRowInput.addEventListener('change', handleLayoutSettingChange);
                 cardsMaxWidthInput.addEventListener('change', handleLayoutSettingChange);
                 fetchAllIconsBtn.addEventListener('click', fetchAllSiteIcons);
+                resetSettingsBtn.addEventListener('click', resetSettings);
                 exportBackupBtn.addEventListener('click', exportBackup);
                 importBackupBtn.addEventListener('click', () => backupImportInput.click());
                 backupImportInput.addEventListener('change', handleBackupImport);
