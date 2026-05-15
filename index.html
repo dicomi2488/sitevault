@@ -227,33 +227,134 @@
             transform: translateY(-1px);
         }
 
-        .engine-select {
+        .custom-select-native {
+            display: none !important;
+        }
+
+        .custom-select {
+            position: relative;
+            width: 100%;
+            z-index: 30;
+        }
+
+        .custom-select.open {
+            z-index: 80;
+        }
+
+        .search-select {
             flex-shrink: 0;
-            max-width: 118px;
+            width: 118px;
+        }
+
+        .custom-select-button {
+            width: 100%;
             height: 34px;
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 10px;
-            background: rgba(255, 255, 255, 0.07);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.055));
             color: var(--text-primary);
-            padding: 0 29px 0 10px;
+            padding: 0 9px 0 11px;
             outline: none;
             cursor: pointer;
-            appearance: none;
-            background-image:
-                linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.72) 50%),
-                linear-gradient(135deg, rgba(255,255,255,0.72) 50%, transparent 50%);
-            background-position:
-                calc(100% - 16px) 14px,
-                calc(100% - 11px) 14px;
-            background-size: 5px 5px, 5px 5px;
-            background-repeat: no-repeat;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        .custom-select-button:hover,
+        .custom-select.open .custom-select-button {
+            background: rgba(108, 142, 224, 0.16);
+            border-color: rgba(108, 142, 224, 0.38);
+            box-shadow: 0 0 0 2px rgba(108, 142, 224, 0.10);
+        }
+
+        .custom-select-label {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .custom-select-button i {
+            flex: 0 0 auto;
+            color: var(--text-muted);
+            transition: transform 180ms ease, color 180ms ease;
+        }
+
+        .custom-select.open .custom-select-button i {
+            transform: rotate(180deg);
+            color: var(--text-primary);
+        }
+
+        .custom-select-menu {
+            position: absolute;
+            left: 0;
+            top: calc(100% + 7px);
+            min-width: 100%;
+            max-height: 236px;
+            overflow-y: auto;
+            padding: 5px;
+            border: 1px solid rgba(180, 198, 231, 0.16);
+            border-radius: 12px;
+            background: rgba(16, 20, 29, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-4px) scale(0.98);
+            transition: opacity 140ms ease, transform 140ms ease;
+        }
+
+        .custom-select.open .custom-select-menu {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .search-select .custom-select-menu {
+            min-width: 150px;
+        }
+
+        .custom-select-option {
+            width: 100%;
+            min-height: 31px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 0 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            text-align: left;
             font-size: 13px;
             font-weight: 600;
         }
 
-        .engine-select option {
-            background: #111827;
+        .custom-select-option:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-primary);
+        }
+
+        .custom-select-option.selected {
+            background: rgba(108, 142, 224, 0.20);
             color: #fff;
+        }
+
+        .custom-select-option.selected::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent-glow);
         }
 
         .search-box input {
@@ -783,8 +884,7 @@
             font-weight: 600;
         }
 
-        .form-field input,
-        .form-field select {
+        .form-field input {
             width: 100%;
             min-height: 38px;
             border: 1px solid rgba(255, 255, 255, 0.09);
@@ -797,15 +897,15 @@
             -webkit-user-select: text;
         }
 
-        .form-field input:focus,
-        .form-field select:focus {
+        .form-field input:focus {
             border-color: rgba(108, 142, 224, 0.55);
             box-shadow: 0 0 0 2px rgba(108, 142, 224, 0.12);
         }
 
-        .form-field select option {
-            background: #111827;
-            color: #fff;
+        .form-field .custom-select-button {
+            min-height: 38px;
+            height: 38px;
+            font-size: 13px;
         }
 
         .checkbox-row {
@@ -1112,8 +1212,11 @@
                 gap: 8px;
             }
 
-            .engine-select {
-                max-width: 92px;
+            .search-select {
+                width: 92px;
+            }
+
+            .search-select .custom-select-button {
                 font-size: 12px;
             }
 
@@ -1172,7 +1275,7 @@
         <div class="search-wrapper" id="searchWrapper">
             <div class="search-glow-ring" id="glowRing"></div>
             <div class="search-box" id="searchBox">
-                <select class="engine-select" id="engineSelect" aria-label="选择搜索引擎"></select>
+                <select id="engineSelect" aria-label="选择搜索引擎"></select>
                 <input type="text" id="searchInput" placeholder="搜索或输入网址..." autocomplete="off">
                 <button class="clear-btn" id="clearBtn" aria-label="清除" type="button">
                     <i data-lucide="x" style="width:14px;height:14px;"></i>
@@ -1376,6 +1479,7 @@
             let draggingSiteId = null;
             let pendingInsertAfterId = null;
             const cardElementCache = new Map();
+            const customSelects = new Map();
             let isFocused = false;
             let particles = [];
             let particleCanvasW = 0;
@@ -1430,6 +1534,7 @@
 
             function init() {
                 renderEngines();
+                setupCustomSelects();
                 renderGroups();
                 renderCards();
                 renderManager();
@@ -1587,6 +1692,105 @@
                 defaultEngineSelect.innerHTML = optionsHtml;
                 engineSelect.value = state.selectedEngine;
                 defaultEngineSelect.value = state.selectedEngine;
+                refreshCustomSelect(engineSelect);
+                refreshCustomSelect(defaultEngineSelect);
+            }
+
+            function setupCustomSelects() {
+                document.querySelectorAll('select').forEach(select => {
+                    select.classList.add('custom-select-native');
+                    if (!select.id) select.id = cryptoId();
+                    if (!customSelects.has(select.id)) {
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'custom-select' + (select.id === 'engineSelect' ? ' search-select' : '');
+                        wrapper.dataset.selectFor = select.id;
+
+                        const button = document.createElement('button');
+                        button.className = 'custom-select-button';
+                        button.type = 'button';
+                        button.setAttribute('aria-haspopup', 'listbox');
+                        button.setAttribute('aria-expanded', 'false');
+                        button.innerHTML = '<span class="custom-select-label"></span><i data-lucide="chevron-down" style="width:15px;height:15px;"></i>';
+
+                        const menu = document.createElement('div');
+                        menu.className = 'custom-select-menu';
+                        menu.setAttribute('role', 'listbox');
+
+                        wrapper.appendChild(button);
+                        wrapper.appendChild(menu);
+                        select.insertAdjacentElement('afterend', wrapper);
+                        customSelects.set(select.id, wrapper);
+
+                        button.addEventListener('click', event => {
+                            event.preventDefault();
+                            event.stopPropagation();
+                            setCustomSelectOpen(wrapper, !wrapper.classList.contains('open'));
+                        });
+
+                        button.addEventListener('keydown', event => {
+                            if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
+                                event.preventDefault();
+                                setCustomSelectOpen(wrapper, true);
+                            }
+                            if (event.key === 'Escape') setCustomSelectOpen(wrapper, false);
+                        });
+
+                        select.addEventListener('change', () => syncCustomSelect(select));
+                    }
+                    refreshCustomSelect(select);
+                });
+                lucide.createIcons();
+            }
+
+            function refreshCustomSelect(select) {
+                const wrapper = select ? customSelects.get(select.id) : null;
+                if (!wrapper) return;
+                const menu = wrapper.querySelector('.custom-select-menu');
+                menu.innerHTML = [...select.options].map(option => `
+                    <button class="custom-select-option" type="button" role="option" data-value="${escapeHtml(option.value)}">
+                        <span>${escapeHtml(option.textContent)}</span>
+                    </button>
+                `).join('');
+                menu.querySelectorAll('.custom-select-option').forEach(optionButton => {
+                    optionButton.addEventListener('click', event => {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        select.value = optionButton.dataset.value;
+                        select.dispatchEvent(new Event('change', { bubbles: true }));
+                        setCustomSelectOpen(wrapper, false);
+                    });
+                });
+                syncCustomSelect(select);
+            }
+
+            function syncCustomSelect(select) {
+                const wrapper = select ? customSelects.get(select.id) : null;
+                if (!wrapper) return;
+                const selectedOption = select.options[select.selectedIndex] || select.options[0];
+                const label = wrapper.querySelector('.custom-select-label');
+                if (label) label.textContent = selectedOption ? selectedOption.textContent : '';
+                wrapper.querySelectorAll('.custom-select-option').forEach(optionButton => {
+                    const isSelected = optionButton.dataset.value === select.value;
+                    optionButton.classList.toggle('selected', isSelected);
+                    optionButton.setAttribute('aria-selected', String(isSelected));
+                });
+            }
+
+            function setCustomSelectOpen(wrapper, open) {
+                if (!wrapper) return;
+                closeCustomSelects(wrapper);
+                wrapper.classList.toggle('open', open);
+                const button = wrapper.querySelector('.custom-select-button');
+                if (button) button.setAttribute('aria-expanded', String(open));
+            }
+
+            function closeCustomSelects(exceptWrapper = null) {
+                customSelects.forEach(wrapper => {
+                    if (wrapper === exceptWrapper) return;
+                    wrapper.classList.remove('open');
+                    const button = wrapper.querySelector('.custom-select-button');
+                    if (button) button.setAttribute('aria-expanded', 'false');
+                });
             }
 
             function renderGroups() {
@@ -2004,7 +2208,7 @@
                 });
 
                 searchBox.addEventListener('click', function(event) {
-                    if (event.target === clearBtn || clearBtn.contains(event.target) || event.target === engineSelect || event.target === searchSubmitBtn || searchSubmitBtn.contains(event.target)) return;
+                    if (event.target.closest('.custom-select') || event.target === clearBtn || clearBtn.contains(event.target) || event.target === engineSelect || event.target === searchSubmitBtn || searchSubmitBtn.contains(event.target)) return;
                     activateSearch();
                     searchInput.focus();
                 });
@@ -2052,6 +2256,7 @@
                 engineSelect.addEventListener('change', function() {
                     state.selectedEngine = engineSelect.value;
                     defaultEngineSelect.value = state.selectedEngine;
+                    syncCustomSelect(defaultEngineSelect);
                     saveState();
                     searchInput.focus();
                 });
@@ -2059,6 +2264,7 @@
                 defaultEngineSelect.addEventListener('change', function() {
                     state.selectedEngine = defaultEngineSelect.value;
                     engineSelect.value = state.selectedEngine;
+                    syncCustomSelect(engineSelect);
                     saveState();
                 });
 
@@ -2138,6 +2344,7 @@
                 });
 
                 document.addEventListener('click', function(event) {
+                    if (!event.target.closest('.custom-select')) closeCustomSelects();
                     if (isFocused && !searchWrapper.contains(event.target) && !event.target.closest('.site-card') && !searchInput.value.trim()) {
                         deactivateSearch();
                     }
@@ -2536,6 +2743,7 @@
                 document.getElementById('siteIcon').value = site.icon || '';
                 document.getElementById('siteColor').value = site.color;
                 document.getElementById('siteSize').value = normalizeSize(site.size);
+                syncCustomSelect(document.getElementById('siteSize'));
                 document.getElementById('siteFeatured').checked = site.featured;
                 deleteCurrentBtn.hidden = false;
                 setStatus('正在编辑：' + site.name);
@@ -2564,6 +2772,7 @@
                 siteForm.reset();
                 document.getElementById('siteColor').value = '#6C8EE0';
                 document.getElementById('siteSize').value = 'normal';
+                syncCustomSelect(document.getElementById('siteSize'));
                 document.getElementById('siteFeatured').checked = activeGroup === '常用';
                 deleteCurrentBtn.hidden = true;
                 siteFormTitle.textContent = '添加网站';
