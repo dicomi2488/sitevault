@@ -892,7 +892,7 @@
 
         .drawer-module-tabs {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 8px;
             margin-bottom: 14px;
         }
@@ -1411,10 +1411,6 @@
                 <i data-lucide="search" style="width:14px;height:14px;"></i>
                 搜索
             </button>
-            <button class="drawer-module-tab" type="button" data-module-target="manager">
-                <i data-lucide="list" style="width:14px;height:14px;"></i>
-                列表
-            </button>
         </div>
 
         <section class="panel" id="sitePanel" data-module-panel="site">
@@ -1476,6 +1472,11 @@
                 </div>
                 <p class="status-line" id="siteFormStatus"></p>
             </form>
+
+            <div class="panel-title" style="margin-top:14px;">
+                <h3>已保存网站</h3>
+            </div>
+            <div class="manager-list" id="managerList"></div>
         </section>
 
         <section class="panel" id="groupPanel" data-module-panel="group" hidden>
@@ -1561,12 +1562,6 @@
             <div class="engine-list" id="engineManagerList"></div>
         </section>
 
-        <section class="panel" id="managerPanel" data-module-panel="manager" hidden>
-            <div class="panel-title">
-                <h3>已保存网站</h3>
-            </div>
-            <div class="manager-list" id="managerList"></div>
-        </section>
     </aside>
 
     <script>
@@ -1659,7 +1654,6 @@
             const sitePanel = document.getElementById('sitePanel');
             const groupPanel = document.getElementById('groupPanel');
             const searchPanel = document.getElementById('searchPanel');
-            const managerPanel = document.getElementById('managerPanel');
             const siteForm = document.getElementById('siteForm');
             const siteFormTitle = document.getElementById('siteFormTitle');
             const siteFormStatus = document.getElementById('siteFormStatus');
@@ -2437,7 +2431,7 @@
 
             function renderManager() {
                 if (!state.sites.length) {
-                    managerList.innerHTML = '<div class="empty-state"><strong>暂无网站</strong><span>切到网站模块添加你的第一个入口。</span></div>';
+                    managerList.innerHTML = '<div class="empty-state"><strong>暂无网站</strong><span>用上方表单添加你的第一个入口。</span></div>';
                     return;
                 }
                 managerList.innerHTML = getOrderedSites().map(site => `
@@ -2656,7 +2650,7 @@
                 }, { passive: true });
 
                 manageBtn.addEventListener('click', () => toggleEditMode());
-                settingsBtn.addEventListener('click', () => openDrawer('manager'));
+                settingsBtn.addEventListener('click', () => openDrawer('site'));
                 closeDrawerBtn.addEventListener('click', closeDrawer);
                 drawerBackdrop.addEventListener('click', closeDrawer);
                 drawerModuleTabs.addEventListener('click', function(event) {
@@ -2751,7 +2745,7 @@
 
             function showDrawerModule(module) {
                 activeDrawerModule = module;
-                [sitePanel, groupPanel, searchPanel, managerPanel].forEach(panel => {
+                [sitePanel, groupPanel, searchPanel].forEach(panel => {
                     panel.hidden = panel.dataset.modulePanel !== module;
                 });
                 drawerModuleTabs.querySelectorAll('[data-module-target]').forEach(button => {
@@ -2759,7 +2753,7 @@
                 });
                 if (module !== 'group') editingGroupName = null;
                 if (module === 'search') syncCustomSelect(defaultEngineSelect);
-                if (module === 'manager') renderManager();
+                if (module === 'site') renderManager();
             }
 
             function showSitePanel() {
@@ -2775,10 +2769,6 @@
                 showDrawerModule('search');
             }
 
-            function showManagerPanel() {
-                showDrawerModule('manager');
-            }
-
             function handleDrawerModuleSwitch(module) {
                 if (module === 'site') {
                     showSitePanel();
@@ -2791,10 +2781,6 @@
                 }
                 if (module === 'search') {
                     showSearchPanel();
-                    return;
-                }
-                if (module === 'manager') {
-                    showManagerPanel();
                 }
             }
 
@@ -3140,7 +3126,6 @@
                 renderCards();
                 renderManager();
                 setStatus('已删除：' + site.name);
-                if (!editingSiteId && activeDrawerModule !== 'manager') closeDrawer();
             }
 
             function resetForm(clearStatus = true) {
@@ -3207,7 +3192,7 @@
                 drawer.classList.add('open');
                 drawerBackdrop.classList.add('open');
                 drawer.setAttribute('aria-hidden', 'false');
-                if (activeDrawerModule === 'manager') renderManager();
+                if (activeDrawerModule === 'site') renderManager();
             }
 
             function closeDrawer() {
