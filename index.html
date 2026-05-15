@@ -368,6 +368,19 @@
             color: var(--text-primary);
         }
 
+        .group-tab[draggable="true"] {
+            cursor: grab;
+        }
+
+        .group-tab.dragging {
+            opacity: 0.45;
+        }
+
+        .group-tab.drag-over {
+            border-color: rgba(108, 142, 224, 0.58);
+            box-shadow: 0 0 0 2px rgba(108, 142, 224, 0.14);
+        }
+
         .group-tab.linked {
             background: rgba(74, 222, 128, 0.12);
             border-color: rgba(74, 222, 128, 0.36);
@@ -376,6 +389,26 @@
 
         .group-tab.linked.active {
             box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.18), 0 0 18px rgba(74, 222, 128, 0.12);
+        }
+
+        .group-add-btn {
+            width: 34px;
+            min-height: 34px;
+            border: 1px dashed rgba(180, 198, 231, 0.30);
+            border-radius: 10px;
+            background: rgba(245, 247, 250, 0.05);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+        }
+
+        .group-add-btn:hover {
+            background: rgba(108, 142, 224, 0.12);
+            border-color: rgba(108, 142, 224, 0.48);
+            color: var(--text-primary);
         }
 
         .cards-grid {
@@ -889,6 +922,54 @@
             gap: 6px;
         }
 
+        .group-site-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .group-site-row {
+            min-height: 46px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 10px;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 9px 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .group-site-row input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+        }
+
+        .group-site-row strong {
+            display: block;
+            color: var(--text-primary);
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .group-site-row span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
         .mini-button {
             width: 32px;
             height: 32px;
@@ -1110,7 +1191,7 @@
             </button>
         </div>
 
-        <section class="panel">
+        <section class="panel" id="sitePanel">
             <div class="panel-title">
                 <h3 id="siteFormTitle">添加网站</h3>
             </div>
@@ -1169,6 +1250,40 @@
                 </div>
                 <p class="status-line" id="siteFormStatus"></p>
             </form>
+        </section>
+
+        <section class="panel" id="groupPanel" hidden>
+            <div class="panel-title">
+                <h3 id="groupFormTitle">管理分组</h3>
+            </div>
+            <form id="groupForm">
+                <div class="form-grid">
+                    <div class="form-field full">
+                        <label for="groupName">分组名</label>
+                        <input id="groupName" name="name" required maxlength="24" placeholder="技术">
+                    </div>
+                </div>
+                <div class="actions-row">
+                    <button class="primary-button" type="submit">
+                        <i data-lucide="save" style="width:16px;height:16px;"></i>
+                        保存分组
+                    </button>
+                    <button class="secondary-button" id="cancelGroupEditBtn" type="button">
+                        <i data-lucide="rotate-ccw" style="width:16px;height:16px;"></i>
+                        取消
+                    </button>
+                    <button class="danger-button" id="deleteGroupBtn" type="button" hidden>
+                        <i data-lucide="trash-2" style="width:16px;height:16px;"></i>
+                        删除分组
+                    </button>
+                </div>
+                <p class="status-line" id="groupFormStatus"></p>
+            </form>
+
+            <div class="panel-title" style="margin-top:14px;">
+                <h3>批量管理网站</h3>
+            </div>
+            <div class="group-site-list" id="groupSiteList"></div>
         </section>
 
         <section class="panel">
@@ -1247,6 +1362,8 @@
             let activeGroup = '全部';
             let editingSiteId = null;
             let selectedSiteId = null;
+            let editingGroupName = null;
+            let draggingGroupName = null;
             let isEditMode = false;
             let draggingSiteId = null;
             let pendingInsertAfterId = null;
@@ -1279,9 +1396,18 @@
             const manageBtn = document.getElementById('manageBtn');
             const addSiteTopBtn = document.getElementById('addSiteTopBtn');
             const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const sitePanel = document.getElementById('sitePanel');
+            const groupPanel = document.getElementById('groupPanel');
             const siteForm = document.getElementById('siteForm');
             const siteFormTitle = document.getElementById('siteFormTitle');
             const siteFormStatus = document.getElementById('siteFormStatus');
+            const groupForm = document.getElementById('groupForm');
+            const groupFormTitle = document.getElementById('groupFormTitle');
+            const groupNameInput = document.getElementById('groupName');
+            const groupFormStatus = document.getElementById('groupFormStatus');
+            const groupSiteList = document.getElementById('groupSiteList');
+            const cancelGroupEditBtn = document.getElementById('cancelGroupEditBtn');
+            const deleteGroupBtn = document.getElementById('deleteGroupBtn');
             const managerList = document.getElementById('managerList');
             const groupList = document.getElementById('groupList');
             const cancelEditBtn = document.getElementById('cancelEditBtn');
@@ -1315,19 +1441,23 @@
             }
 
             function loadState() {
+                const fallbackSites = cloneDefaultSites();
                 const fallback = {
-                    sites: cloneDefaultSites(),
+                    sites: fallbackSites,
                     engines: defaultEngines,
-                    selectedEngine: 'bing'
+                    selectedEngine: 'bing',
+                    groupOrder: buildGroupOrder(fallbackSites)
                 };
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (!raw) return fallback;
                     const parsed = JSON.parse(raw);
+                    const sites = Array.isArray(parsed.sites) && parsed.sites.length ? parsed.sites.map(normalizeSite) : fallback.sites;
                     return {
-                        sites: Array.isArray(parsed.sites) && parsed.sites.length ? parsed.sites.map(normalizeSite) : fallback.sites,
+                        sites,
                         engines: defaultEngines,
-                        selectedEngine: parsed.selectedEngine || 'bing'
+                        selectedEngine: parsed.selectedEngine || 'bing',
+                        groupOrder: normalizeGroupOrder(parsed.groupOrder, sites)
                     };
                 } catch (error) {
                     console.warn('无法读取本地配置，已使用默认数据。', error);
@@ -1338,7 +1468,8 @@
             function saveState() {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
                     sites: state.sites,
-                    selectedEngine: state.selectedEngine
+                    selectedEngine: state.selectedEngine,
+                    groupOrder: state.groupOrder
                 }));
             }
 
@@ -1379,8 +1510,33 @@
                 const rawTags = Array.isArray(value) ? value : String(value || '').split(/[\s,，、/|]+/);
                 const tags = rawTags
                     .map(tag => String(tag).trim().replace(/^#+/, ''))
+                    .filter(tag => tag !== '全部' && tag !== '常用')
                     .filter(Boolean);
                 return [...new Set(tags)].length ? [...new Set(tags)] : ['未分组'];
+            }
+
+            function normalizeGroupName(value) {
+                const name = String(value || '')
+                    .trim()
+                    .replace(/^#+/, '')
+                    .split(/[\s,，、/|]+/)[0]
+                    .trim();
+                return isManagedGroup(name) ? name : '';
+            }
+
+            function buildGroupOrder(sites) {
+                return [...new Set(sites.flatMap(site => normalizeTags(site.tags || site.group || '未分组')))];
+            }
+
+            function normalizeGroupOrder(order, sites) {
+                const existing = Array.isArray(order) ? order.map(normalizeGroupName).filter(Boolean) : [];
+                const derived = buildGroupOrder(sites);
+                return [...new Set([...existing, ...derived])];
+            }
+
+            function ensureGroups(tags) {
+                const nextGroups = normalizeTags(tags);
+                state.groupOrder = normalizeGroupOrder([...state.groupOrder, ...nextGroups], state.sites);
             }
 
             function normalizeUrl(value) {
@@ -1399,8 +1555,8 @@
             }
 
             function getGroups() {
-                const groups = [...new Set(state.sites.flatMap(site => site.tags || [site.group || '未分组']))];
-                return ['全部', '常用', ...groups.sort((a, b) => a.localeCompare(b, 'zh-CN'))];
+                state.groupOrder = normalizeGroupOrder(state.groupOrder, state.sites);
+                return ['全部', '常用', ...state.groupOrder];
             }
 
             function getFilteredSites() {
@@ -1429,12 +1585,17 @@
                 const groups = getGroups();
                 if (!groups.includes(activeGroup)) activeGroup = '全部';
                 const selectedSite = getSelectedSite();
+                const addGroupButton = isEditMode ? `
+                    <button class="group-add-btn" type="button" data-action="add-group" title="添加分组" aria-label="添加分组">
+                        <i data-lucide="plus" style="width:16px;height:16px;"></i>
+                    </button>
+                ` : '';
                 groupTabs.innerHTML = groups.map(group => `
-                    <button class="group-tab ${getGroupTabClasses(group, selectedSite)}" type="button" data-group="${escapeHtml(group)}">
+                    <button class="${getGroupTabClasses(group, selectedSite)}" type="button" data-group="${escapeHtml(group)}" draggable="${isEditMode && isManagedGroup(group) ? 'true' : 'false'}">
                         ${group === '常用' ? '<i data-lucide="star" style="width:14px;height:14px;"></i>' : ''}
                         <span>${escapeHtml(formatGroupLabel(group))}</span>
                     </button>
-                `).join('');
+                `).join('') + addGroupButton;
                 groupList.innerHTML = groups.filter(group => group !== '全部' && group !== '常用').map(group => `<option value="${escapeHtml(group)}"></option>`).join('');
                 lucide.createIcons();
             }
@@ -1450,6 +1611,10 @@
                 if (group === '常用') return site.featured;
                 if (group === '全部') return false;
                 return (site.tags || []).includes(group);
+            }
+
+            function isManagedGroup(group) {
+                return Boolean(group) && group !== '全部' && group !== '常用';
             }
 
             function formatGroupLabel(group) {
@@ -1536,7 +1701,7 @@
                     event.stopPropagation();
                     const currentSite = findSiteById(card.dataset.siteId);
                     if (!currentSite) return;
-                    selectSite(currentSite.id);
+                    setSelectedSite(currentSite.id);
                     startEditing(currentSite);
                     openDrawer();
                 });
@@ -1680,6 +1845,12 @@
             }
 
             function selectSite(siteId) {
+                selectedSiteId = selectedSiteId === siteId ? null : siteId;
+                renderGroups();
+                updateCardSelectionClasses();
+            }
+
+            function setSelectedSite(siteId) {
                 selectedSiteId = siteId;
                 renderGroups();
                 updateCardSelectionClasses();
@@ -1758,6 +1929,26 @@
                     .filter(Boolean);
                 let cursor = 0;
                 state.sites = state.sites.map(site => orderedSet.has(site.id) ? orderedSites[cursor++] : site);
+            }
+
+            function moveDraggedGroupAround(event, targetTab) {
+                const draggedTab = [...groupTabs.querySelectorAll('.group-tab[data-group]')].find(tab => tab.dataset.group === draggingGroupName);
+                if (!draggedTab || !targetTab || draggedTab === targetTab) return;
+                const rect = targetTab.getBoundingClientRect();
+                const shouldInsertAfter = event.clientX > rect.left + rect.width / 2;
+                groupTabs.insertBefore(draggedTab, shouldInsertAfter ? targetTab.nextSibling : targetTab);
+            }
+
+            function commitVisibleGroupOrder() {
+                const orderedGroups = [...groupTabs.querySelectorAll('.group-tab[data-group]')]
+                    .map(tab => tab.dataset.group)
+                    .filter(isManagedGroup);
+                if (orderedGroups.length) {
+                    state.groupOrder = normalizeGroupOrder(orderedGroups, state.sites);
+                    saveState();
+                }
+                draggingGroupName = null;
+                renderGroups();
             }
 
             function renderManager() {
@@ -1850,6 +2041,12 @@
                 });
 
                 groupTabs.addEventListener('click', function(event) {
+                    const addButton = event.target.closest('[data-action="add-group"]');
+                    if (addButton) {
+                        prepareAddGroup();
+                        openDrawer();
+                        return;
+                    }
                     const tab = event.target.closest('.group-tab');
                     if (!tab) return;
                     const group = tab.dataset.group;
@@ -1857,9 +2054,46 @@
                         toggleSelectedSiteGroup(group);
                         return;
                     }
+                    if (isEditMode && isManagedGroup(group)) {
+                        openGroupEditor(group);
+                        return;
+                    }
                     activeGroup = group;
                     renderGroups();
                     renderCards();
+                });
+
+                groupTabs.addEventListener('dragstart', function(event) {
+                    const tab = event.target.closest('.group-tab');
+                    if (!tab || !isEditMode || !isManagedGroup(tab.dataset.group)) return;
+                    draggingGroupName = tab.dataset.group;
+                    event.dataTransfer.effectAllowed = 'move';
+                    event.dataTransfer.setData('text/plain', draggingGroupName);
+                    tab.classList.add('dragging');
+                });
+
+                groupTabs.addEventListener('dragover', function(event) {
+                    const tab = event.target.closest('.group-tab');
+                    if (!tab || !draggingGroupName || !isManagedGroup(tab.dataset.group) || tab.dataset.group === draggingGroupName) return;
+                    event.preventDefault();
+                    tab.classList.add('drag-over');
+                    moveDraggedGroupAround(event, tab);
+                });
+
+                groupTabs.addEventListener('dragleave', function(event) {
+                    const tab = event.target.closest('.group-tab');
+                    if (tab) tab.classList.remove('drag-over');
+                });
+
+                groupTabs.addEventListener('drop', function(event) {
+                    if (!draggingGroupName) return;
+                    event.preventDefault();
+                    commitVisibleGroupOrder();
+                });
+
+                groupTabs.addEventListener('dragend', function() {
+                    if (!draggingGroupName) return;
+                    commitVisibleGroupOrder();
                 });
 
                 document.addEventListener('keydown', function(event) {
@@ -1919,6 +2153,19 @@
                 deleteCurrentBtn.addEventListener('click', function() {
                     if (editingSiteId) deleteSite(editingSiteId);
                 });
+                groupForm.addEventListener('submit', handleGroupSubmit);
+                cancelGroupEditBtn.addEventListener('click', function() {
+                    editingGroupName = null;
+                    showSitePanel();
+                });
+                deleteGroupBtn.addEventListener('click', function() {
+                    if (editingGroupName) deleteGroup(editingGroupName);
+                });
+                groupSiteList.addEventListener('change', function(event) {
+                    const checkbox = event.target.closest('input[data-site-id]');
+                    if (!checkbox || !editingGroupName) return;
+                    setSiteGroupMembership(checkbox.dataset.siteId, editingGroupName, checkbox.checked);
+                });
                 resetDataBtn.addEventListener('click', resetData);
                 siteForm.addEventListener('submit', handleSiteSubmit);
 
@@ -1974,6 +2221,162 @@
                 renderGroups();
                 renderCards();
                 renderManager();
+            }
+
+            function showSitePanel() {
+                sitePanel.hidden = false;
+                groupPanel.hidden = true;
+                editingGroupName = null;
+            }
+
+            function showGroupPanel() {
+                sitePanel.hidden = true;
+                groupPanel.hidden = false;
+            }
+
+            function prepareAddGroup() {
+                selectedSiteId = null;
+                editingGroupName = null;
+                groupForm.reset();
+                groupFormTitle.textContent = '添加分组';
+                groupNameInput.value = '';
+                deleteGroupBtn.hidden = true;
+                setGroupStatus('');
+                renderGroupSiteList(null);
+                showGroupPanel();
+                renderGroups();
+                updateCardSelectionClasses();
+                setTimeout(() => groupNameInput.focus(), 120);
+            }
+
+            function openGroupEditor(group) {
+                if (!isManagedGroup(group)) return;
+                selectedSiteId = null;
+                editingGroupName = group;
+                activeGroup = group;
+                groupFormTitle.textContent = '编辑分组';
+                groupNameInput.value = group;
+                deleteGroupBtn.hidden = false;
+                setGroupStatus('');
+                renderGroupSiteList(group);
+                showGroupPanel();
+                openDrawer();
+                renderGroups();
+                updateCardSelectionClasses();
+            }
+
+            function handleGroupSubmit(event) {
+                event.preventDefault();
+                const nextName = parseGroupName(groupNameInput.value);
+                if (!nextName) {
+                    setGroupStatus('请输入有效分组名。', true);
+                    return;
+                }
+                if (groupExists(nextName) && nextName !== editingGroupName) {
+                    setGroupStatus('这个分组已经存在。', true);
+                    return;
+                }
+                if (editingGroupName) {
+                    renameGroup(editingGroupName, nextName);
+                    editingGroupName = nextName;
+                    groupFormTitle.textContent = '编辑分组';
+                    deleteGroupBtn.hidden = false;
+                    setGroupStatus('分组已更新。');
+                } else {
+                    state.groupOrder = normalizeGroupOrder([...state.groupOrder, nextName], state.sites);
+                    activeGroup = nextName;
+                    editingGroupName = nextName;
+                    groupFormTitle.textContent = '编辑分组';
+                    deleteGroupBtn.hidden = false;
+                    setGroupStatus('分组已添加。');
+                }
+                saveState();
+                renderGroups();
+                renderCards();
+                renderManager();
+                renderGroupSiteList(editingGroupName);
+            }
+
+            function parseGroupName(value) {
+                return normalizeGroupName(value);
+            }
+
+            function groupExists(group) {
+                return getGroups().includes(group);
+            }
+
+            function renameGroup(oldName, nextName) {
+                state.groupOrder = state.groupOrder.map(group => group === oldName ? nextName : group);
+                state.sites.forEach(site => {
+                    if (!(site.tags || []).includes(oldName)) return;
+                    site.tags = normalizeTags(site.tags.map(tag => tag === oldName ? nextName : tag));
+                    site.group = site.tags[0];
+                });
+                state.groupOrder = normalizeGroupOrder(state.groupOrder, state.sites);
+                if (activeGroup === oldName) activeGroup = nextName;
+            }
+
+            function deleteGroup(group) {
+                if (!isManagedGroup(group)) return;
+                const confirmed = confirm('删除分组「' + group + '」？该分组会从所有网站中移除。');
+                if (!confirmed) return;
+                state.groupOrder = state.groupOrder.filter(item => item !== group);
+                state.sites.forEach(site => {
+                    if (!(site.tags || []).includes(group)) return;
+                    const nextTags = site.tags.filter(tag => tag !== group);
+                    site.tags = nextTags.length ? nextTags : ['未分组'];
+                    site.group = site.tags[0];
+                });
+                state.groupOrder = normalizeGroupOrder(state.groupOrder, state.sites);
+                if (activeGroup === group) activeGroup = '全部';
+                editingGroupName = null;
+                saveState();
+                showSitePanel();
+                renderGroups();
+                renderCards();
+                renderManager();
+                setStatus('分组已删除。');
+            }
+
+            function renderGroupSiteList(group) {
+                if (!group) {
+                    groupSiteList.innerHTML = '<div class="empty-state"><strong>保存分组后管理网站</strong><span>添加分组名后，可以批量勾选网站归属。</span></div>';
+                    return;
+                }
+                groupSiteList.innerHTML = state.sites.map(site => `
+                    <label class="group-site-row">
+                        <input type="checkbox" data-site-id="${escapeHtml(site.id)}" ${site.tags.includes(group) ? 'checked' : ''}>
+                        <span>
+                            <strong>${escapeHtml(site.name)}</strong>
+                            <span>${escapeHtml(site.domain)}</span>
+                        </span>
+                    </label>
+                `).join('');
+            }
+
+            function setSiteGroupMembership(siteId, group, checked) {
+                const site = state.sites.find(entry => entry.id === siteId);
+                if (!site || !isManagedGroup(group)) return;
+                const tags = normalizeTags(site.tags || site.group || '未分组');
+                if (checked) {
+                    site.tags = tags.includes(group) ? tags : [...tags, group];
+                    ensureGroups([group]);
+                } else {
+                    const nextTags = tags.filter(tag => tag !== group);
+                    site.tags = nextTags.length ? nextTags : ['未分组'];
+                    ensureGroups(site.tags);
+                }
+                site.group = site.tags[0];
+                saveState();
+                renderGroups();
+                renderCards();
+                renderManager();
+                renderGroupSiteList(group);
+            }
+
+            function setGroupStatus(message, isError = false) {
+                groupFormStatus.textContent = message;
+                groupFormStatus.style.color = isError ? '#FCA5A5' : 'var(--text-muted)';
             }
 
             function activateSearch() {
@@ -2041,6 +2444,7 @@
                     setStatus('请输入有效网址。', true);
                     return;
                 }
+                ensureGroups(site.tags);
                 if (editingSiteId) {
                     state.sites = state.sites.map(entry => entry.id === editingSiteId ? site : entry);
                     selectedSiteId = site.id;
@@ -2060,6 +2464,7 @@
             function startEditing(site) {
                 editingSiteId = site.id;
                 pendingInsertAfterId = null;
+                showSitePanel();
                 siteFormTitle.textContent = '编辑网站';
                 document.getElementById('siteName').value = site.name;
                 document.getElementById('siteGroup').value = (site.tags || [site.group]).filter(Boolean).join(' ');
@@ -2105,6 +2510,7 @@
             function prepareAddSite(afterSiteId) {
                 resetForm();
                 pendingInsertAfterId = afterSiteId;
+                showSitePanel();
                 const tagInput = document.getElementById('siteGroup');
                 if (activeGroup !== '全部' && activeGroup !== '常用') {
                     tagInput.value = activeGroup;
@@ -2126,11 +2532,14 @@
                 const confirmed = confirm('恢复默认数据会清除你当前保存的网站配置，继续？');
                 if (!confirmed) return;
                 state.sites = cloneDefaultSites();
+                state.groupOrder = buildGroupOrder(state.sites);
                 state.selectedEngine = 'bing';
                 activeGroup = '全部';
                 selectedSiteId = null;
+                editingGroupName = null;
                 saveState();
                 resetForm();
+                showSitePanel();
                 renderEngines();
                 renderGroups();
                 renderCards();
