@@ -1638,7 +1638,7 @@
                 event.preventDefault();
                 if (!draggingSiteId || draggingSiteId === targetSiteId) return;
                 event.dataTransfer.dropEffect = 'move';
-                moveDraggedCardBefore(targetSiteId);
+                moveDraggedCardAround(event, targetSiteId);
             }
 
             function handleCardDragEnd() {
@@ -1651,12 +1651,17 @@
                 renderManager();
             }
 
-            function moveDraggedCardBefore(targetSiteId) {
+            function moveDraggedCardAround(event, targetSiteId) {
                 if (!draggingSiteId || draggingSiteId === targetSiteId) return;
                 const draggedCard = getCardElement(draggingSiteId);
                 const targetCard = getCardElement(targetSiteId);
                 if (!draggedCard || !targetCard || draggedCard === targetCard) return;
-                cardsGrid.insertBefore(draggedCard, targetCard);
+                const rect = targetCard.getBoundingClientRect();
+                const columns = getGridColumnCount();
+                const shouldInsertAfter = columns > 1
+                    ? event.clientX > rect.left + rect.width / 2
+                    : event.clientY > rect.top + rect.height / 2;
+                cardsGrid.insertBefore(draggedCard, shouldInsertAfter ? targetCard.nextSibling : targetCard);
             }
 
             function moveDraggedCardToEnd() {
@@ -1669,6 +1674,11 @@
 
             function getCardElement(siteId) {
                 return [...cardsGrid.querySelectorAll('.site-card[data-site-id]')].find(card => card.dataset.siteId === siteId) || null;
+            }
+
+            function getGridColumnCount() {
+                const columns = getComputedStyle(cardsGrid).gridTemplateColumns.split(' ').filter(Boolean);
+                return columns.length || 1;
             }
 
             function commitVisibleCardOrder() {
