@@ -847,6 +847,36 @@
             font-size: 13px;
         }
 
+        .drawer-module-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .drawer-module-tab {
+            min-height: 38px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+        }
+
+        .drawer-module-tab:hover,
+        .drawer-module-tab.active {
+            background: rgba(108, 142, 224, 0.18);
+            border-color: rgba(108, 142, 224, 0.38);
+            color: var(--text-primary);
+        }
+
         .panel {
             border: 1px solid var(--panel-border);
             border-radius: 12px;
@@ -1309,7 +1339,26 @@
             </button>
         </div>
 
-        <section class="panel" id="sitePanel">
+        <div class="drawer-module-tabs" id="drawerModuleTabs" role="tablist" aria-label="管理模块">
+            <button class="drawer-module-tab active" type="button" data-module-target="site">
+                <i data-lucide="square-pen" style="width:14px;height:14px;"></i>
+                网站
+            </button>
+            <button class="drawer-module-tab" type="button" data-module-target="group">
+                <i data-lucide="tags" style="width:14px;height:14px;"></i>
+                分组
+            </button>
+            <button class="drawer-module-tab" type="button" data-module-target="search">
+                <i data-lucide="search" style="width:14px;height:14px;"></i>
+                搜索
+            </button>
+            <button class="drawer-module-tab" type="button" data-module-target="manager">
+                <i data-lucide="list" style="width:14px;height:14px;"></i>
+                列表
+            </button>
+        </div>
+
+        <section class="panel" id="sitePanel" data-module-panel="site">
             <div class="panel-title">
                 <h3 id="siteFormTitle">添加网站</h3>
             </div>
@@ -1370,7 +1419,7 @@
             </form>
         </section>
 
-        <section class="panel" id="groupPanel" hidden>
+        <section class="panel" id="groupPanel" data-module-panel="group" hidden>
             <div class="panel-title">
                 <h3 id="groupFormTitle">管理分组</h3>
             </div>
@@ -1404,7 +1453,7 @@
             <div class="group-site-list" id="groupSiteList"></div>
         </section>
 
-        <section class="panel">
+        <section class="panel" id="searchPanel" data-module-panel="search" hidden>
             <div class="panel-title">
                 <h3>搜索引擎</h3>
             </div>
@@ -1422,7 +1471,7 @@
             </div>
         </section>
 
-        <section class="panel">
+        <section class="panel" id="managerPanel" data-module-panel="manager" hidden>
             <div class="panel-title">
                 <h3>已保存网站</h3>
             </div>
@@ -1482,6 +1531,7 @@
             let selectedSiteId = null;
             let editingGroupName = null;
             let draggingGroupName = null;
+            let activeDrawerModule = 'site';
             let isEditMode = false;
             let draggingSiteId = null;
             let pendingInsertAfterId = null;
@@ -1515,8 +1565,11 @@
             const manageBtn = document.getElementById('manageBtn');
             const addSiteTopBtn = document.getElementById('addSiteTopBtn');
             const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+            const drawerModuleTabs = document.getElementById('drawerModuleTabs');
             const sitePanel = document.getElementById('sitePanel');
             const groupPanel = document.getElementById('groupPanel');
+            const searchPanel = document.getElementById('searchPanel');
+            const managerPanel = document.getElementById('managerPanel');
             const siteForm = document.getElementById('siteForm');
             const siteFormTitle = document.getElementById('siteFormTitle');
             const siteFormStatus = document.getElementById('siteFormStatus');
@@ -1542,6 +1595,7 @@
             function init() {
                 renderEngines();
                 setupCustomSelects();
+                showDrawerModule('site');
                 renderGroups();
                 renderCards();
                 renderManager();
@@ -2391,6 +2445,11 @@
                 });
                 closeDrawerBtn.addEventListener('click', closeDrawer);
                 drawerBackdrop.addEventListener('click', closeDrawer);
+                drawerModuleTabs.addEventListener('click', function(event) {
+                    const button = event.target.closest('[data-module-target]');
+                    if (!button) return;
+                    handleDrawerModuleSwitch(button.dataset.moduleTarget);
+                });
                 cancelEditBtn.addEventListener('click', resetForm);
                 deleteCurrentBtn.addEventListener('click', function() {
                     if (editingSiteId) deleteSite(editingSiteId);
@@ -2470,15 +2529,53 @@
                 renderManager();
             }
 
+            function showDrawerModule(module) {
+                activeDrawerModule = module;
+                [sitePanel, groupPanel, searchPanel, managerPanel].forEach(panel => {
+                    panel.hidden = panel.dataset.modulePanel !== module;
+                });
+                drawerModuleTabs.querySelectorAll('[data-module-target]').forEach(button => {
+                    button.classList.toggle('active', button.dataset.moduleTarget === module);
+                });
+                if (module !== 'group') editingGroupName = null;
+                if (module === 'search') syncCustomSelect(defaultEngineSelect);
+                if (module === 'manager') renderManager();
+            }
+
             function showSitePanel() {
-                sitePanel.hidden = false;
-                groupPanel.hidden = true;
+                showDrawerModule('site');
                 editingGroupName = null;
             }
 
             function showGroupPanel() {
-                sitePanel.hidden = true;
-                groupPanel.hidden = false;
+                showDrawerModule('group');
+            }
+
+            function showSearchPanel() {
+                showDrawerModule('search');
+            }
+
+            function showManagerPanel() {
+                showDrawerModule('manager');
+            }
+
+            function handleDrawerModuleSwitch(module) {
+                if (module === 'site') {
+                    showSitePanel();
+                    return;
+                }
+                if (module === 'group') {
+                    if (!editingGroupName) prepareAddGroup();
+                    else showGroupPanel();
+                    return;
+                }
+                if (module === 'search') {
+                    showSearchPanel();
+                    return;
+                }
+                if (module === 'manager') {
+                    showManagerPanel();
+                }
             }
 
             function prepareAddGroup() {
@@ -2776,7 +2873,7 @@
                 renderCards();
                 renderManager();
                 setStatus('已删除：' + site.name);
-                if (!editingSiteId) closeDrawer();
+                if (!editingSiteId && activeDrawerModule !== 'manager') closeDrawer();
             }
 
             function resetForm(clearStatus = true) {
@@ -2824,8 +2921,8 @@
                 editingGroupName = null;
                 saveState();
                 resetForm();
-                showSitePanel();
                 renderEngines();
+                showDrawerModule(activeDrawerModule);
                 renderGroups();
                 renderCards();
                 renderManager();
@@ -2837,11 +2934,12 @@
                 siteFormStatus.style.color = isError ? '#FCA5A5' : 'var(--text-muted)';
             }
 
-            function openDrawer() {
+            function openDrawer(module = null) {
+                if (module) showDrawerModule(module);
                 drawer.classList.add('open');
                 drawerBackdrop.classList.add('open');
                 drawer.setAttribute('aria-hidden', 'false');
-                renderManager();
+                if (activeDrawerModule === 'manager') renderManager();
             }
 
             function closeDrawer() {
