@@ -181,6 +181,10 @@
             z-index: 6;
         }
 
+        .search-wrapper.select-menu-open {
+            z-index: 60;
+        }
+
         .search-glow-ring {
             position: absolute;
             inset: -4px;
@@ -235,6 +239,7 @@
             position: relative;
             width: 100%;
             z-index: 30;
+            isolation: isolate;
         }
 
         .custom-select.open {
@@ -252,7 +257,10 @@
             border: 1px solid #2D3748;
             border-radius: 10px;
             background: #171D29;
+            background-clip: padding-box;
             color: #F4F7FB;
+            opacity: 1;
+            mix-blend-mode: normal;
             padding: 0 9px 0 11px;
             outline: none;
             cursor: pointer;
@@ -300,8 +308,12 @@
             border: 1px solid #2D3748;
             border-radius: 12px;
             background: #0F172A;
+            background-clip: padding-box;
             display: none;
+            opacity: 1;
+            mix-blend-mode: normal;
             pointer-events: none;
+            z-index: 90;
         }
 
         .custom-select.open .custom-select-menu {
@@ -319,7 +331,10 @@
             border: 0;
             border-radius: 8px;
             background: #0F172A;
+            background-clip: padding-box;
             color: #C7D2E5;
+            opacity: 1;
+            mix-blend-mode: normal;
             padding: 0 9px;
             display: flex;
             align-items: center;
@@ -1774,15 +1789,21 @@
                 wrapper.classList.toggle('open', open);
                 const button = wrapper.querySelector('.custom-select-button');
                 if (button) button.setAttribute('aria-expanded', String(open));
+                searchWrapper.classList.toggle('select-menu-open', open && wrapper.classList.contains('search-select'));
             }
 
             function closeCustomSelects(exceptWrapper = null) {
+                let searchSelectOpen = false;
                 customSelects.forEach(wrapper => {
+                    if (wrapper === exceptWrapper && wrapper.classList.contains('open') && wrapper.classList.contains('search-select')) {
+                        searchSelectOpen = true;
+                    }
                     if (wrapper === exceptWrapper) return;
                     wrapper.classList.remove('open');
                     const button = wrapper.querySelector('.custom-select-button');
                     if (button) button.setAttribute('aria-expanded', 'false');
                 });
+                searchWrapper.classList.toggle('select-menu-open', searchSelectOpen);
             }
 
             function renderGroups() {
