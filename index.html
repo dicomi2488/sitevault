@@ -1683,6 +1683,10 @@
                     <i data-lucide="upload" style="width:16px;height:16px;"></i>
                     导入备份
                 </button>
+                <button class="danger-button" id="clearLocalDataBtn" type="button">
+                    <i data-lucide="eraser" style="width:16px;height:16px;"></i>
+                    清除数据
+                </button>
                 <input id="backupImportInput" type="file" accept="application/json,.json" hidden>
             </div>
             <p class="status-line" id="settingsStatus"></p>
@@ -1817,6 +1821,7 @@
             const resetSettingsBtn = document.getElementById('resetSettingsBtn');
             const exportBackupBtn = document.getElementById('exportBackupBtn');
             const importBackupBtn = document.getElementById('importBackupBtn');
+            const clearLocalDataBtn = document.getElementById('clearLocalDataBtn');
             const backupImportInput = document.getElementById('backupImportInput');
             const settingsStatus = document.getElementById('settingsStatus');
             const particleCanvas = document.getElementById('particleCanvas');
@@ -2525,6 +2530,31 @@
                 renderGroups();
                 renderCards();
                 setSettingsStatus('设置已恢复默认。');
+            }
+
+            function clearLocalData() {
+                const confirmed = confirm('清除所有本地数据？这会删除本地保存的网站、分组、搜索引擎、设置和备份状态。');
+                if (!confirmed) return;
+                localStorage.removeItem(STORAGE_KEY);
+                state.sites = cloneDefaultSites();
+                state.engines = cloneDefaultEngines();
+                state.selectedEngine = 'bing';
+                state.groupOrder = buildGroupOrder(state.sites);
+                state.serverSites = cloneServerSiteSnapshots(currentServerSites);
+                state.settings = normalizeSettings(defaultSettings);
+                activeGroup = '全部';
+                selectedSiteId = null;
+                editingGroupName = null;
+                applyLayoutSettings();
+                resetForm();
+                renderEngines();
+                renderSettingsPanel();
+                showDrawerModule(activeDrawerModule);
+                renderGroups();
+                renderCards();
+                renderManager();
+                renderGroupManager();
+                setSettingsStatus('本地数据已清除。');
             }
 
             async function fetchAllSiteIcons() {
@@ -3415,6 +3445,7 @@
                 resetSettingsBtn.addEventListener('click', resetSettings);
                 exportBackupBtn.addEventListener('click', exportBackup);
                 importBackupBtn.addEventListener('click', () => backupImportInput.click());
+                clearLocalDataBtn.addEventListener('click', clearLocalData);
                 backupImportInput.addEventListener('change', handleBackupImport);
                 engineForm.addEventListener('submit', handleEngineSubmit);
                 engineManagerList.addEventListener('click', function(event) {
