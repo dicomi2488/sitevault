@@ -996,7 +996,7 @@
             </div>
         </div>
 
-        <nav class="group-tabs" id="groupTabs" aria-label="网站分组"></nav>
+        <nav class="group-tabs" id="groupTabs" aria-label="网站标签"></nav>
         <section class="cards-grid" id="cardsGrid" aria-live="polite"></section>
     </main>
 
@@ -1005,7 +1005,7 @@
         <div class="drawer-header">
             <div class="drawer-title">
                 <h2>导航管理</h2>
-                <span>编辑常用网站、分组和搜索入口</span>
+                <span>编辑常用网站、标签和搜索入口</span>
             </div>
             <button class="icon-button" id="closeDrawerBtn" type="button" aria-label="关闭管理面板">
                 <i data-lucide="x" style="width:18px;height:18px;"></i>
@@ -1023,8 +1023,8 @@
                         <input id="siteName" name="name" required maxlength="32" placeholder="GitHub">
                     </div>
                     <div class="form-field">
-                        <label for="siteGroup">分组</label>
-                        <input id="siteGroup" name="group" required maxlength="24" list="groupList" placeholder="开发">
+                        <label for="siteGroup">标签</label>
+                        <input id="siteGroup" name="tags" required maxlength="80" list="groupList" placeholder="技术 资源">
                         <datalist id="groupList"></datalist>
                     </div>
                     <div class="form-field full">
@@ -1086,7 +1086,7 @@
 
     <script>
         (function() {
-            const STORAGE_KEY = 'lucentHubState:v2';
+            const STORAGE_KEY = 'lucentHubState:v3';
             const defaultEngines = [
                 { id: 'bing', name: 'Bing', url: 'https://www.bing.com/search?q={query}' },
                 { id: 'google', name: 'Google', url: 'https://www.google.com/search?q={query}' },
@@ -1096,18 +1096,38 @@
                 { id: 'stackoverflow', name: 'Stack Overflow', url: 'https://stackoverflow.com/search?q={query}' }
             ];
             const defaultSites = [
-                { id: cryptoId(), name: 'GitHub', domain: 'github.com', url: 'https://github.com', desc: '代码托管与协作平台', group: '开发', featured: true, color: '#f0f6fc' },
-                { id: cryptoId(), name: 'MDN', domain: 'developer.mozilla.org', url: 'https://developer.mozilla.org/zh-CN/', desc: 'Web 开发文档与规范', group: '开发', featured: true, color: '#83D0F2' },
-                { id: cryptoId(), name: 'Stack Overflow', domain: 'stackoverflow.com', url: 'https://stackoverflow.com', desc: '程序问题问答社区', group: '开发', featured: false, color: '#F48024' },
-                { id: cryptoId(), name: 'V2EX', domain: 'v2ex.com', url: 'https://www.v2ex.com', desc: '中文技术与创意社区', group: '社区', featured: false, color: '#4F8CC9' },
-                { id: cryptoId(), name: '掘金', domain: 'juejin.cn', url: 'https://juejin.cn', desc: '中文开发者内容社区', group: '社区', featured: false, color: '#1E80FF' },
-                { id: cryptoId(), name: '知乎', domain: 'zhihu.com', url: 'https://www.zhihu.com', desc: '中文问答与专业讨论', group: '社区', featured: false, color: '#1772F6' },
-                { id: cryptoId(), name: 'Claude', domain: 'claude.ai', url: 'https://claude.ai', desc: 'Anthropic AI 助手', group: 'AI', featured: false, color: '#D97757' },
-                { id: cryptoId(), name: 'ChatGPT', domain: 'chatgpt.com', url: 'https://chatgpt.com', desc: 'OpenAI 对话助手', group: 'AI', featured: false, color: '#10A37F' },
-                { id: cryptoId(), name: 'DeepSeek', domain: 'deepseek.com', url: 'https://chat.deepseek.com', desc: '中文 AI 对话与推理', group: 'AI', featured: false, color: '#4D6BFE' },
-                { id: cryptoId(), name: 'Google', domain: 'google.com', url: 'https://www.google.com', desc: '全球搜索引擎', group: '搜索', featured: false, color: '#4285F4' },
-                { id: cryptoId(), name: 'Bing', domain: 'bing.com', url: 'https://www.bing.com', desc: '微软搜索引擎', group: '搜索', featured: false, color: '#008373' },
-                { id: cryptoId(), name: 'Wikipedia', domain: 'wikipedia.org', url: 'https://zh.wikipedia.org', desc: '自由百科全书', group: '资料', featured: false, color: '#000000' }
+                { id: cryptoId(), name: '1Panel.cn', domain: '1panel.cn', url: 'https://1panel.cn/', desc: '国产现代化开源 Linux 面板，容器化部署与运维入口。', tags: ['服务器', '技术', '代理'], featured: true, color: '#1D9BF0' },
+                { id: cryptoId(), name: 'Appicon-forge', domain: 'zhangyu1818.github.io', url: 'https://zhangyu1818.github.io/appicon-forge/', desc: '在线生成 iOS、Android 与 Web 应用图标。', tags: ['技术', '资源'], featured: false, color: '#8B5CF6' },
+                { id: cryptoId(), name: 'BiliBili', domain: 'bilibili.com', url: 'https://www.bilibili.com/', desc: '中文视频、教程与技术内容平台。', tags: ['资源'], featured: false, color: '#00A1D6' },
+                { id: cryptoId(), name: 'Bluesky', domain: 'bsky.app', url: 'https://bsky.app/', desc: '去中心化社交网络，聚集开发者与极客讨论。', tags: ['资源', '论坛'], featured: false, color: '#1185FE' },
+                { id: cryptoId(), name: 'Cloudflare', domain: 'cloudflare-cn.com', url: 'https://www.cloudflare-cn.com/', desc: 'CDN、DNS、防护、Workers 与 Pages 边缘服务。', tags: ['域名', '代理', '技术'], featured: true, color: '#F38020' },
+                { id: cryptoId(), name: 'ClouDNS', domain: 'cloudns.net', url: 'https://www.cloudns.net/', desc: 'DNS 管理服务，提供免费二级域名与解析能力。', tags: ['域名', '技术'], featured: false, color: '#2F80ED' },
+                { id: cryptoId(), name: 'Design Arena', domain: 'designarena.ai', url: 'https://www.designarena.ai/', desc: 'AI 生成结果盲测竞技，可体验多种高级模型。', tags: ['技术', '资源'], featured: false, color: '#A855F7' },
+                { id: cryptoId(), name: 'Docker Proxy', domain: 'docker.aityp.com', url: 'https://docker.aityp.com/', desc: '国内可用的 Docker 镜像加速入口。', tags: ['代理', '技术'], featured: true, color: '#2496ED' },
+                { id: cryptoId(), name: 'eSIM.gg', domain: 'esim.gg', url: 'https://esim.gg/', desc: 'eSIM 套餐与相关资源入口。', tags: ['资源'], featured: false, color: '#22C55E' },
+                { id: cryptoId(), name: 'GitHub Proxy', domain: 'gh-proxy.com', url: 'https://gh-proxy.com/', desc: 'GitHub 资源下载加速，支持多下载源。', tags: ['代理', '技术'], featured: true, color: '#F0F6FC' },
+                { id: cryptoId(), name: 'Gmail', domain: 'google.com', url: 'https://www.google.com/gmail/', desc: 'Google 邮箱服务。', tags: ['邮箱'], featured: true, color: '#EA4335' },
+                { id: cryptoId(), name: 'HideIP Network', domain: 'beta.hideip.network', url: 'https://beta.hideip.network/', desc: '云端浏览器与网络访问辅助工具。', tags: ['代理'], featured: false, color: '#64748B' },
+                { id: cryptoId(), name: 'Huang1111', domain: 'huang1111.cn', url: 'https://huang1111.cn/', desc: '基于 OneDrive 的云盘服务，提供免费空间。', tags: ['云盘'], featured: false, color: '#0EA5E9' },
+                { id: cryptoId(), name: 'IDCFlare', domain: 'idcflare.com', url: 'https://idcflare.com/', desc: 'IDC 资讯与 VPS 测评内容。', tags: ['服务器', '论坛'], featured: false, color: '#F97316' },
+                { id: cryptoId(), name: 'Iwara', domain: 'iwara.tv', url: 'https://www.iwara.tv/', desc: '视频社区与内容资源站。', tags: ['资源'], featured: false, color: '#EF4444' },
+                { id: cryptoId(), name: 'Kevsrv', domain: 'kevsrv.me', url: 'https://kevsrv.me/', desc: '免费二级域名与相关网络服务资源。', tags: ['服务器', '技术'], featured: false, color: '#14B8A6' },
+                { id: cryptoId(), name: 'Massgrave', domain: 'massgrave.dev', url: 'https://massgrave.dev/', desc: 'Windows 与 Office 激活相关的开源项目。', tags: ['资源', '技术'], featured: false, color: '#111827' },
+                { id: cryptoId(), name: 'MEGA', domain: 'mega.nz', url: 'https://mega.nz/', desc: '安全云盘服务，提供免费存储空间。', tags: ['云盘'], featured: false, color: '#D9272E' },
+                { id: cryptoId(), name: 'Mirrorz', domain: 'mirrorz.org', url: 'https://mirrorz.org/', desc: '国内开源镜像站联动检索与镜像源入口。', tags: ['服务器', '资源'], featured: true, color: '#2563EB' },
+                { id: cryptoId(), name: 'NodeLoc', domain: 'nodeloc.cc', url: 'https://nodeloc.cc/', desc: '以技术交流为主的中文论坛。', tags: ['论坛', '技术'], featured: true, color: '#0F766E' },
+                { id: cryptoId(), name: 'NodeSeek', domain: 'nodeseek.com', url: 'https://www.nodeseek.com/', desc: '以技术、服务器和网络资源为主的中文论坛。', tags: ['论坛'], featured: true, color: '#3B82F6' },
+                { id: cryptoId(), name: 'OneDrive', domain: 'onedrive.live.com', url: 'https://onedrive.live.com/', desc: '微软云盘服务。', tags: ['云盘'], featured: false, color: '#0364B8' },
+                { id: cryptoId(), name: '神奇海螺实验室', domain: 'lab.magiconch.com', url: 'https://lab.magiconch.com/', desc: '有趣的小工具、小游戏和实验项目集合。', tags: ['资源', '技术'], featured: false, color: '#F59E0B' },
+                { id: cryptoId(), name: 'Steamora', domain: 'steamora.net', url: 'https://steamora.net/', desc: 'Steam 游戏资源索引与相关信息站。', tags: ['资源'], featured: false, color: '#1B2838' },
+                { id: cryptoId(), name: 'TMail', domain: 'tmail.eu.cc', url: 'https://tmail.eu.cc/login', desc: '教育邮箱入口。', tags: ['邮箱'], featured: false, color: '#38BDF8' },
+                { id: cryptoId(), name: 'Tuta (Tutanota)', domain: 'tutanota.com', url: 'https://tutanota.com/', desc: '注重隐私与安全的邮箱服务。', tags: ['邮箱'], featured: false, color: '#840010' },
+                { id: cryptoId(), name: 'Tweb', domain: 'tweb.2x.nz', url: 'https://tweb.2x.nz', desc: '可访问的 Telegram 网页版入口。', tags: ['资源'], featured: false, color: '#229ED9' },
+                { id: cryptoId(), name: 'US.KG', domain: 'dash.domain.digitalplat.org', url: 'https://dash.domain.digitalplat.org', desc: '免费二级域名管理入口。', tags: ['域名'], featured: false, color: '#10B981' },
+                { id: cryptoId(), name: 'VirusTotal', domain: 'virustotal.com', url: 'https://www.virustotal.com/', desc: '聚合多引擎的文件、URL 与哈希安全分析平台。', tags: ['技术'], featured: true, color: '#394EFF' },
+                { id: cryptoId(), name: 'VPSKnow', domain: 'vpsknow.com', url: 'https://www.vpsknow.com/', desc: 'VPS 评测、平台代理工具与服务器教程。', tags: ['服务器', '技术'], featured: false, color: '#6366F1' },
+                { id: cryptoId(), name: '一个朋友', domain: 'ygpy.net', url: 'https://ygpy.net/', desc: '网络访问工具与机场资源聚合。', tags: ['代理', '资源'], featured: false, color: '#EC4899' },
+                { id: cryptoId(), name: 'Z.org', domain: 'z.org', url: 'https://z.org/', desc: '短域名邮箱与聊天、社区等综合服务。', tags: ['邮箱'], featured: false, color: '#111827' }
             ];
 
             const state = loadState();
@@ -1177,7 +1197,7 @@
 
             function loadState() {
                 const fallback = {
-                    sites: defaultSites,
+                    sites: cloneDefaultSites(),
                     engines: defaultEngines,
                     selectedEngine: 'bing'
                 };
@@ -1203,19 +1223,38 @@
                 }));
             }
 
+            function cloneDefaultSites() {
+                return defaultSites.map(site => ({
+                    ...site,
+                    id: cryptoId(),
+                    tags: [...site.tags],
+                    group: site.tags[0]
+                }));
+            }
+
             function normalizeSite(site) {
                 const url = normalizeUrl(site.url || site.domain || '');
                 const domain = site.domain || getDomain(url);
+                const tags = normalizeTags(site.tags || site.group || '未分组');
                 return {
                     id: site.id || cryptoId(),
                     name: String(site.name || domain || '未命名').trim(),
                     domain,
                     url,
                     desc: String(site.desc || '').trim(),
-                    group: String(site.group || '未分组').trim(),
+                    tags,
+                    group: tags[0],
                     featured: Boolean(site.featured),
                     color: String(site.color || '#6C8EE0').trim()
                 };
+            }
+
+            function normalizeTags(value) {
+                const rawTags = Array.isArray(value) ? value : String(value || '').split(/[\s,，、/|]+/);
+                const tags = rawTags
+                    .map(tag => String(tag).trim().replace(/^#+/, ''))
+                    .filter(Boolean);
+                return [...new Set(tags)].length ? [...new Set(tags)] : ['未分组'];
             }
 
             function normalizeUrl(value) {
@@ -1234,17 +1273,17 @@
             }
 
             function getGroups() {
-                const groups = [...new Set(state.sites.map(site => site.group || '未分组'))];
+                const groups = [...new Set(state.sites.flatMap(site => site.tags || [site.group || '未分组']))];
                 return ['全部', '常用', ...groups.sort((a, b) => a.localeCompare(b, 'zh-CN'))];
             }
 
             function getFilteredSites() {
                 const query = searchInput.value.trim().toLowerCase();
                 return getOrderedSites().filter(site => {
-                    const groupMatch = activeGroup === '全部' || (activeGroup === '常用' ? site.featured : site.group === activeGroup);
+                    const groupMatch = activeGroup === '全部' || (activeGroup === '常用' ? site.featured : (site.tags || []).includes(activeGroup));
                     if (!groupMatch) return false;
                     if (!query) return true;
-                    return [site.name, site.domain, site.desc, site.group].some(value => String(value || '').toLowerCase().includes(query));
+                    return [site.name, site.domain, site.desc, ...(site.tags || [])].some(value => String(value || '').toLowerCase().includes(query));
                 });
             }
 
@@ -1253,12 +1292,16 @@
                 const scored = state.sites.map((site, index) => {
                     let score = index;
                     if (site.featured) score -= 1000;
-                    if (hour >= 6 && hour < 12 && ['开发', '资料', 'AI'].includes(site.group)) score -= 30;
-                    if (hour >= 12 && hour < 18 && ['开发', '搜索', '社区'].includes(site.group)) score -= 30;
-                    if (hour >= 18 && hour < 23 && ['AI', '社区', '资料'].includes(site.group)) score -= 30;
+                    if (hour >= 6 && hour < 12 && hasAnyTag(site, ['技术', '资源', '服务器'])) score -= 30;
+                    if (hour >= 12 && hour < 18 && hasAnyTag(site, ['技术', '论坛', '代理'])) score -= 30;
+                    if (hour >= 18 && hour < 23 && hasAnyTag(site, ['资源', '论坛', '云盘'])) score -= 30;
                     return { site, score };
                 });
                 return scored.sort((a, b) => a.score - b.score).map(item => item.site);
+            }
+
+            function hasAnyTag(site, tags) {
+                return tags.some(tag => (site.tags || []).includes(tag));
             }
 
             function renderEngines() {
@@ -1275,11 +1318,15 @@
                 groupTabs.innerHTML = groups.map(group => `
                     <button class="group-tab ${group === activeGroup ? 'active' : ''}" type="button" data-group="${escapeHtml(group)}">
                         ${group === '常用' ? '<i data-lucide="star" style="width:14px;height:14px;"></i>' : ''}
-                        <span>${escapeHtml(group)}</span>
+                        <span>${escapeHtml(formatGroupLabel(group))}</span>
                     </button>
                 `).join('');
                 groupList.innerHTML = groups.filter(group => group !== '全部' && group !== '常用').map(group => `<option value="${escapeHtml(group)}"></option>`).join('');
                 lucide.createIcons();
+            }
+
+            function formatGroupLabel(group) {
+                return group === '全部' || group === '常用' ? group : '#' + group;
             }
 
             function renderCards() {
@@ -1288,7 +1335,7 @@
                     cardsGrid.innerHTML = `
                         <div class="empty-state">
                             <strong>没有匹配的网站</strong>
-                            <span>换个分组或关键词，也可以添加一个新入口。</span>
+                            <span>换个标签或关键词，也可以添加一个新入口。</span>
                         </div>
                     `;
                     return;
@@ -1310,6 +1357,7 @@
                 card.setAttribute('data-name', site.name.toLowerCase());
                 card.setAttribute('data-domain', site.domain.toLowerCase());
                 card.setAttribute('data-desc', site.desc.toLowerCase());
+                card.setAttribute('data-tags', (site.tags || []).join(' ').toLowerCase());
 
                 const iconWrap = document.createElement('div');
                 iconWrap.className = 'card-icon-wrap';
@@ -1374,7 +1422,7 @@
                     <div class="manager-item" data-id="${escapeHtml(site.id)}">
                         <div class="manager-item-info">
                             <strong>${escapeHtml(site.name)} ${site.featured ? ' · 常用' : ''}</strong>
-                            <span>${escapeHtml(site.group)} · ${escapeHtml(site.domain)}</span>
+                            <span>${escapeHtml((site.tags || []).map(tag => '#' + tag).join(' '))} · ${escapeHtml(site.domain)}</span>
                         </div>
                         <div class="manager-item-actions">
                             <button class="mini-button" type="button" data-action="edit" title="编辑 ${escapeHtml(site.name)}">
@@ -1574,7 +1622,7 @@
                 const site = normalizeSite({
                     id: editingSiteId || cryptoId(),
                     name: data.get('name'),
-                    group: data.get('group'),
+                    tags: data.get('tags') || data.get('group'),
                     url: data.get('url'),
                     desc: data.get('desc'),
                     color: data.get('color') || '#6C8EE0',
@@ -1602,7 +1650,7 @@
                 editingSiteId = site.id;
                 siteFormTitle.textContent = '编辑网站';
                 document.getElementById('siteName').value = site.name;
-                document.getElementById('siteGroup').value = site.group;
+                document.getElementById('siteGroup').value = (site.tags || [site.group]).filter(Boolean).join(' ');
                 document.getElementById('siteUrl').value = site.url;
                 document.getElementById('siteDesc').value = site.desc;
                 document.getElementById('siteColor').value = site.color;
@@ -1636,7 +1684,7 @@
             function resetData() {
                 const confirmed = confirm('恢复默认数据会清除你当前保存的网站配置，继续？');
                 if (!confirmed) return;
-                state.sites = defaultSites.map(site => ({ ...site, id: cryptoId() }));
+                state.sites = cloneDefaultSites();
                 state.selectedEngine = 'bing';
                 activeGroup = '全部';
                 saveState();
@@ -1696,7 +1744,8 @@
                         const name = card.getAttribute('data-name') || '';
                         const domain = card.getAttribute('data-domain') || '';
                         const desc = card.getAttribute('data-desc') || '';
-                        if (name.includes(q) || domain.includes(q) || desc.includes(q)) {
+                        const tags = card.getAttribute('data-tags') || '';
+                        if (name.includes(q) || domain.includes(q) || desc.includes(q) || tags.includes(q)) {
                             const cr = card.getBoundingClientRect();
                             targets.push({ x: cr.left + cr.width / 2, y: cr.top + cr.height / 2 });
                         }
