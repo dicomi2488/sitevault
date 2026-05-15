@@ -1078,6 +1078,23 @@
             padding: 10px;
         }
 
+        .manager-item.active {
+            border-color: #6C8EE0;
+            background: #16223A;
+        }
+
+        .manager-item[draggable="true"] {
+            cursor: grab;
+        }
+
+        .manager-item.dragging {
+            opacity: 0.45;
+        }
+
+        .manager-item.drag-over {
+            border-color: #6C8EE0;
+        }
+
         .manager-item-info {
             min-width: 0;
         }
@@ -1508,6 +1525,11 @@
             </form>
 
             <div class="panel-title" style="margin-top:14px;">
+                <h3>已保存分组</h3>
+            </div>
+            <div class="manager-list" id="groupManagerList"></div>
+
+            <div class="panel-title" style="margin-top:14px;">
                 <h3>批量管理网站</h3>
             </div>
             <div class="group-site-list" id="groupSiteList"></div>
@@ -1616,6 +1638,7 @@
             let selectedSiteId = null;
             let editingGroupName = null;
             let draggingGroupName = null;
+            let suppressGroupManagerClick = false;
             let activeDrawerModule = 'site';
             let isEditMode = false;
             let draggingSiteId = null;
@@ -1661,6 +1684,7 @@
             const groupFormTitle = document.getElementById('groupFormTitle');
             const groupNameInput = document.getElementById('groupName');
             const groupFormStatus = document.getElementById('groupFormStatus');
+            const groupManagerList = document.getElementById('groupManagerList');
             const groupSiteList = document.getElementById('groupSiteList');
             const cancelGroupEditBtn = document.getElementById('cancelGroupEditBtn');
             const deleteGroupBtn = document.getElementById('deleteGroupBtn');
@@ -2417,6 +2441,14 @@
                 groupTabs.insertBefore(draggedTab, shouldInsertAfter ? targetTab.nextSibling : targetTab);
             }
 
+            function moveDraggedGroupItemAround(event, targetItem) {
+                const draggedItem = [...groupManagerList.querySelectorAll('.manager-item[data-group]')].find(item => item.dataset.group === draggingGroupName);
+                if (!draggedItem || !targetItem || draggedItem === targetItem) return;
+                const rect = targetItem.getBoundingClientRect();
+                const shouldInsertAfter = event.clientY > rect.top + rect.height / 2;
+                groupManagerList.insertBefore(draggedItem, shouldInsertAfter ? targetItem.nextSibling : targetItem);
+            }
+
             function commitVisibleGroupOrder() {
                 const orderedGroups = [...groupTabs.querySelectorAll('.group-tab[data-group]')]
                     .map(tab => tab.dataset.group)
@@ -2426,7 +2458,29 @@
                     saveState();
                 }
                 draggingGroupName = null;
+                suppressGroupManagerClick = true;
+                setTimeout(() => {
+                    suppressGroupManagerClick = false;
+                }, 120);
                 renderGroups();
+                renderGroupManager();
+            }
+
+            function commitGroupManagerOrder() {
+                const orderedGroups = [...groupManagerList.querySelectorAll('.manager-item[data-group]')]
+                    .map(item => item.dataset.group)
+                    .filter(isManagedGroup);
+                if (orderedGroups.length) {
+                    state.groupOrder = normalizeGroupOrder(orderedGroups, state.sites);
+                    saveState();
+                }
+                draggingGroupName = null;
+                suppressGroupManagerClick = true;
+                setTimeout(() => {
+                    suppressGroupManagerClick = false;
+                }, 120);
+                renderGroups();
+                renderGroupManager();
             }
 
             function renderManager() {
@@ -2450,6 +2504,34 @@
                         </div>
                     </div>
                 `).join('');
+                lucide.createIcons();
+            }
+
+            function renderGroupManager() {
+                const groups = getGroups().filter(isManagedGroup);
+                if (!groups.length) {
+                    groupManagerList.innerHTML = '<div class="empty-state"><strong>暂无分组</strong><span>用上方表单添加你的第一个分组。</span></div>';
+                    return;
+                }
+                groupManagerList.innerHTML = groups.map(group => {
+                    const siteCount = state.sites.filter(site => isSiteInGroup(site, group)).length;
+                    return `
+                        <div class="manager-item ${group === editingGroupName ? 'active' : ''}" data-group="${escapeHtml(group)}" draggable="true">
+                            <div class="manager-item-info">
+                                <strong>${escapeHtml(formatGroupLabel(group))}</strong>
+                                <span>${siteCount} 个网站</span>
+                            </div>
+                            <div class="manager-item-actions">
+                                <button class="mini-button" type="button" data-action="edit-group" title="编辑 ${escapeHtml(group)}">
+                                    <i data-lucide="pencil" style="width:15px;height:15px;"></i>
+                                </button>
+                                <button class="mini-button danger" type="button" data-action="delete-group" title="删除 ${escapeHtml(group)}">
+                                    <i data-lucide="trash-2" style="width:15px;height:15px;"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
                 lucide.createIcons();
             }
 
@@ -2665,10 +2747,49 @@
                 groupForm.addEventListener('submit', handleGroupSubmit);
                 cancelGroupEditBtn.addEventListener('click', function() {
                     editingGroupName = null;
-                    showSitePanel();
+                    prepareAddGroup();
                 });
                 deleteGroupBtn.addEventListener('click', function() {
                     if (editingGroupName) deleteGroup(editingGroupName);
+                });
+                groupManagerList.addEventListener('click', function(event) {
+                    const item = event.target.closest('.manager-item[data-group]');
+                    if (!item || suppressGroupManagerClick) return;
+                    const group = item.dataset.group;
+                    const deleteButton = event.target.closest('button[data-action="delete-group"]');
+                    if (deleteButton) {
+                        deleteGroup(group);
+                        return;
+                    }
+                    openGroupEditor(group);
+                });
+                groupManagerList.addEventListener('dragstart', function(event) {
+                    const item = event.target.closest('.manager-item[data-group]');
+                    if (!item) return;
+                    draggingGroupName = item.dataset.group;
+                    event.dataTransfer.effectAllowed = 'move';
+                    event.dataTransfer.setData('text/plain', draggingGroupName);
+                    item.classList.add('dragging');
+                });
+                groupManagerList.addEventListener('dragover', function(event) {
+                    const item = event.target.closest('.manager-item[data-group]');
+                    if (!item || !draggingGroupName || item.dataset.group === draggingGroupName) return;
+                    event.preventDefault();
+                    item.classList.add('drag-over');
+                    moveDraggedGroupItemAround(event, item);
+                });
+                groupManagerList.addEventListener('dragleave', function(event) {
+                    const item = event.target.closest('.manager-item[data-group]');
+                    if (item) item.classList.remove('drag-over');
+                });
+                groupManagerList.addEventListener('drop', function(event) {
+                    if (!draggingGroupName) return;
+                    event.preventDefault();
+                    commitGroupManagerOrder();
+                });
+                groupManagerList.addEventListener('dragend', function() {
+                    if (!draggingGroupName) return;
+                    commitGroupManagerOrder();
                 });
                 groupSiteList.addEventListener('change', function(event) {
                     const allCheckbox = event.target.closest('input[data-action="toggle-group-all"]');
@@ -2754,6 +2875,7 @@
                 if (module !== 'group') editingGroupName = null;
                 if (module === 'search') syncCustomSelect(defaultEngineSelect);
                 if (module === 'site') renderManager();
+                if (module === 'group') renderGroupManager();
             }
 
             function showSitePanel() {
@@ -2795,6 +2917,7 @@
                 renderGroupSiteList(null);
                 showGroupPanel();
                 renderGroups();
+                renderGroupManager();
                 updateCardSelectionClasses();
                 setTimeout(() => groupNameInput.focus(), 120);
             }
@@ -2812,6 +2935,7 @@
                 showGroupPanel();
                 openDrawer();
                 renderGroups();
+                renderGroupManager();
                 updateCardSelectionClasses();
             }
 
@@ -2844,6 +2968,7 @@
                 renderGroups();
                 renderCards();
                 renderManager();
+                renderGroupManager();
                 renderGroupSiteList(editingGroupName);
             }
 
@@ -2881,11 +3006,17 @@
                 if (activeGroup === group) activeGroup = '全部';
                 editingGroupName = null;
                 saveState();
-                showSitePanel();
+                groupForm.reset();
+                groupFormTitle.textContent = '添加分组';
+                groupNameInput.value = '';
+                deleteGroupBtn.hidden = true;
+                setGroupStatus('分组已删除。');
+                renderGroupSiteList(null);
+                showGroupPanel();
                 renderGroups();
                 renderCards();
                 renderManager();
-                setStatus('分组已删除。');
+                renderGroupManager();
             }
 
             function renderGroupSiteList(group) {
@@ -2937,6 +3068,7 @@
                 renderGroups();
                 renderCards();
                 renderManager();
+                renderGroupManager();
                 renderGroupSiteList(group);
             }
 
@@ -2957,6 +3089,7 @@
                 renderGroups();
                 renderCards();
                 renderManager();
+                renderGroupManager();
                 renderGroupSiteList(group);
             }
 
