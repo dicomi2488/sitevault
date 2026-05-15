@@ -1707,9 +1707,10 @@
                 { id: 'stackoverflow', name: 'Stack Overflow', url: 'https://stackoverflow.com/search?q={query}', icon: 'https://stackoverflow.com/favicon.ico', builtin: true }
             ];
             const defaultSites = [
+                { id: cryptoId(), name: 'BiliBili', domain: 'bilibili.com', url: 'https://www.bilibili.com/', desc: '中文视频、教程与技术内容平台。', tags: ['资源'], featured: true, color: '#00A1D6' },
+                { id: cryptoId(), name: 'NodeLoc', domain: 'nodeloc.cc', url: 'https://nodeloc.cc/', desc: '以技术交流为主的中文论坛。', tags: ['论坛', '技术'], featured: true, color: '#0F766E' },
                 { id: cryptoId(), name: '1Panel.cn', domain: '1panel.cn', url: 'https://1panel.cn/', desc: '国产现代化开源 Linux 面板，容器化部署与运维入口。', tags: ['服务器', '技术', '代理'], featured: false, color: '#1D9BF0' },
                 { id: cryptoId(), name: 'Appicon-forge', domain: 'zhangyu1818.github.io', url: 'https://zhangyu1818.github.io/appicon-forge/', desc: '在线生成 iOS、Android 与 Web 应用图标。', tags: ['技术', '资源'], featured: false, color: '#8B5CF6' },
-                { id: cryptoId(), name: 'BiliBili', domain: 'bilibili.com', url: 'https://www.bilibili.com/', desc: '中文视频、教程与技术内容平台。', tags: ['资源'], featured: true, color: '#00A1D6' },
                 { id: cryptoId(), name: 'Bluesky', domain: 'bsky.app', url: 'https://bsky.app/', desc: '去中心化社交网络，聚集开发者与极客讨论。', tags: ['资源', '论坛'], featured: false, color: '#1185FE' },
                 { id: cryptoId(), name: 'Cloudflare', domain: 'cloudflare-cn.com', url: 'https://www.cloudflare-cn.com/', desc: 'CDN、DNS、防护、Workers 与 Pages 边缘服务。', tags: ['域名', '代理', '技术'], featured: false, color: '#F38020' },
                 { id: cryptoId(), name: 'ClouDNS', domain: 'cloudns.net', url: 'https://www.cloudns.net/', desc: 'DNS 管理服务，提供免费二级域名与解析能力。', tags: ['域名', '技术'], featured: false, color: '#2F80ED' },
@@ -1729,7 +1730,6 @@
                 { id: cryptoId(), name: 'Massgrave', domain: 'massgrave.dev', url: 'https://massgrave.dev/', desc: 'Windows 与 Office 激活相关的开源项目。', tags: ['资源', '技术'], featured: false, color: '#111827' },
                 { id: cryptoId(), name: 'MEGA', domain: 'mega.nz', url: 'https://mega.nz/', desc: '安全云盘服务，提供免费存储空间。', tags: ['云盘'], featured: false, color: '#D9272E' },
                 { id: cryptoId(), name: 'Mirrorz', domain: 'mirrorz.org', url: 'https://mirrorz.org/', desc: '国内开源镜像站联动检索与镜像源入口。', tags: ['服务器', '资源'], featured: false, color: '#2563EB' },
-                { id: cryptoId(), name: 'NodeLoc', domain: 'nodeloc.cc', url: 'https://nodeloc.cc/', desc: '以技术交流为主的中文论坛。', tags: ['论坛', '技术'], featured: true, color: '#0F766E' },
                 { id: cryptoId(), name: 'NodeSeek', domain: 'nodeseek.com', url: 'https://www.nodeseek.com/', desc: '以技术、服务器和网络资源为主的中文论坛。', tags: ['论坛'], featured: false, color: '#3B82F6' },
                 { id: cryptoId(), name: 'OneDrive', domain: 'onedrive.live.com', url: 'https://onedrive.live.com/', desc: '微软云盘服务。', tags: ['云盘'], featured: false, color: '#0364B8' },
                 { id: cryptoId(), name: '神奇海螺实验室', domain: 'lab.magiconch.com', url: 'https://lab.magiconch.com/', desc: '有趣的小工具、小游戏和实验项目集合。', tags: ['资源', '技术'], featured: false, color: '#F59E0B' },
