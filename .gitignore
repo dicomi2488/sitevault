@@ -1,0 +1,4 @@
+.deploy-temp/
+.netlify/
+Thumbs.db
+Desktop.ini

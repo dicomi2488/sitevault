@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucent Hub - 导航</title>
+    <title>站点仓 - 导航</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -630,6 +630,24 @@
             min-width: 0;
         }
 
+        .site-card.proxy-needed::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 18px;
+            height: 18px;
+            background-color: rgba(255, 255, 255, 0.92);
+            -webkit-mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZD0iTSAyNi4wNzAzMTMgMy45OTYwOTQgQyAyNS43MzQzNzUgNC4wMTE3MTkgMjUuNDE3OTY5IDQuMTA5Mzc1IDI1LjEzNjcxOSA0LjIxODc1IEwgMjUuMTMyODEzIDQuMjE4NzUgQyAyNC44NDc2NTYgNC4zMzIwMzEgMjMuNDkyMTg4IDQuOTAyMzQ0IDIxLjQzMzU5NCA1Ljc2NTYyNSBDIDE5LjM3NSA2LjYzMjgxMyAxNi43MDMxMjUgNy43NTc4MTMgMTQuMDUwNzgxIDguODc1IEMgOC43NTM5MDYgMTEuMTA1NDY5IDMuNTQ2ODc1IDEzLjMwMDc4MSAzLjU0Njg3NSAxMy4zMDA3ODEgTCAzLjYwOTM3NSAxMy4yNzczNDQgQyAzLjYwOTM3NSAxMy4yNzczNDQgMy4yNSAxMy4zOTQ1MzEgMi44NzUgMTMuNjUyMzQ0IEMgMi42ODM1OTQgMTMuNzc3MzQ0IDIuNDcyNjU2IDEzLjk0OTIxOSAyLjI4OTA2MyAxNC4yMTg3NSBDIDIuMTA1NDY5IDE0LjQ4ODI4MSAxLjk1NzAzMSAxNC45MDIzNDQgMi4wMTE3MTkgMTUuMzI4MTI1IEMgMi4xMDE1NjMgMTYuMDUwNzgxIDIuNTcwMzEzIDE2LjQ4NDM3NSAyLjkwNjI1IDE2LjcyMjY1NiBDIDMuMjQ2MDk0IDE2Ljk2NDg0NCAzLjU3MDMxMyAxNy4wNzgxMjUgMy41NzAzMTMgMTcuMDc4MTI1IEwgMy41NzgxMjUgMTcuMDc4MTI1IEwgOC40NjA5MzggMTguNzIyNjU2IEMgOC42Nzk2ODggMTkuNDI1NzgxIDkuOTQ5MjE5IDIzLjU5NzY1NiAxMC4yNTM5MDYgMjQuNTU4NTk0IEMgMTAuNDMzNTk0IDI1LjEzMjgxMyAxMC42MDkzNzUgMjUuNDkyMTg4IDEwLjgyODEyNSAyNS43NjU2MjUgQyAxMC45MzM1OTQgMjUuOTA2MjUgMTEuMDU4NTk0IDI2LjAyMzQzOCAxMS4yMDcwMzEgMjYuMTE3MTg4IEMgMTEuMjY1NjI1IDI2LjE1MjM0NCAxMS4zMjgxMjUgMjYuMTc5Njg4IDExLjM5MDYyNSAyNi4yMDMxMjUgQyAxMS40MTAxNTYgMjYuMjE0ODQ0IDExLjQyOTY4OCAyNi4yMTg3NSAxMS40NTMxMjUgMjYuMjIyNjU2IEwgMTEuNDAyMzQ0IDI2LjIxMDkzOCBDIDExLjQxNzk2OSAyNi4yMTQ4NDQgMTEuNDI5Njg4IDI2LjIyNjU2MyAxMS40NDE0MDYgMjYuMjMwNDY5IEMgMTEuNDgwNDY5IDI2LjI0MjE4OCAxMS41MDc4MTMgMjYuMjQ2MDk0IDExLjU1ODU5NCAyNi4yNTM5MDYgQyAxMi4zMzIwMzEgMjYuNDg4MjgxIDEyLjk1MzEyNSAyNi4wMDc4MTMgMTIuOTUzMTI1IDI2LjAwNzgxMyBMIDEyLjk4ODI4MSAyNS45ODA0NjkgTCAxNS44NzEwOTQgMjMuMzU1NDY5IEwgMjAuNzAzMTI1IDI3LjA2MjUgTCAyMC44MTI1IDI3LjEwOTM3NSBDIDIxLjgyMDMxMyAyNy41NTA3ODEgMjIuODM5ODQ0IDI3LjMwNDY4OCAyMy4zNzg5MDYgMjYuODcxMDk0IEMgMjMuOTIxODc1IDI2LjQzMzU5NCAyNC4xMzI4MTMgMjUuODc1IDI0LjEzMjgxMyAyNS44NzUgTCAyNC4xNjc5NjkgMjUuNzg1MTU2IEwgMjcuOTAyMzQ0IDYuNjU2MjUgQyAyOC4wMDc4MTMgNi4xODM1OTQgMjguMDM1MTU2IDUuNzQyMTg4IDI3LjkxNzk2OSA1LjMxMjUgQyAyNy44MDA3ODEgNC44ODI4MTMgMjcuNSA0LjQ4MDQ2OSAyNy4xMzY3MTkgNC4yNjU2MjUgQyAyNi43Njk1MzEgNC4wNDY4NzUgMjYuNDA2MjUgMy45ODA0NjkgMjYuMDcwMzEzIDMuOTk2MDk0IFogTSAyNS45Njg3NSA2LjA0Njg3NSBDIDI1Ljk2NDg0NCA2LjEwOTM3NSAyNS45NzY1NjMgNi4xMDE1NjMgMjUuOTQ5MjE5IDYuMjIyNjU2IEwgMjUuOTQ5MjE5IDYuMjM0Mzc1IEwgMjIuMjUgMjUuMTY0MDYzIEMgMjIuMjM0Mzc1IDI1LjE5MTQwNiAyMi4yMDcwMzEgMjUuMjUgMjIuMTMyODEzIDI1LjMwODU5NCBDIDIyLjA1NDY4OCAyNS4zNzEwOTQgMjEuOTkyMTg4IDI1LjQxMDE1NiAyMS42Njc5NjkgMjUuMjgxMjUgTCAxNS43NTc4MTMgMjAuNzUgTCAxMi4xODc1IDI0LjAwMzkwNiBMIDEyLjkzNzUgMTkuMjE0ODQ0IEMgMTIuOTM3NSAxOS4yMTQ4NDQgMjIuMTk1MzEzIDEwLjU4NTkzOCAyMi41OTM3NSAxMC4yMTQ4NDQgQyAyMi45OTIxODggOS44NDM3NSAyMi44NTkzNzUgOS43NjU2MjUgMjIuODU5Mzc1IDkuNzY1NjI1IEMgMjIuODg2NzE5IDkuMzEyNSAyMi4yNTc4MTMgOS42MzI4MTMgMjIuMjU3ODEzIDkuNjMyODEzIEwgMTAuMDgyMDMxIDE3LjE3NTc4MSBMIDEwLjA3ODEyNSAxNy4xNTYyNSBMIDQuMjQyMTg4IDE1LjE5MTQwNiBMIDQuMjQyMTg4IDE1LjE4NzUgQyA0LjIzODI4MSAxNS4xODc1IDQuMjMwNDY5IDE1LjE4MzU5NCA0LjIyNjU2MyAxNS4xODM1OTQgQyA0LjIzMDQ2OSAxNS4xODM1OTQgNC4yNTc4MTMgMTUuMTcxODc1IDQuMjU3ODEzIDE1LjE3MTg3NSBMIDQuMjg5MDYzIDE1LjE1NjI1IEwgNC4zMjAzMTMgMTUuMTQ0NTMxIEMgNC4zMjAzMTMgMTUuMTQ0NTMxIDkuNTMxMjUgMTIuOTQ5MjE5IDE0LjgyODEyNSAxMC43MTg3NSBDIDE3LjQ4MDQ2OSA5LjYwMTU2MyAyMC4xNTIzNDQgOC40NzY1NjMgMjIuMjA3MDMxIDcuNjA5Mzc1IEMgMjQuMjYxNzE5IDYuNzQ2MDk0IDI1Ljc4MTI1IDYuMTEzMjgxIDI1Ljg2NzE4OCA2LjA3ODEyNSBDIDI1Ljk0OTIxOSA2LjA0Njg3NSAyNS45MTAxNTYgNi4wNDY4NzUgMjUuOTY4NzUgNi4wNDY4NzUgWiIvPjwvc3ZnPg==') center / contain no-repeat;
+            mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHBhdGggZD0iTSAyNi4wNzAzMTMgMy45OTYwOTQgQyAyNS43MzQzNzUgNC4wMTE3MTkgMjUuNDE3OTY5IDQuMTA5Mzc1IDI1LjEzNjcxOSA0LjIxODc1IEwgMjUuMTMyODEzIDQuMjE4NzUgQyAyNC44NDc2NTYgNC4zMzIwMzEgMjMuNDkyMTg4IDQuOTAyMzQ0IDIxLjQzMzU5NCA1Ljc2NTYyNSBDIDE5LjM3NSA2LjYzMjgxMyAxNi43MDMxMjUgNy43NTc4MTMgMTQuMDUwNzgxIDguODc1IEMgOC43NTM5MDYgMTEuMTA1NDY5IDMuNTQ2ODc1IDEzLjMwMDc4MSAzLjU0Njg3NSAxMy4zMDA3ODEgTCAzLjYwOTM3NSAxMy4yNzczNDQgQyAzLjYwOTM3NSAxMy4yNzczNDQgMy4yNSAxMy4zOTQ1MzEgMi44NzUgMTMuNjUyMzQ0IEMgMi42ODM1OTQgMTMuNzc3MzQ0IDIuNDcyNjU2IDEzLjk0OTIxOSAyLjI4OTA2MyAxNC4yMTg3NSBDIDIuMTA1NDY5IDE0LjQ4ODI4MSAxLjk1NzAzMSAxNC45MDIzNDQgMi4wMTE3MTkgMTUuMzI4MTI1IEMgMi4xMDE1NjMgMTYuMDUwNzgxIDIuNTcwMzEzIDE2LjQ4NDM3NSAyLjkwNjI1IDE2LjcyMjY1NiBDIDMuMjQ2MDk0IDE2Ljk2NDg0NCAzLjU3MDMxMyAxNy4wNzgxMjUgMy41NzAzMTMgMTcuMDc4MTI1IEwgMy41NzgxMjUgMTcuMDc4MTI1IEwgOC40NjA5MzggMTguNzIyNjU2IEMgOC42Nzk2ODggMTkuNDI1NzgxIDkuOTQ5MjE5IDIzLjU5NzY1NiAxMC4yNTM5MDYgMjQuNTU4NTk0IEMgMTAuNDMzNTk0IDI1LjEzMjgxMyAxMC42MDkzNzUgMjUuNDkyMTg4IDEwLjgyODEyNSAyNS43NjU2MjUgQyAxMC45MzM1OTQgMjUuOTA2MjUgMTEuMDU4NTk0IDI2LjAyMzQzOCAxMS4yMDcwMzEgMjYuMTE3MTg4IEMgMTEuMjY1NjI1IDI2LjE1MjM0NCAxMS4zMjgxMjUgMjYuMTc5Njg4IDExLjM5MDYyNSAyNi4yMDMxMjUgQyAxMS40MTAxNTYgMjYuMjE0ODQ0IDExLjQyOTY4OCAyNi4yMTg3NSAxMS40NTMxMjUgMjYuMjIyNjU2IEwgMTEuNDAyMzQ0IDI2LjIxMDkzOCBDIDExLjQxNzk2OSAyNi4yMTQ4NDQgMTEuNDI5Njg4IDI2LjIyNjU2MyAxMS40NDE0MDYgMjYuMjMwNDY5IEMgMTEuNDgwNDY5IDI2LjI0MjE4OCAxMS41MDc4MTMgMjYuMjQ2MDk0IDExLjU1ODU5NCAyNi4yNTM5MDYgQyAxMi4zMzIwMzEgMjYuNDg4MjgxIDEyLjk1MzEyNSAyNi4wMDc4MTMgMTIuOTUzMTI1IDI2LjAwNzgxMyBMIDEyLjk4ODI4MSAyNS45ODA0NjkgTCAxNS44NzEwOTQgMjMuMzU1NDY5IEwgMjAuNzAzMTI1IDI3LjA2MjUgTCAyMC44MTI1IDI3LjEwOTM3NSBDIDIxLjgyMDMxMyAyNy41NTA3ODEgMjIuODM5ODQ0IDI3LjMwNDY4OCAyMy4zNzg5MDYgMjYuODcxMDk0IEMgMjMuOTIxODc1IDI2LjQzMzU5NCAyNC4xMzI4MTMgMjUuODc1IDI0LjEzMjgxMyAyNS44NzUgTCAyNC4xNjc5NjkgMjUuNzg1MTU2IEwgMjcuOTAyMzQ0IDYuNjU2MjUgQyAyOC4wMDc4MTMgNi4xODM1OTQgMjguMDM1MTU2IDUuNzQyMTg4IDI3LjkxNzk2OSA1LjMxMjUgQyAyNy44MDA3ODEgNC44ODI4MTMgMjcuNSA0LjQ4MDQ2OSAyNy4xMzY3MTkgNC4yNjU2MjUgQyAyNi43Njk1MzEgNC4wNDY4NzUgMjYuNDA2MjUgMy45ODA0NjkgMjYuMDcwMzEzIDMuOTk2MDk0IFogTSAyNS45Njg3NSA2LjA0Njg3NSBDIDI1Ljk2NDg0NCA2LjEwOTM3NSAyNS45NzY1NjMgNi4xMDE1NjMgMjUuOTQ5MjE5IDYuMjIyNjU2IEwgMjUuOTQ5MjE5IDYuMjM0Mzc1IEwgMjIuMjUgMjUuMTY0MDYzIEMgMjIuMjM0Mzc1IDI1LjE5MTQwNiAyMi4yMDcwMzEgMjUuMjUgMjIuMTMyODEzIDI1LjMwODU5NCBDIDIyLjA1NDY4OCAyNS4zNzEwOTQgMjEuOTkyMTg4IDI1LjQxMDE1NiAyMS42Njc5NjkgMjUuMjgxMjUgTCAxNS43NTc4MTMgMjAuNzUgTCAxMi4xODc1IDI0LjAwMzkwNiBMIDEyLjkzNzUgMTkuMjE0ODQ0IEMgMTIuOTM3NSAxOS4yMTQ4NDQgMjIuMTk1MzEzIDEwLjU4NTkzOCAyMi41OTM3NSAxMC4yMTQ4NDQgQyAyMi45OTIxODggOS44NDM3NSAyMi44NTkzNzUgOS43NjU2MjUgMjIuODU5Mzc1IDkuNzY1NjI1IEMgMjIuODg2NzE5IDkuMzEyNSAyMi4yNTc4MTMgOS42MzI4MTMgMjIuMjU3ODEzIDkuNjMyODEzIEwgMTAuMDgyMDMxIDE3LjE3NTc4MSBMIDEwLjA3ODEyNSAxNy4xNTYyNSBMIDQuMjQyMTg4IDE1LjE5MTQwNiBMIDQuMjQyMTg4IDE1LjE4NzUgQyA0LjIzODI4MSAxNS4xODc1IDQuMjMwNDY5IDE1LjE4MzU5NCA0LjIyNjU2MyAxNS4xODM1OTQgQyA0LjIzMDQ2OSAxNS4xODM1OTQgNC4yNTc4MTMgMTUuMTcxODc1IDQuMjU3ODEzIDE1LjE3MTg3NSBMIDQuMjg5MDYzIDE1LjE1NjI1IEwgNC4zMjAzMTMgMTUuMTQ0NTMxIEMgNC4zMjAzMTMgMTUuMTQ0NTMxIDkuNTMxMjUgMTIuOTQ5MjE5IDE0LjgyODEyNSAxMC43MTg3NSBDIDE3LjQ4MDQ2OSA5LjYwMTU2MyAyMC4xNTIzNDQgOC40NzY1NjMgMjIuMjA3MDMxIDcuNjA5Mzc1IEMgMjQuMjYxNzE5IDYuNzQ2MDk0IDI1Ljc4MTI1IDYuMTEzMjgxIDI1Ljg2NzE4OCA2LjA3ODEyNSBDIDI1Ljk0OTIxOSA2LjA0Njg3NSAyNS45MTAxNTYgNi4wNDY4NzUgMjUuOTY4NzUgNi4wNDY4NzUgWiIvPjwvc3ZnPg==') center / contain no-repeat;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        body.light-theme .site-card.proxy-needed::after {
+            background-color: rgba(15, 23, 42, 0.92);
+        }
+
         .site-card:hover {
             background: var(--glass-hover);
             transform: translateY(-3px);
@@ -669,6 +687,16 @@
         .site-card.drag-over {
             border-color: rgba(108, 142, 224, 0.55);
             box-shadow: 0 0 0 2px rgba(108, 142, 224, 0.18), 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .cards-grid.searching .site-card {
+            animation: none;
+            opacity: 1;
+            transition: background 280ms ease, transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 280ms ease, filter 400ms ease;
+        }
+
+        .cards-grid.searching .site-card.dragging {
+            opacity: 0.45;
         }
 
         .card-icon-wrap {
@@ -1022,28 +1050,6 @@
             grid-column: 1 / -1;
         }
 
-        .background-preview {
-            min-height: 96px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.05);
-            background-size: cover;
-            background-position: center center;
-            background-repeat: no-repeat;
-            display: flex;
-            align-items: flex-end;
-            padding: 10px;
-            color: var(--text-secondary);
-            font-size: 12px;
-            line-height: 1.3;
-            overflow: hidden;
-        }
-
-        .background-preview.has-image {
-            color: #fff;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
-        }
-
         .background-url-row {
             display: grid;
             grid-template-columns: 1fr auto;
@@ -1112,7 +1118,7 @@
             position: fixed;
             right: 18px;
             bottom: 18px;
-            z-index: 70;
+            z-index: 90;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -1161,6 +1167,63 @@
             border-radius: inherit;
             background: #6C8EE0;
             transition: width 180ms ease;
+        }
+
+        .icon-warmup-hint {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 80;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(10, 14, 22, 0.94);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+            color: var(--text-primary);
+            width: min(320px, calc(100vw - 36px));
+        }
+
+        .icon-warmup-hint[hidden] {
+            display: none;
+        }
+
+        .icon-warmup-hint .hint-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .icon-warmup-hint .hint-title {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .icon-warmup-hint .hint-body {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .icon-warmup-hint .hint-action {
+            flex-shrink: 0;
+            min-height: 32px;
+            padding: 0 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(108, 142, 224, 0.32);
+            background: rgba(108, 142, 224, 0.18);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .icon-warmup-hint .hint-action:disabled {
+            opacity: 0.7;
+            cursor: progress;
         }
 
         .actions-row {
@@ -1373,6 +1436,330 @@
             color: #FCA5A5;
         }
 
+        body.light-theme {
+            color-scheme: light;
+            --bg-deep: #F4F7FB;
+            --glass-default: rgba(255, 255, 255, 0.82);
+            --glass-hover: rgba(255, 255, 255, 0.94);
+            --glass-elevated: rgba(255, 255, 255, 0.98);
+            --panel-bg: rgba(255, 255, 255, 0.88);
+            --panel-border: rgba(15, 23, 42, 0.10);
+            --text-primary: #0F172A;
+            --text-secondary: #334155;
+            --text-muted: #64748B;
+            --accent: #2563EB;
+            --accent-strong: #1D4ED8;
+            --accent-glow: rgba(37, 99, 235, 0.16);
+        }
+
+        body.light-theme * {
+            scrollbar-color: rgba(100, 116, 139, 0.34) transparent;
+        }
+
+        body.light-theme *::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.34);
+        }
+
+        body.light-theme *::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.48);
+        }
+
+        body.light-theme #blurTint {
+            background: rgba(244, 247, 251, 0);
+        }
+
+        body.light-theme #blurTint.active {
+            background: rgba(255, 255, 255, 0.42);
+        }
+
+        body.light-theme .icon-button,
+        body.light-theme .text-button {
+            border-color: rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.84);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .icon-button:hover,
+        body.light-theme .text-button:hover {
+            background: rgba(255, 255, 255, 0.96);
+            border-color: rgba(37, 99, 235, 0.20);
+        }
+
+        body.light-theme .icon-button.active,
+        body.light-theme .text-button.active {
+            background: rgba(37, 99, 235, 0.12);
+            border-color: rgba(37, 99, 235, 0.28);
+            color: var(--accent);
+        }
+
+        body.light-theme .search-box {
+            background: rgba(255, 255, 255, 0.86);
+            border-color: rgba(15, 23, 42, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 26px rgba(15, 23, 42, 0.08);
+        }
+
+        body.light-theme .search-box:hover {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 10px 28px rgba(15, 23, 42, 0.10);
+        }
+
+        body.light-theme .search-box.focused {
+            background: rgba(255, 255, 255, 0.98);
+            border-color: rgba(37, 99, 235, 0.28);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 12px 32px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(37, 99, 235, 0.10);
+        }
+
+        body.light-theme .custom-select-button {
+            border-color: rgba(15, 23, 42, 0.10);
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .custom-select-button:hover,
+        body.light-theme .custom-select.open .custom-select-button {
+            background: rgba(248, 250, 252, 0.98);
+            border-color: rgba(37, 99, 235, 0.18);
+        }
+
+        body.light-theme .custom-select-button i {
+            color: var(--text-muted);
+        }
+
+        body.light-theme .custom-select.open .custom-select-button i {
+            color: var(--text-primary);
+        }
+
+        body.light-theme .custom-select-menu {
+            border-color: rgba(15, 23, 42, 0.10);
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
+        }
+
+        body.light-theme .custom-select-option {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        body.light-theme .custom-select-option:hover {
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .custom-select-option.selected {
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--accent-strong);
+        }
+
+        body.light-theme .custom-select-icon,
+        body.light-theme .engine-icon {
+            background: rgba(37, 99, 235, 0.10);
+            color: var(--accent-strong);
+        }
+
+        body.light-theme .search-box input::placeholder {
+            color: rgba(100, 116, 139, 0.72);
+        }
+
+        body.light-theme .clear-btn {
+            background: rgba(148, 163, 184, 0.14);
+            color: var(--text-secondary);
+        }
+
+        body.light-theme .clear-btn:hover {
+            background: rgba(148, 163, 184, 0.22);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .group-tab {
+            border-color: rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.80);
+            color: var(--text-secondary);
+        }
+
+        body.light-theme .group-tab.active,
+        body.light-theme .group-tab:hover {
+            background: rgba(37, 99, 235, 0.10);
+            border-color: rgba(37, 99, 235, 0.24);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .group-tab.linked {
+            background: rgba(16, 185, 129, 0.10);
+            border-color: rgba(16, 185, 129, 0.22);
+            color: #065F46;
+        }
+
+        body.light-theme .group-tab.drag-over {
+            border-color: rgba(37, 99, 235, 0.48);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.10);
+        }
+
+        body.light-theme .group-add-btn {
+            border-color: rgba(37, 99, 235, 0.22);
+            background: rgba(255, 255, 255, 0.84);
+            color: var(--text-secondary);
+        }
+
+        body.light-theme .group-add-btn:hover {
+            background: rgba(37, 99, 235, 0.10);
+            border-color: rgba(37, 99, 235, 0.42);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .site-card {
+            background: rgba(255, 255, 255, 0.86);
+            border-color: rgba(15, 23, 42, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        body.light-theme .site-card:hover {
+            background: rgba(255, 255, 255, 0.96);
+            border-color: rgba(37, 99, 235, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 12px 28px rgba(15, 23, 42, 0.12);
+        }
+
+        body.light-theme .site-card.selected {
+            border-color: rgba(37, 99, 235, 0.30);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 0 0 1px rgba(37, 99, 235, 0.10), 0 12px 28px rgba(15, 23, 42, 0.12);
+        }
+
+        body.light-theme .card-icon-wrap {
+            background: rgba(248, 250, 252, 0.96);
+        }
+
+        body.light-theme .card-customize-btn {
+            border-color: rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .card-customize-btn:hover {
+            background: rgba(37, 99, 235, 0.10);
+            border-color: rgba(37, 99, 235, 0.24);
+        }
+
+        body.light-theme .add-slot {
+            border-color: rgba(37, 99, 235, 0.24);
+            background: rgba(255, 255, 255, 0.68);
+            color: var(--text-secondary);
+        }
+
+        body.light-theme .add-slot:hover,
+        body.light-theme .add-slot.drag-over {
+            background: rgba(37, 99, 235, 0.08);
+            border-color: rgba(37, 99, 235, 0.48);
+        }
+
+        body.light-theme .empty-state {
+            border-color: rgba(15, 23, 42, 0.10);
+            background: rgba(255, 255, 255, 0.72);
+        }
+
+        body.light-theme .drawer-backdrop {
+            background: rgba(15, 23, 42, 0.10);
+        }
+
+        body.light-theme .drawer {
+            background: rgba(248, 250, 252, 0.96);
+            border-left-color: rgba(15, 23, 42, 0.10);
+            box-shadow: -18px 0 60px rgba(15, 23, 42, 0.12);
+        }
+
+        body.light-theme .drawer-module-tab {
+            border-color: rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.82);
+            color: var(--text-secondary);
+        }
+
+        body.light-theme .drawer-module-tab:hover,
+        body.light-theme .drawer-module-tab.active {
+            background: rgba(37, 99, 235, 0.10);
+            border-color: rgba(37, 99, 235, 0.24);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .form-field input {
+            border-color: rgba(15, 23, 42, 0.10);
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .form-field input:focus {
+            border-color: rgba(37, 99, 235, 0.34);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        body.light-theme .setting-row,
+        body.light-theme .manager-item,
+        body.light-theme .group-site-row {
+            border-color: rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.84);
+        }
+
+        body.light-theme .manager-item.active {
+            border-color: rgba(37, 99, 235, 0.28);
+            background: rgba(239, 246, 255, 0.94);
+        }
+
+        body.light-theme .group-site-row.all {
+            background: rgba(37, 99, 235, 0.08);
+            border-color: rgba(37, 99, 235, 0.18);
+        }
+
+        body.light-theme .mini-button {
+            border-color: rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.88);
+        }
+
+        body.light-theme .mini-button:hover {
+            background: rgba(248, 250, 252, 0.98);
+            border-color: rgba(37, 99, 235, 0.16);
+        }
+
+        body.light-theme .toast {
+            border-color: rgba(15, 23, 42, 0.10);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+        }
+
+        body.light-theme .toast-progress {
+            background: rgba(148, 163, 184, 0.18);
+        }
+
+        body.light-theme .icon-warmup-hint {
+            border-color: rgba(15, 23, 42, 0.10);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+        }
+
+        body.light-theme .icon-warmup-hint .hint-action {
+            border-color: rgba(37, 99, 235, 0.20);
+            background: rgba(37, 99, 235, 0.10);
+            color: var(--text-primary);
+        }
+
+        body.light-theme .secondary-button {
+            background: rgba(255, 255, 255, 0.86);
+            color: var(--text-primary);
+            border-color: rgba(15, 23, 42, 0.08);
+        }
+
+        body.light-theme .secondary-button:hover {
+            background: rgba(255, 255, 255, 0.96);
+            border-color: rgba(37, 99, 235, 0.18);
+        }
+
+        body.light-theme .danger-button {
+            background: rgba(254, 242, 242, 0.96);
+            color: #B91C1C;
+            border-color: rgba(248, 113, 113, 0.20);
+        }
+
+        body.light-theme .danger-button:hover {
+            border-color: rgba(248, 113, 113, 0.34);
+        }
+
         .status-line {
             color: var(--text-muted);
             font-size: 12px;
@@ -1528,14 +1915,24 @@
         }
     </style>
 </head>
-<body>
+<body class="light-theme">
     <canvas id="hexCanvas"></canvas>
     <div id="blurOverlay"></div>
     <div id="blurTint"></div>
     <canvas id="particleCanvas"></canvas>
     <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+    <div class="icon-warmup-hint" id="iconWarmupHint" hidden>
+        <div class="hint-content">
+            <div class="hint-title">可获取全部网站图标</div>
+            <div class="hint-body">首次手动获取后会自动保存，以后不再显示。</div>
+        </div>
+        <button class="hint-action" id="iconWarmupBtn" type="button">获取图标</button>
+    </div>
 
     <div class="topbar">
+        <button class="icon-button" id="themeToggleBtn" type="button" aria-label="切换主题" title="切换主题">
+            <i data-lucide="moon-star" style="width:18px;height:18px;"></i>
+        </button>
         <button class="icon-button" id="manageBtn" type="button" aria-label="编辑网站" title="编辑网站">
             <i data-lucide="pencil" style="width:18px;height:18px;"></i>
         </button>
@@ -1668,7 +2065,7 @@
                 <div class="form-grid">
                     <div class="form-field full">
                         <label for="groupName">分组名</label>
-                        <input id="groupName" name="name" required maxlength="24" placeholder="技术">
+                        <input id="groupName" name="name" required maxlength="24" placeholder="社交">
                     </div>
                 </div>
                 <div class="actions-row">
@@ -1796,7 +2193,6 @@
                             应用
                         </button>
                     </div>
-                    <div class="background-preview" id="backgroundPreview">未设置背景</div>
                 </div>
             </div>
             <div class="actions-row">
@@ -1830,52 +2226,74 @@
     <script>
         (function() {
             const STORAGE_KEY = 'lucentHubState:v3';
-            const FIRST_ICON_WARMUP_KEY = 'lucentHubState:v3:firstWarmup';
+            const FIRST_ICON_WARMUP_KEY = 'lucentHubState:v3:iconWarmupDone';
+            const THEME_KEY = 'lucentHubState:v3:theme';
+            const STATE_VERSION = 1;
             const ICON_LOAD_TIMEOUT_MS = 3000;
+            const REMOVED_LEGACY_GROUP_KEYS = new Set([
+                '音视频解析网站',
+                '免费网站托管',
+                '美国免税州地址在线生成器',
+                'ip相关工具'
+            ]);
+            const siteNameCollator = new Intl.Collator('en', {
+                numeric: true,
+                sensitivity: 'base'
+            });
             const defaultEngines = [
-                { id: 'bing', name: 'Bing', url: 'https://www.bing.com/search?q={query}', icon: 'https://www.bing.com/favicon.ico', builtin: true },
-                { id: 'google', name: 'Google', url: 'https://www.google.com/search?q={query}', icon: 'https://www.google.com/favicon.ico', builtin: true },
-                { id: 'baidu', name: '百度', url: 'https://www.baidu.com/s?wd={query}', icon: 'https://www.baidu.com/favicon.ico', builtin: true },
-                { id: 'github', name: 'GitHub', url: 'https://github.com/search?q={query}', icon: 'https://github.com/favicon.ico', builtin: true },
+                { id: 'bing', name: 'Bing', url: 'https://www.bing.com/search?q={query}', icon: 'data:image/x-icon;base64,AAABAAEAICAAAAEAIACoEAAAFgAAACgAAAAgAAAAQAAAAAEAIAAAAAAAABAAABILAAASCwAAAAAAAAAAAAD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD+0k4S/NFTevzNUtb6yFL/98JQ//W8Tv/ytEz/76tIuO6hREf///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A/tVSNv7UVeT80VX/+81T//rIUv/3wlD/9bxO//K0TP/vq0n/76JG/++YQrjwijcS////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP/WUzb+1lby/tRW//zRVf/7zVP/+shS//fCUP/1vE7/8rRM/++rSf/uokb/75hD//COP/Lxgzp6////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD/108S/9dX8v7WVv/+1Fb//NFV//vNU//6yFL/98JQ//S8Tv/ytEz/7qtJ/+6hRf/umEP/8I4///CEO//xezfH8HEyJP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP/YVInrk0Tz310u6dxTKffjcDbn8adK9vrIUv/3wlD/9LxO//K0TP/uq0n/7qFF/+6XQv/vjT7/74M7/+96N//ucDLy7mYsWP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A64RB7N9PI//fTiH/304h/99OIf/fUCT/5XE67vfCUP/0vE7/8bNL/+6qSf/toUX/7ZZB/+6MPf/ugjn/7ng1/+xuMP/qZSz/4381vf///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////APerRWHkWiz/41Qk/+NUJP/jVCT/41Qk/+NUJP/jVCT/98JPR/S7TOTxs0v/7apI/+ygRP/slkH/7Ys8/+yAN//rdjP/6Wwt/+dhKP/jWyT31NxgQP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A6nAwUudbJ//nWyf/51sn/+dbJ//nWyf/51sn/+dbJ/////8A////APGySInsqUfy7J9D/+uUP//riTr/6n41/+lzMP/maCr/410k/95THv/V212w////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wDqYStF6mEr/+phK//qYSv/6mEr/+phK//qYSv/6mEr/////wD///8A////AOynRCTqnUC46ZI9/+mHOP/nezP/5XAt/+JkJv/eWB//2FAZ99bbWv/V3F8Q////AP///wD///8A////AP///wD///8A////AP///wD///8A////AO1oLUXtaC3/7Wgt/+1oLf/taC3/7Wgt/+1oLf/taC3/////AP///wD///8A////AP///wDnkDpH5oQ01uR4L//hbCn/3V8h/9hTGv/VbyHq19pV/9XbXED///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A724vRe9uL//vbi//724v/+9uL//vbi//724v/+9uL/////8A////AP///wD///8A////AP///wD///8A4HMqetxnJPLXWRv/1GMZ7dvOQv/Z2k//1ttYQP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wDyczFF8nMx//JzMf/yczH/8nMx//JzMf/yczH/8nMx/////wD///8A////AP///wD///8A////AO3NGxDp0BRg5MYctt2wIv/f1jT/3NhA/9rZSv/Y2lNA////AP///wD///8A////AP///wD///8A////AP///wD///8A////APR6MkX0ejL/9Hoy//R6Mv/0ejL/9Hoy//R6Mv/0ejL/////AP///wD///8A////APbEKhDzxyWQ78of/+vOGP/n0RT/5NMh/+HVLf/e1zn/29hF/9naTjD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A9YAzRfWAM//1gDP/9YAz//WAM//1gDP/9YAz//WAM/////8A////AP///wD///8A+MMswPXFKP/xyCL/7cwc/+nQFf/l0hr/49Qm/+DWMv/d1z/g////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD3hzRF94c0//eHNP/3hzT/94c0//eHNP/3hzT/94c0/////wD///8A////APzAMiD5wi7/98Qq//TGJv/wyiD/7M4Z/+fREv/k0h//4dQr/97WN4D///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////APiNNUX4jTX/+I01//iNNf/4jTX/+I01//iNNf/4jTX/////AP///wD///8A/b8zkPvBMP/4wyz/9sUp//LII//uyx3/6s8W/+bSGP/j0yTQ4NUwEP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A+pI2RfqSNv/6kjb/+pI2//qSNv/6kjb/+pI2//qSNv////8A////AP///wD9vzTw/L8y//rBL//3wyv/9MYn//DJIP/szRr/6NET8OXSHTD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD7mDdF+5g3//uYN//7mDf/+5g3//uYN//7mDf/+5g3/////wD///8A/r42UP6+Nf/9vzP/+8Ax//nCLf/2xCn/88ck/+/LHsDrzxcQ////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////APudN0X7nTf/+503//udN//7nTf/+503//udN//7nTf/////AP///wD/vTew/r41//6+NP/9vzP/+sEv//jDLMD1xShA////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A+qA4RfqgOP/6oDj/+qA4//qgOP/6oDj/+qA4//qgOP////8A////AP+9N/D/vTb//r41//2/NOD8wDFQ////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD5ozhF+aM4//mjOP/5ozj/+aM4//mjOP/5ozj/+aM4/////wD///8A/703MP+9N8D+vjZg////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////APmnOUX5pzn/+ac5//mnOf/5pzn/+ac5//mnOf/5pzn/////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A+ao5RfmqOf/5qjn/+ao5//mqOf/5qjn/+ao5//mqOf////8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD5rTlF+a05//mtOf/5rTn/+a05//mtOf/5rTn/+a05/////wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////APixOkX4sTr/+LE6//ixOv/4sTr/+LE6//ixOv/4sTr/////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A97M6RfezOv/3szr/97M6//ezOv/3szr/97M6//ezOfH///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD3tztF97c7//e3O//3tzv/97c7//e3O//3tzv/97c6hv///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////APa6O0X2ujv/9ro7//a6O//2ujv/9ro7//a6Oob///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A9b08RfW9PP/1vTz/9b08//W9O9T1vTs0////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD1wD4S9b871PW/O/H1vzp2////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A////AP///wD///8A///////AH///gAf//wAD//4AAP/+AAB//gAAP/wAAB/8AwAf/AOAD/wD4A/8A/gP/APwD/wDwA/8A8Af/AOAH/wDgB/8A4A//AMAf/wDAf/8Awf//AMf//wD///8A////AP///wD///8A////AP///wH///8D////D////////8=', builtin: true },
+                { id: 'google', name: 'Google', url: 'https://www.google.com/search?q={query}', icon: 'data:image/x-icon;base64,AAABAAIAEBAAAAEAIABoBAAAJgAAACAgAAABACAAqBAAAI4EAAAoAAAAEAAAACAAAAABACAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///zD9/f2W/f392P39/fn9/f35/f391/39/ZT+/v4uAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/v7+Cf39/Zn///////////////////////////////////////////39/ZX///8IAAAAAAAAAAAAAAAA/v7+Cf39/cH/////+v35/7TZp/92ul3/WKs6/1iqOv9yuFn/rNWd//j79v///////f39v////wgAAAAAAAAAAP39/Zn/////7PXp/3G3WP9TqDT/U6g0/1OoNP9TqDT/U6g0/1OoNP+Or1j//vDo///////9/f2VAAAAAP///zD/////+vz5/3G3V/9TqDT/WKo6/6LQkf/U6cz/1urO/6rUm/+Zo0r/8IZB//adZ////v7///////7+/i79/f2Y/////4nWzf9Lqkj/Vqo4/9Xqzv///////////////////////ebY//SHRv/0hUL//NjD///////9/f2U/f392v////8sxPH/Ebzt/43RsP/////////////////////////////////4roL/9IVC//i1jf///////f391/39/fr/////Cr37/wW8+/+16/7/////////////////9IVC//SFQv/0hUL/9IVC//SFQv/3pnX///////39/fn9/f36/////wu++/8FvPv/tuz+//////////////////SFQv/0hUL/9IVC//SFQv/0hUL/96p7///////9/f35/f392/////81yfz/CrL5/2uk9v///////////////////////////////////////////////////////f392P39/Zn/////ks/7/zdS7P84Rur/0NT6///////////////////////9/f////////////////////////39/Zb+/v4y//////n5/v9WYu3/NUPq/ztJ6/+VnPT/z9L6/9HU+v+WnfT/Ul7t/+Hj/P////////////////////8wAAAAAP39/Z3/////6Or9/1hj7v81Q+r/NUPq/zVD6v81Q+r/NUPq/zVD6v9sdvD////////////9/f2YAAAAAAAAAAD///8K/f39w//////5+f7/paz2/11p7v88Suv/Okfq/1pm7v+iqfX/+fn+///////9/f3B/v7+CQAAAAAAAAAAAAAAAP///wr9/f2d///////////////////////////////////////////9/f2Z/v7+CQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7+/jL9/f2Z/f392/39/fr9/f36/f392v39/Zj///8wAAAAAAAAAAAAAAAAAAAAAPAPAADAAwAAgAEAAIABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIABAACAAQAAwAMAAPAPAAAoAAAAIAAAAEAAAAABACAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7+/g3+/v5X/f39mf39/cj9/f3q/f39+f39/fn9/f3q/f39yP39/Zn+/v5W////DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7+/iT9/f2c/f399f/////////////////////////////////////////////////////9/f31/f39mv7+/iMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7+/gn9/f2K/f39+////////////////////////////////////////////////////////////////////////////f39+v39/Yf///8IAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/v4k/f390v////////////////////////////////////////////////////////////////////////////////////////////////39/dD///8iAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////MP39/er//////////////////////////+r05v+v16H/gsBs/2WxSf9Wqjj/Vqk3/2OwRv99vWX/pdKV/97u2P////////////////////////////39/ej+/v4vAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7+/iT9/f3q/////////////////////+v15/+Pxnv/VKk2/1OoNP9TqDT/U6g0/1OoNP9TqDT/U6g0/1OoNP9TqDT/U6g0/36+Z//d7tf///////////////////////39/ej///8iAAAAAAAAAAAAAAAAAAAAAAAAAAD///8K/f390//////////////////////E4bn/XKw+/1OoNP9TqDT/U6g0/1OoNP9TqDT/U6g0/1OoNP9TqDT/U6g0/1OoNP9TqDT/U6g0/1apN/+x0pv///////////////////////39/dD///8IAAAAAAAAAAAAAAAAAAAAAP39/Yv/////////////////////sdij/1OoNP9TqDT/U6g0/1OoNP9TqDT/U6g0/1OoNP9TqDT/U6g0/1OoNP9TqDT/U6g0/1OoNP9TqDT/YKU1/8qOPv/5wZ////////////////////////39/YcAAAAAAAAAAAAAAAD+/v4l/f39+////////////////8Lgt/9TqDT/U6g0/1OoNP9TqDT/U6g0/1OoNP9utlT/n86N/7faqv+426v/pdKV/3u8ZP9UqDX/U6g0/3egN//jiUH/9IVC//SFQv/82MP//////////////////f39+v7+/iMAAAAAAAAAAP39/Z3////////////////q9Ob/W6w+/1OoNP9TqDT/U6g0/1OoNP9nskz/zOXC/////////////////////////////////+Dv2v+osWP/8YVC//SFQv/0hUL/9IVC//WQVP/++fb//////////////////f39mgAAAAD+/v4O/f399v///////////////4LHj/9TqDT/U6g0/1OoNP9TqDT/dblc//L58P/////////////////////////////////////////////8+v/3p3f/9IVC//SFQv/0hUL/9IVC//rIqf/////////////////9/f31////DP7+/ln////////////////f9v7/Cbz2/zOwhv9TqDT/U6g0/2KwRv/v9+z///////////////////////////////////////////////////////738//1kFT/9IVC//SFQv/0hUL/9plg///////////////////////+/v5W/f39nP///////////////4jf/f8FvPv/Bbz7/yG1s/9QqDz/vN2w//////////////////////////////////////////////////////////////////rHqP/0hUL/9IVC//SFQv/0hUL//vDn//////////////////39/Zn9/f3L////////////////R878/wW8+/8FvPv/Bbz7/y7C5P/7/fr//////////////////////////////////////////////////////////////////ere//SFQv/0hUL/9IVC//SFQv/718H//////////////////f39yP39/ez///////////////8cwvv/Bbz7/wW8+/8FvPv/WNL8///////////////////////////////////////0hUL/9IVC//SFQv/0hUL/9IVC//SFQv/0hUL/9IVC//SFQv/0hUL/9IVC//rIqv/////////////////9/f3q/f39+v///////////////we9+/8FvPv/Bbz7/wW8+/993P3///////////////////////////////////////SFQv/0hUL/9IVC//SFQv/0hUL/9IVC//SFQv/0hUL/9IVC//SFQv/0hUL/+cGf//////////////////39/fn9/f36////////////////B737/wW8+/8FvPv/Bbz7/33c/f//////////////////////////////////////9IVC//SFQv/0hUL/9IVC//SFQv/0hUL/9IVC//SFQv/0hUL/9IVC//SFQv/6xaX//////////////////f39+f39/e3///////////////8cwvv/Bbz7/wW8+/8FvPv/WdP8///////////////////////////////////////0hUL/9IVC//SFQv/0hUL/9IVC//SFQv/0hUL/9IVC//SFQv/0hUL/9IVC//vVv//////////////////9/f3q/f39y////////////////0bN/P8FvPv/Bbz7/wW8+/8hrvn/+/v///////////////////////////////////////////////////////////////////////////////////////////////////////////////////39/cj9/f2c////////////////ht/9/wW8+/8FvPv/FZP1/zRJ6/+zuPf//////////////////////////////////////////////////////////////////////////////////////////////////////////////////f39mf7+/lr////////////////d9v7/B7n7/yB38f81Q+r/NUPq/0hV7P/u8P3////////////////////////////////////////////////////////////////////////////////////////////////////////////+/v5X////D/39/ff///////////////9tkPT/NUPq/zVD6v81Q+r/NUPq/2Fs7//y8v7////////////////////////////////////////////09f7//////////////////////////////////////////////////f399f7+/g0AAAAA/f39n////////////////+Tm/P89Suv/NUPq/zVD6v81Q+r/NUPq/1Bc7f/IzPn/////////////////////////////////x8v5/0xY7P+MlPP////////////////////////////////////////////9/f2cAAAAAAAAAAD+/v4n/f39/P///////////////7W69/81Q+r/NUPq/zVD6v81Q+r/NUPq/zVD6v9ZZe7/k5v0/6609/+vtff/lJv0/1pm7v81Q+r/NUPq/zVD6v+GjvL//v7//////////////////////////////f39+/7+/iQAAAAAAAAAAAAAAAD9/f2N/////////////////////6Cn9f81Q+r/NUPq/zVD6v81Q+r/NUPq/zVD6v81Q+r/NUPq/zVD6v81Q+r/NUPq/zVD6v81Q+r/NUPq/zVD6v+BivL////////////////////////////9/f2KAAAAAAAAAAAAAAAAAAAAAP7+/gv9/f3V/////////////////////7W69/8+S+v/NUPq/zVD6v81Q+r/NUPq/zVD6v81Q+r/NUPq/zVD6v81Q+r/NUPq/zVD6v81Q+r/P0zr/7q/+P///////////////////////f390v7+/gkAAAAAAAAAAAAAAAAAAAAAAAAAAP7+/ib9/f3r/////////////////////+Xn/P94gfH/NkTq/zVD6v81Q+r/NUPq/zVD6v81Q+r/NUPq/zVD6v81Q+r/NkTq/3Z/8f/l5/z///////////////////////39/er+/v4kAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7+/jL9/f3r///////////////////////////k5vz/nqX1/2p08P9IVez/OEbq/zdF6v9GU+z/aHLv/5qh9f/i5Pz////////////////////////////9/f3q////MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP7+/ib9/f3V/////////////////////////////////////////////////////////////////////////////////////////////////f390v7+/iQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///wr9/f2N/f39/P///////////////////////////////////////////////////////////////////////////f39+/39/Yv+/v4JAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/v4n/f39n/39/ff//////////////////////////////////////////////////////f399v39/Z3+/v4lAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/v7+Dv7+/lr9/f2c/f39y/39/e39/f36/f39+v39/ez9/f3L/f39nP7+/ln+/v4OAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AA///AAD//AAAP/gAAB/wAAAP4AAAB8AAAAPAAAADgAAAAYAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAABgAAAAcAAAAPAAAAD4AAAB/AAAA/4AAAf/AAAP/8AAP//wAP/', builtin: true },
+                { id: 'baidu', name: '百度', url: 'https://www.baidu.com/s?wd={query}', icon: 'data:image/x-icon;base64,AAABAAEAQEAAAAEAIAAoQgAAFgAAACgAAABAAAAAgAAAAAEAIAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////Kv///4/////V////8/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////P////V////j////yoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///8G////lf////3////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9////lf///wYAAAAAAAAAAAAAAAD///8G////vf////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+9////BgAAAAAAAAAA////lf///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5UAAAAA////Kv////3////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9////Kv///4////////////////////////////////////////////////////////////////////////////3y8f/2vLn/8JSP/+2Efv/tg33/74yH//Gcl//0s7D/+M7M//3x8P///////////////////////////////////////////////////////////////////////e/v//jNy//0sq7/8ZuX/+6Lhv/tg33/7YR+//CVkf/2vrz//vT0/////////////////////////////////////////////////////////////////////////////////////4/////V/////////////////////////////////////////////////////////////////Ojn/+2Aev/iOC//4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/5UtD/+t3cf/xn5v/9sC9//ve3P/86+r//vPy//zq6f/63Nv/9r68//GdmP/rdG7/5UhA/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+M7Mv/uhYD//ezr///////////////////////////////////////////////////////////////////////////V////8///////////////////////////////////////////////////////////9bay/+M9NP/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+NAOP/2vrz/////////////////////////////////////////////////////////////////////8///////////////////////////////////////////////////////////9LCs/+IzKv/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4jYt//W6t///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+tzb/+I2Lf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/iOTD/++Tj/////////////////////////////////////////////////////////////////////////////////////////////////////////////////+ljXP/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+I+Nv/sfXf/8qmm//W7uP/1wb7/9cG+//XBvv/1wb7/9cG+//XBvv/sgXz/4TIp/+EyKf/hMin/4TIp/+VNRf/vko3/87Gt//XBvv/1wb7/9cG+//XBvv/1wb7/9cG+//XBvv/xpKD/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+pvaP////////////////////////////////////////////////////////////////////////////////////////////////////////////rb2f/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+p0bv/86+r/////////////////////////////////////////////////8aSg/+EyKf/hMin/4TIp/+yAe//++Pj/////////////////////////////////////////////////+NXT/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin//Obl///////////////////////////////////////////////////////////////////////////////////////////////////////xm5f/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp//Ccl/////////////////////////////////////////////////////////////GkoP/hMin/4TIp/+RKQ//99/f///////////////////////////////////////////////////////jV0//hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp//Kmov//////////////////////////////////////////////////////////////////////////////////////////////////////6WRe/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+ZXUP/++/v///////////////////////76+f/99PT//fT0//329v/////////////////xpKD/4TIp/+EyKf/sgXz///////////////////////309P/98vL//fLy//3y8v/+/v7////////////41dP/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/rcGr//////////////////////////////////////////////////////////////////////////////////////////////////////+ZTS//hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/3ycf/////////////////+dbU/+dcVf/hNCv/4TIp/+EyKf/nX1j/////////////////8aSg/+EyKf/hMin/8J2Z/////////////////+2Ggf/hMin/4TIp/+EyKf/hMin/++bk////////////+NXT/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/6F9Y///////////////////////////////////////////////////////////////////////////////////////////////////////kRDz/4TIp/+EyKf/hMin/4TIp/+EyKf/iPTT//vz8/////////////O/v/+NBOP/hMin/4TIp/+EyKf/hMin/519Y//////////////////GkoP/hMin/4TIp//Ghnf/////////////////lTUX/4TIp/+EyKf/hMin/4TIp//vm5P////////////jV0//hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+ZQSf//////////////////////////////////////////////////////////////////////////////////////////////////////5UtE/+EyKf/hMin/4TIp/+EyKf/hMin/5lZP//////////////////Oyr//hMin/4TIp/+EyKf/hMin/4TIp/+dfWP/////////////////xpKD/4TIp/+EyKf/xoZ3/////////////////5EhA/+EyKf/hMin/4TIp/+EyKf/75uT////////////41dP/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/nV1D//////////////////////////////////////////////////////////////////////////////////////////////////////+twav/hMin/4TIp/+EyKf/hMin/4TIp/+dfV//////////////////ypqL/4TIp/+EyKf/hMin/4TIp/+EyKf/nX1j/////////////////8aSg/+EyKf/hMin/8aGd/////////////////+RIQP/hMin/4TIp/+EyKf/hMin/++bk////////////+NXT/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/7Hx3///////////////////////////////////////////////////////////////////////////////////////////////////////xnpr/4TIp/+EyKf/hMin/4TIp/+EyKf/kSkP/////////////////+dfV/+EyKf/hMin/4TIp/+EyKf/hMin/519Y//////////////////GkoP/hMin/4TIp//Ghnf/////////////////kSED/4TIp/+EyKf/hMin/4TIp//vm5P////////////jV0//hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp//Oqp////////////////////////////////////////////////////////////////////////////////////////////////////////e7t/+I4L//hMin/4TIp/+EyKf/hMin/4TIp//vm5P/////////////////vlJD/4TIp/+EyKf/hMin/4TIp/+dfWP/////////////////xpKD/4TIp/+EyKf/xoZ3/////////////////5EhA/+EyKf/hMin/4TIp/+EyKf/75uT////////////41dP/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+M9NP/+9fX////////////////////////////////////////////////////////////////////////////////////////////////////////////uiYT/4TIp/+EyKf/hMin/4TIp/+EyKf/sgXz///////////////////////nc2v/zsq//8qyo//KsqP/1vrv/////////////////8aSg/+EyKf/hMin/8aGd/////////////////+RIQP/hMin/4TIp/+EyKf/hMin/++bk////////////+NXT/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/wlZH//////////////////////////////////////////////////////////////////////////////////////////////////////////////////vf2/+ZQSf/hMin/4TIp/+EyKf/hMin/4TIp//fJxv////////////////////////////////////////////////////////////GkoP/hMin/4TIp//Ghnf/////////////////kSED/4TIp/+EyKf/hMin/4TIp//vm5P////////////jV0//hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/nWFH///v6///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////63dv/5EI5/+EyKf/hMin/4TIp/+EyKf/jQDj/9Le0///////////////////////////////////////////////////////xpKD/4TIp/+EyKf/xoZ3/////////////////5EhA/+EyKf/hMin/4TIp/+EyKf/75uT////////////41dP/4TIp/+EyKf/hMin/4TIp/+EyKf/kRz7/++Tj//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////nW1f/kQzv/4TIp/+EyKf/hMin/4TIp/+EyKf/qcWv/9sXC//3x8P//////////////////////////////////////8aSg/+EyKf/hMin/8aGd/////////////////+RIQP/hMin/4TIp/+EyKf/hMin/++bk////////////+NXT/+EyKf/hMin/4TIp/+EyKf/lSED/+97c////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////++Tj/+dVTv/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TUs/+E3Lv/hNy7/6GNd//////////////////GkoP/hMin/4TIp/+NCOf/lT0j/5U9I/+VPSP/hNSz/4TIp/+EyKf/hMin/4TIp/+RMRP/lT0j/5U9I/+RJQf/hMin/4TIp/+EyKf/nW1T//Orp///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+9/b/7Hhy/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+dfV//////////////////xpKD/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/tgXz///r6///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////xmpb/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/nX1f/////////////////8aSg/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+I0K//ypKD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////W2s//iNy//4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/519X//////////////////GkoP/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+M6Mf/2v7z/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+MvJ/+M/Nv/hMin/4TIp/+EyKf/hMin/4TIp/+dfV//////////////////xpKD/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+RDOv/509H////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////50tD/4zsz/+EyKf/hMin/4TIp/+EyKf/mWVL/++Pi//vj4v/74+L/75SQ/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+NAOP/62tj/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////++Tj//Syr//zp6P/9LSx//zn5f////////////////////////////jKyP/iOTD/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+M8NP/509H////////////////////////////74+L/9LKv//Ono//1tbH//Ofm///////////////////////////////////////////////////////////////////////////////////////////////////////97u3/63Zw/+IzKv/hMin/4TIp/+EyKf/iMyr/7Hx2//719f//////////////////////9LOw/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/2v7z///////////////////////3x8P/rdW//4TIp/+EyKf/hMin/4TIp/+I0K//sfHf//vPy///////////////////////////////////////////////////////////////////////////////////////97+//5k9H/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/oYVr///z8///////////////////////senT/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/uhYD///////////////////////74+P/nWFH/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+dVTv/+9fX/////////////////////////////////////////////////////////////////////////////////7YR+/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp//KkoP///////////////////////vPz/+VMRP/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/mU0z//vj4///////////////////////wmJP/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/75CL////////////////////////////////////////////////////////////////////////////+dbU/+I0K//hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/nW1P////////////////////////////51dP/4jgv/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/jPDT/+t3b////////////////////////////5k9H/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+I3Lv/7397//////////////////////////////////////////////////////////////////////+2Ae//hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp//zp6P////////////////////////////SvrP/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/9bu4////////////////////////////+97c/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/742H///////////////////////////////////////////////////////////////////////mT0j/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/2wb7/////////////////////////////////9LGt/+I4L//hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/jOzP/9bq2//////////////////////////////////W1sf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+dbVP//////////////////////////////////////////////////////////////////////4zox/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/9r26///////////////////////////////////////51tT/6WNc/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/paGH/+tzb///////////////////////////////////////0sa3/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/kRj7//////////////////////////////////////////////////////////////////////+RDOv/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp//W6tv/////////////////////////////////////////////////51tT/8JSP/+x4c//pZV7/7Hp0//CWkv/629n/////////////////////////////////////////////////862q/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/5k9H///////////////////////////////////////////////////////////////////////oXlf/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/4z83///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////fDwf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+lpY///////////////////////////////////////////////////////////////////////7Hlz/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/iOTD///v6///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+8/P/4jQr/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/uhYD///////////////////////////////////////////////////////////////////////a+u//hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/6mtk/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+hfWP/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/+MrH/////////////////////////////////////////////////////////////////////////v7/5lFJ/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp//nS0P/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////3xsT/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/51tU//////////////////////////////////////////////////////////////////////////////////a8uf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+x6dP/////////////////+8/P/8JmU/+dbU//kQjn/5EU9/+puaP/3xsT/////////////////////////////////////////////////9sC9/+prZP/kQzv/5EM6/+heV//xnpr//vb1/////////////////+puaP/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4jQr//fGxP//////////////////////////////////////////////////////////////////////////////////////8qSg/+I0K//hMin/4TIp/+EyKf/hMin/4TIp/+heV//+8/P////////////51NL/5EQ8/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp//CUj///////////////////////////////////////7omD/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+VJQf/629r////////////97+//51dP/+EyKf/hMin/4TIp/+EyKf/hMin/4jcu//Otqv/////////////////////////////////////////////////////////////////////////////////////////////////509H/63Rt/+NAOP/iNi3/5k9I//GdmP//+/r////////////75OP/4z41/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/9r26////////////////////////////9LGt/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/5EM6//3r6/////////////74+P/wl5L/5U1F/+I1LP/kQzr/7Hhz//rY1v//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////6mpj/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+hcVf///////////////////////////+ZQSf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/rdnD/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+tva/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/++Pi//////////////////rY1v/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4jQr//zm5f////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////KhnP/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp//Klov/////////////////xmZX/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/zran////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////seXP/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/vkIv/////////////////7YR+/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/7oWA////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////6mxm/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/7YB6/////////////////+t0bf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+x4c////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+txa//hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+x5c//////////////////qbWf/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/sfXj////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////uiYP/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/wl5L/////////////////7ouG/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/8JWR////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9bi1/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/9bi1//////////////////Otqf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp//fEwf////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////709P/kQjn/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4jQr//vj4v/////////////////62df/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+VJQf//+fn/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8qSg/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+x7df///////////////////////////+pvaP/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/0sKz///////////////////////////////////////////////////////////////////////////////////////////////////////////P////////////////////////////////////////////////////////////////////////////////////////////6+v/mUUn/4TIp/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+I2Lf/74eD////////////////////////////619b/4jMq/+EyKf/hMin/4TIp/+EyKf/hMin/4TIp/+EyKf/nWlP///39//////////////////////////////////////////////////////////////////////////////////////////////////////P////V/////////////////////////////////////////////////////////////////////////////////////////////////Ofl/+ZTS//hMin/4TIp/+EyKf/hMin/4TIp/+I2Lf/1t7T///////////////////////////////////////Otqf/iNCv/4TIp/+EyKf/hMin/4TIp/+EyKf/nWFH//ezr///////////////////////////////////////////////////////////////////////////////////////////////////////////V////j//////////////////////////////////////////////////////////////////////////////////////////////////////+9/f/8Z6a/+dXT//jOjH/5EQ8/+x4c//62tj/////////////////////////////////////////////////+dTS/+t0bv/kQzr/4zox/+dZUv/ypKD///r6////////////////////////////////////////////////////////////////////////////////////////////////////////////////j////yr////9/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////f///yoAAAAA////lf///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////5UAAAAAAAAAAP///wb///+9/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////73///8GAAAAAAAAAAAAAAAA////Bv///5X////9/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////f///5X///8GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////Kv///4/////V////8/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////P////V////j////yoAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAB/gAAAAAAAAB8AAAAAAAAADgAAAAAAAAAGAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAABgAAAAAAAAAHAAAAAAAAAA+AAAAAAAAAH+AAAAAAAAB8=', builtin: true },
+                { id: 'github', name: 'GitHub', url: 'https://github.com/search?q={query}', icon: 'data:image/x-icon;base64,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AAAAAAAAKysrBhYWGUcWFhiVFRUYvxUVGNkWFhfzFhYX8xUVGNkVFRi/FhYYlRYWGUcrKysGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', builtin: true },
                 { id: 'mdn', name: 'MDN', url: 'https://developer.mozilla.org/zh-CN/search?q={query}', icon: 'https://developer.mozilla.org/favicon-48x48.cbbd161b.png', builtin: true },
-                { id: 'stackoverflow', name: 'Stack Overflow', url: 'https://stackoverflow.com/search?q={query}', icon: 'https://stackoverflow.com/favicon.ico', builtin: true }
+                { id: 'stackoverflow', name: 'Stack Overflow', url: 'https://stackoverflow.com/search?q={query}', icon: 'data:image/x-icon;base64,AAABAAMAEBAAAAEACABoBQAANgAAACAgAAABAAgAqAgAAJ4FAAAwMAAAAQAIAKgOAABGDgAAKAAAABAAAAAgAAAAAQAIAAAAAAAAAQAAAAAAAAAAAAAAAQAAAAEAAABe/wACWvEABVLVABYsWAAZJDwABFbjAAZS1QAcIS4AB07HAA1CnQAdHCAAEjV0AAtFqwAWLVgADz2PABsgLgAUMGYAGiU8AAlKuQALRqsAEzV0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFBQUFBQUAAAAAAAAAAAAAAoKCgoKCgAAAAAAAAAAAAAAAAESCwcFAAAAAAAAAAAAEg0KCgoEEwAAAAAAAAAAAA4PEAwOEREAAAAAAAAAAAABAAULCgQNCwAAAAAAAAAAAAkKCgsMCgQBAAAAAAAAAAAIBAUGBwQFAAAAAAAAAAAAAAAGBwQFAAAAAAAAAAAAAAAAAwQFAAAAAAAAAAAAAAAAAAECAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAgAAAAQAAAAAEACAAAAAAAAAQAAAAAAAAAAAAAAAEAAAABAAAAXv8AHRwgAARW4wAaJTwAB07HABkkPAASNXQAAlrxABYtWAALRasAGyAuAAhOxwALRqsADz2QABQxZgAYKUoAFyhKAA49jwAJSrkAHCEuAAZS1QAYKEoAFDBmAA89jwAQOYIAEjVzAA1CnQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBAQEBAQEBAQEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAUBAQEBAQEBAQEBBQAAAAAAAAAAAAAAAAAAAAAAAAAABQEBAQEBAQEBAQEFAAAAAAAAAAAAAAAAAAAAAAAAAAAFAQEBAQEBAQEBAQoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABxIIAQcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUGggBAQEBCwAAAAAAAAAAAAAAAAAAAAAAAAAAAgwGAwEBAQEBAQEZAAAAAAAAAAAAAAAAAAAAAAAAABIBAQEBAQEBAQEQEAMAAAAAAAAAAAAAAAAAAAAAAAAAAgEBAQEBChYJAhETAQ0AAAAAAAAAAAAAAAAAAAAAAAAAFQEIFwsAAAwDAQEBEwIAAAAAAAAAAAAAAAAAAAAAAAALBwAAAAIGAQEBAQEKAwcAAAAAAAAAAAAAAAAAAAAAAAAAAAARAQEBAQEOBAMBDwcAAAAAAAAAAAAAAAAAAAAAAAAMAwEBAQEFCQIDAQEBCQAAAAAAAAAAAAAAAAAAAAAABAEBAQEBDQACAwEBAQ0AAAAAAAAAAAAAAAAAAAAAAAAAFQEBBgIAAgMBAQENAAAAAAAAAAAAAAAAAAAAAAAAAAACBQkAAAIDAQEBDQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAwEBARgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABw8BAQEGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAQEBBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQKAQYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAADAAAABgAAAAAQAIAAAAAAAACQAAAAAAAAAAAAAAAQAAAAEAAABe/wAdHCAAFi1YAARW4wAZJDwAEjV0AAtGqwACWvEAC0WrABolPAAOPY8ADUGdAAZS1QAcIS4AGyAuABQxZgAHTscADUKdABgpSgAQOYIACE7HABI1cwAQOYEACUq5ABQwZgAFUtUAFyhKAAlJuQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBAQEBAQEBAQEBAQEBAQEBAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAQEBAQEBAQEBAQEBAQEBAQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAQEBAQEBAQEBAQEBAQEBAQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAQEBAQEBAQEBAQEBAQEBAQQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAQEBAQEBAQEBAQEBAQEBAQ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcKAQEHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwRAgEBAQEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwYFCQEBAQEBAQELAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBMSAQEBAQEBAQEBAQECAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHBg8NAQEBAQEBAQEBAQEBAQEBAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQEaEw0BFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEBAQEBAQEBAQQYCAMDBQEBAQMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEQEBAQEBAQILDAAAAAoNAQEBARUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAEBBAUbBwAAAAAXCQEBAQEBAQEGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgDAAAAAAAAAwUBAQEBAQEBAQEJAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAQEBAQEBAQEECAQBCQMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABgkBAQEBAQEBBAsHEgEBAQkDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMFAQEBAQEBAQEFAwcSAQEBAQECAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgEBAQEBAQEBBAwAAAIBAQEBAQQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAEBAQEBAQQIAAAABQEBAQEBBAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAEBAQEBBQMAAAAFAQEBAQEEAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA8BAQQDAAAAAAUBAQEBAQQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMECAAAAAAAFgEBAQEBDhkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAKAQEBAQEOGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoBAQEBAQ4ZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgEBAQEBDhkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAQEBAQEBBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAQEBAQEGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgEBAQYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoBBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', builtin: true }
             ];
+            const preferredGroupOrder = ['社交', '资源', '代理', '工具', '邮箱', '域名', '云盘', '羊毛'];
+            const groupAliasMap = {
+                技术: '工具',
+                论坛: '社交',
+                服务器: '资源'
+            };
             const defaultSites = [
-                { id: cryptoId(), name: 'BiliBili', domain: 'bilibili.com', url: 'https://www.bilibili.com/', desc: '中文视频、教程与技术内容平台。', tags: ['资源'], featured: true, color: '#00A1D6' },
-                { id: cryptoId(), name: 'NodeLoc', domain: 'nodeloc.cc', url: 'https://nodeloc.cc/', desc: '以技术交流为主的中文论坛。', tags: ['论坛', '技术'], featured: true, color: '#0F766E' },
-                { id: cryptoId(), name: '1Panel.cn', domain: '1panel.cn', url: 'https://1panel.cn/', desc: '国产现代化开源 Linux 面板，容器化部署与运维入口。', tags: ['服务器', '技术', '代理'], featured: false, color: '#1D9BF0' },
-                { id: cryptoId(), name: 'Appicon-forge', domain: 'zhangyu1818.github.io', url: 'https://zhangyu1818.github.io/appicon-forge/', desc: '在线生成 iOS、Android 与 Web 应用图标。', tags: ['技术', '资源'], featured: false, color: '#8B5CF6' },
-                { id: cryptoId(), name: 'Bluesky', domain: 'bsky.app', url: 'https://bsky.app/', desc: '去中心化社交网络，聚集开发者与极客讨论。', tags: ['资源', '论坛'], featured: false, color: '#1185FE' },
-                { id: cryptoId(), name: 'Cloudflare', domain: 'cloudflare-cn.com', url: 'https://www.cloudflare-cn.com/', desc: 'CDN、DNS、防护、Workers 与 Pages 边缘服务。', tags: ['域名', '代理', '技术'], featured: false, color: '#F38020' },
-                { id: cryptoId(), name: 'ClouDNS', domain: 'cloudns.net', url: 'https://www.cloudns.net/', desc: 'DNS 管理服务，提供免费二级域名与解析能力。', tags: ['域名', '技术'], featured: false, color: '#2F80ED' },
-                { id: cryptoId(), name: 'Design Arena', domain: 'designarena.ai', url: 'https://www.designarena.ai/', desc: 'AI 生成结果盲测竞技，可体验多种高级模型。', tags: ['技术', '资源'], featured: false, color: '#A855F7' },
-                { id: cryptoId(), name: 'DeepFlood', domain: 'deepflood.com', url: 'https://www.deepflood.com/', desc: 'DeepFlood 论坛入口。', tags: ['论坛'], featured: false, color: '#2563EB' },
-                { id: cryptoId(), name: 'Docker Proxy', domain: 'docker.aityp.com', url: 'https://docker.aityp.com/', desc: '国内可用的 Docker 镜像加速入口。', tags: ['代理', '技术'], featured: false, color: '#2496ED' },
-                { id: cryptoId(), name: 'eSIM.gg', domain: 'esim.gg', url: 'https://esim.gg/', desc: 'eSIM 套餐与相关资源入口。', tags: ['资源'], featured: false, color: '#22C55E' },
-                { id: cryptoId(), name: 'GitHub', domain: 'github.com', url: 'https://github.com/', desc: '代码托管、开源协作与开发者资源平台。', tags: ['技术', '资源'], featured: false, color: '#F0F6FC' },
-                { id: cryptoId(), name: 'GitHub Proxy', domain: 'gh-proxy.com', url: 'https://gh-proxy.com/', desc: 'GitHub 资源下载加速，支持多下载源。', tags: ['代理', '技术'], featured: false, color: '#F0F6FC' },
-                { id: cryptoId(), name: 'GitLab', domain: 'gitlab.com', url: 'https://gitlab.com/', desc: '代码托管、CI/CD 与 DevOps 协作平台。', tags: ['技术'], featured: false, color: '#FC6D26' },
-                { id: cryptoId(), name: 'Gmail', domain: 'google.com', url: 'https://www.google.com/gmail/', desc: 'Google 邮箱服务。', tags: ['邮箱'], featured: false, color: '#EA4335' },
-                { id: cryptoId(), name: 'HideIP Network', domain: 'beta.hideip.network', url: 'https://beta.hideip.network/', desc: '云端浏览器与网络访问辅助工具。', tags: ['代理'], featured: false, color: '#64748B' },
+                { id: cryptoId(), name: 'BiliBili', domain: 'bilibili.com', url: 'https://www.bilibili.com/', desc: '中文视频、教程与技术内容平台。', tags: ['社交', '资源'], featured: true, color: '#00A1D6' },
+                { id: cryptoId(), name: 'NodeLoc', domain: 'nodeloc.cc', url: 'https://nodeloc.cc/', desc: '以技术交流为主的中文论坛。', tags: ['社交'], featured: true, color: '#0F766E' },
+                { id: cryptoId(), name: '1panel', domain: '1panel.cn', url: 'https://1panel.cn/', desc: '开源Linux面板。', tags: ['工具'], featured: false, color: '#1D9BF0' },
+                { id: cryptoId(), name: 'Appicon-forge', domain: 'zhangyu1818.github.io', url: 'https://zhangyu1818.github.io/appicon-forge/', desc: '开源图标仓库和生成器。', tags: ['资源', '工具'], featured: false, color: '#8B5CF6' },
+                { id: cryptoId(), name: 'Bluesky', domain: 'bsky.app', url: 'https://bsky.app/', desc: '去中心化社交网络。', tags: ['社交'], featured: false, color: '#1185FE' },
+                { id: cryptoId(), name: 'Cloudflare', domain: 'cloudflare-cn.com', url: 'https://www.cloudflare-cn.com/', desc: 'CDN、DNS、防护、Workers 与 Pages 边缘服务。', tags: ['工具', '域名', '羊毛'], featured: false, color: '#F38020' },
+                { id: cryptoId(), name: 'ClouDNS', domain: 'cloudns.net', url: 'https://www.cloudns.net/', desc: '免费二级域名。', tags: ['工具', '域名', '羊毛'], featured: false, color: '#2F80ED' },
+                { id: cryptoId(), name: 'Design Arena', domain: 'designarena.ai', url: 'https://www.designarena.ai/', desc: '免费AI工具。', tags: ['工具', '羊毛'], featured: false, color: '#A855F7' },
+                { id: cryptoId(), name: 'DeepFlood', domain: 'deepflood.com', url: 'https://www.deepflood.com/', desc: 'NodeSeekAI部分。', tags: ['社交'], featured: false, color: '#2563EB' },
+                { id: cryptoId(), name: 'downloadhd', domain: 'downloadhd.net', url: 'https://downloadhd.net/', desc: '音视频解析网站。', tags: ['资源'], featured: false, color: '#0EA5E9' },
+                { id: cryptoId(), name: 'Docker Proxy', domain: 'docker.aityp.com', url: 'https://docker.aityp.com/', desc: 'Docker代理。', tags: ['代理'], featured: false, color: '#2496ED' },
+                { id: cryptoId(), name: 'GitHub', domain: 'github.com', url: 'https://github.com/', desc: '代码托管、开源协作与开发者资源平台。', tags: ['资源'], featured: false, color: '#F0F6FC' },
+                { id: cryptoId(), name: 'GitHub Proxy', domain: 'gh-proxy.com', url: 'https://gh-proxy.com/', desc: 'Github代理。', tags: ['代理'], featured: false, color: '#F0F6FC' },
+                { id: cryptoId(), name: 'GitLab', domain: 'gitlab.com', url: 'https://gitlab.com/', desc: '代码托管、CI/CD 与 DevOps 协作平台。', tags: ['资源'], featured: false, color: '#FC6D26' },
+                { id: cryptoId(), name: 'Gmail', domain: 'google.com', url: 'https://www.google.com/gmail/', desc: 'Google 邮箱服务。', tags: ['邮箱', '社交'], featured: false, color: '#EA4335' },
+                { id: cryptoId(), name: 'HideIP Network', domain: 'beta.hideip.network', url: 'https://beta.hideip.network/', desc: '海外云浏览器。', tags: ['代理', '工具'], featured: false, color: '#64748B' },
                 { id: cryptoId(), name: 'Huang1111', domain: 'huang1111.cn', url: 'https://huang1111.cn/', desc: '基于 OneDrive 的云盘服务，提供免费空间。', tags: ['云盘'], featured: false, color: '#0EA5E9' },
-                { id: cryptoId(), name: 'IDCFlare', domain: 'idcflare.com', url: 'https://idcflare.com/', desc: 'IDC 资讯与 VPS 测评内容。', tags: ['服务器', '论坛'], featured: false, color: '#F97316' },
-                { id: cryptoId(), name: 'Iwara', domain: 'iwara.tv', url: 'https://www.iwara.tv/', desc: '视频社区与内容资源站。', tags: ['资源'], featured: false, color: '#EF4444' },
-                { id: cryptoId(), name: 'Kevsrv', domain: 'kevsrv.me', url: 'https://kevsrv.me/', desc: '免费二级域名与相关网络服务资源。', tags: ['服务器', '技术'], featured: false, color: '#14B8A6' },
-                { id: cryptoId(), name: 'Massgrave', domain: 'massgrave.dev', url: 'https://massgrave.dev/', desc: 'Windows 与 Office 激活相关的开源项目。', tags: ['资源', '技术'], featured: false, color: '#111827' },
-                { id: cryptoId(), name: 'MEGA', domain: 'mega.nz', url: 'https://mega.nz/', desc: '安全云盘服务，提供免费存储空间。', tags: ['云盘'], featured: false, color: '#D9272E' },
-                { id: cryptoId(), name: 'Mirrorz', domain: 'mirrorz.org', url: 'https://mirrorz.org/', desc: '国内开源镜像站联动检索与镜像源入口。', tags: ['服务器', '资源'], featured: false, color: '#2563EB' },
-                { id: cryptoId(), name: 'NodeSeek', domain: 'nodeseek.com', url: 'https://www.nodeseek.com/', desc: '以技术、服务器和网络资源为主的中文论坛。', tags: ['论坛'], featured: false, color: '#3B82F6' },
-                { id: cryptoId(), name: 'OneDrive', domain: 'onedrive.live.com', url: 'https://onedrive.live.com/', desc: '微软云盘服务。', tags: ['云盘'], featured: false, color: '#0364B8' },
-                { id: cryptoId(), name: '神奇海螺实验室', domain: 'lab.magiconch.com', url: 'https://lab.magiconch.com/', desc: '有趣的小工具、小游戏和实验项目集合。', tags: ['资源', '技术'], featured: false, color: '#F59E0B' },
-                { id: cryptoId(), name: 'Steamora', domain: 'steamora.net', url: 'https://steamora.net/', desc: 'Steam 游戏资源索引与相关信息站。', tags: ['资源'], featured: false, color: '#1B2838' },
-                { id: cryptoId(), name: 'TMail', domain: 'tmail.eu.cc', url: 'https://tmail.eu.cc/login', desc: '教育邮箱入口。', tags: ['邮箱'], featured: false, color: '#38BDF8' },
-                { id: cryptoId(), name: 'Tuta (Tutanota)', domain: 'tutanota.com', url: 'https://tutanota.com/', desc: '注重隐私与安全的邮箱服务。', tags: ['邮箱'], featured: false, color: '#840010' },
-                { id: cryptoId(), name: 'Tweb', domain: 'tweb.2x.nz', url: 'https://tweb.2x.nz', desc: '可访问的 Telegram 网页版入口。', tags: ['资源'], featured: false, color: '#229ED9' },
-                { id: cryptoId(), name: 'US.KG', domain: 'dash.domain.digitalplat.org', url: 'https://dash.domain.digitalplat.org', desc: '免费二级域名管理入口。', tags: ['域名'], featured: false, color: '#10B981' },
-                { id: cryptoId(), name: 'VirusTotal', domain: 'virustotal.com', url: 'https://www.virustotal.com/', desc: '聚合多引擎的文件、URL 与哈希安全分析平台。', tags: ['技术'], featured: false, color: '#394EFF' },
-                { id: cryptoId(), name: 'VPSKnow', domain: 'vpsknow.com', url: 'https://www.vpsknow.com/', desc: 'VPS 评测、平台代理工具与服务器教程。', tags: ['服务器', '技术'], featured: false, color: '#6366F1' },
-                { id: cryptoId(), name: '一个朋友', domain: 'ygpy.net', url: 'https://ygpy.net/', desc: '网络访问工具与机场资源聚合。', tags: ['代理', '资源'], featured: false, color: '#EC4899' },
-                { id: cryptoId(), name: 'Z.org', domain: 'z.org', url: 'https://z.org/', desc: '短域名邮箱与聊天、社区等综合服务。', tags: ['邮箱'], featured: false, color: '#111827' }
+                { id: cryptoId(), name: 'IDCFlare', domain: 'idcflare.com', url: 'https://idcflare.com/', desc: 'IDC 资讯与 VPS 测评内容。', tags: ['资源'], featured: false, color: '#F97316' },
+                { id: cryptoId(), name: 'InfinityFree', domain: 'infinityfree.com', url: 'https://www.infinityfree.com/', desc: '免费网站托管。', tags: ['资源'], featured: false, color: '#4F46E5' },
+                { id: cryptoId(), name: 'Iwara', domain: 'iwara.tv', url: 'https://www.iwara.tv/', desc: '18+MMD视频平台。', tags: ['资源'], featured: false, color: '#EF4444' },
+                { id: cryptoId(), name: 'Kevsrv', domain: 'kevsrv.me', url: 'https://kevsrv.me/', desc: '免费二级域名与相关网络服务资源。', tags: ['域名', '羊毛'], featured: false, color: '#14B8A6' },
+                { id: cryptoId(), name: 'Massgrave', domain: 'massgrave.dev', url: 'https://massgrave.dev/', desc: 'Windows 与 Office 激活相关的开源项目。', tags: ['资源', '工具'], featured: false, color: '#111827' },
+                { id: cryptoId(), name: 'MEGA', domain: 'mega.nz', url: 'https://mega.nz/', desc: '免费20G海外云盘。', tags: ['云盘'], featured: false, color: '#D9272E' },
+                { id: cryptoId(), name: 'Mirrorz', domain: 'mirrorz.org', url: 'https://mirrorz.org/', desc: '国内综合镜像源。', tags: ['资源', '代理'], featured: false, color: '#2563EB' },
+                { id: cryptoId(), name: 'MockAddress', domain: 'mockaddress.com', url: 'https://mockaddress.com/', desc: '美国免税州地址在线生成器。', tags: ['工具'], featured: false, color: '#0F766E' },
+                { id: cryptoId(), name: 'NodeSeek', domain: 'nodeseek.com', url: 'https://www.nodeseek.com/', desc: '以技术、服务器和网络资源为主的中文论坛。', tags: ['社交'], featured: false, color: '#3B82F6' },
+                { id: cryptoId(), name: 'OneFour', domain: '14.cx', url: 'https://14.cx/', desc: 'WHOIS查询。', tags: ['工具', '域名'], featured: false, color: '#2563EB' },
+                { id: cryptoId(), name: 'OneDrive', domain: 'onedrive.live.com', url: 'https://onedrive.live.com/', desc: '免费5G海外云盘。', tags: ['云盘'], featured: false, color: '#0364B8' },
+                { id: cryptoId(), name: 'Sukka', domain: 'ip.skk.moe', url: 'https://ip.skk.moe/', desc: 'IP 相关工具。', tags: ['工具'], featured: false, color: '#2563EB' },
+                { id: cryptoId(), name: '神奇海螺实验室', domain: 'lab.magiconch.com', url: 'https://lab.magiconch.com/', desc: '有趣的小工具、小游戏和实验项目集合。', tags: ['工具'], featured: false, color: '#F59E0B' },
+                { id: cryptoId(), name: 'Steamora', domain: 'steamora.net', url: 'https://steamora.net/', desc: '(注意病毒)盗版steam资源。', tags: ['资源', '羊毛'], featured: false, color: '#1B2838' },
+                { id: cryptoId(), name: 'TMail', domain: 'tmail.eu.cc', url: 'https://tmail.eu.cc/login', desc: '临时邮箱。', tags: ['邮箱'], featured: false, color: '#38BDF8' },
+                { id: cryptoId(), name: 'Tuta', domain: 'tutanota.com', url: 'https://tutanota.com/', desc: 'Tuta邮箱服务。', tags: ['邮箱'], featured: false, color: '#840010' },
+                { id: cryptoId(), name: 'Tweb', domain: 'tweb.2x.nz', url: 'https://tweb.2x.nz', desc: '直连Tg网页版。', tags: ['社交', '代理'], featured: false, color: '#229ED9' },
+                { id: cryptoId(), name: 'Dpdns.org', domain: 'dash.domain.digitalplat.org', url: 'https://dash.domain.digitalplat.org', desc: '免费二级域名服务。', tags: ['域名', '羊毛'], featured: false, color: '#10B981' },
+                { id: cryptoId(), name: 'VirusTotal', domain: 'virustotal.com', url: 'https://www.virustotal.com/', desc: '在线病毒检测。', tags: ['工具'], featured: false, color: '#394EFF' },
+                { id: cryptoId(), name: 'VPSKnow', domain: 'vpsknow.com', url: 'https://vpsknow.com/vps-tools', desc: 'VPS工具与评测合集。', tags: ['资源'], featured: false, color: '#6366F1' },
+                { id: cryptoId(), name: '一个朋友', domain: 'ygpy.net', url: 'https://ygpy.net/', desc: '免费机场合集。', tags: ['资源', '代理', '羊毛'], featured: false, color: '#EC4899' },
+                { id: cryptoId(), name: 'Z.org', domain: 'z.org', url: 'https://z.org/', desc: '短域名邮箱。', tags: ['邮箱', '社交'], featured: false, color: '#111827' }
             ];
 
             const currentServerSites = buildServerSiteSnapshots(defaultSites);
@@ -1963,7 +2381,6 @@
             const backgroundClearBtn = document.getElementById('backgroundClearBtn');
             const backgroundUrlInput = document.getElementById('backgroundUrl');
             const backgroundApplyUrlBtn = document.getElementById('backgroundApplyUrlBtn');
-            const backgroundPreview = document.getElementById('backgroundPreview');
             const fetchAllIconsBtn = document.getElementById('fetchAllIconsBtn');
             const resetSettingsBtn = document.getElementById('resetSettingsBtn');
             const exportBackupBtn = document.getElementById('exportBackupBtn');
@@ -1972,14 +2389,16 @@
             const backupImportInput = document.getElementById('backupImportInput');
             const settingsStatus = document.getElementById('settingsStatus');
             const toastStack = document.getElementById('toastStack');
+            const iconWarmupHint = document.getElementById('iconWarmupHint');
+            const iconWarmupBtn = document.getElementById('iconWarmupBtn');
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
             const particleCanvas = document.getElementById('particleCanvas');
             const pCtx = particleCanvas.getContext('2d');
             const hexCanvas = document.getElementById('hexCanvas');
             const hCtx = hexCanvas.getContext('2d');
 
-            init();
-
             function init() {
+                applyTheme(loadThemePreference());
                 applyLayoutSettings();
                 applyBackgroundSettings();
                 renderEngines();
@@ -1990,14 +2409,14 @@
                 renderCards();
                 renderManager();
                 bindEvents();
-                runFirstLaunchIconWarmup();
+                syncIconWarmupHintVisibility();
                 resizeParticleCanvas();
                 resizeHexCanvas();
                 particleLoop();
                 hexLoop();
                 lucide.createIcons();
-                console.log('%cLucent Hub %c已就绪', 'font-family: "Space Grotesk", sans-serif; font-size: 16px; font-weight: 700; color: #B4C6E7;', 'font-family: "DM Sans", sans-serif; font-size: 12px; color: #6C8EE0;');
-                console.log('%c按 / 聚焦搜索框，Enter 搜索或打开网址，Esc 退出。', 'font-family: "JetBrains Mono", monospace; font-size: 11px; color: rgba(255,255,255,0.45);');
+                console.log('%c站点仓 %c已就绪', 'font-family: "Space Grotesk", sans-serif; font-size: 16px; font-weight: 700; color: #1D4ED8;', 'font-family: "DM Sans", sans-serif; font-size: 12px; color: #2563EB;');
+                console.log('%c按 / 聚焦搜索框，Enter 搜索或打开网址，Esc 退出。', 'font-family: "JetBrains Mono", monospace; font-size: 11px; color: rgba(100,116,139,0.75);');
             }
 
             function cryptoId() {
@@ -2020,13 +2439,17 @@
                     const raw = localStorage.getItem(STORAGE_KEY);
                     if (!raw) return fallback;
                     const parsed = JSON.parse(raw);
+                    const storedVersion = Number(parsed.version || 0);
+                    const needsSiteOrderMigration = storedVersion < STATE_VERSION;
                     const settings = normalizeSettings(parsed.settings);
                     const previousServerSites = normalizeServerSiteSnapshots(parsed.serverSites);
                     const baselineSites = previousServerSites.length ? previousServerSites : currentServerSites;
                     const storedSites = Array.isArray(parsed.sites) && parsed.sites.length ? parsed.sites.map(normalizeSite) : fallback.sites;
                     const sitesWithSources = attachDefaultSourceKeys(storedSites, baselineSites);
+                    const repairedSites = repairLegacySiteGroupAssignments(sitesWithSources, currentServerSites);
                     const shouldSyncSites = settings.autoUpdateSites && haveServerSitesChanged(baselineSites, currentServerSites);
-                    const sites = shouldSyncSites ? mergeServerSiteChanges(sitesWithSources, baselineSites, currentServerSites) : sitesWithSources;
+                    const mergedSites = shouldSyncSites ? mergeServerSiteChanges(repairedSites.sites, baselineSites, currentServerSites) : repairedSites.sites;
+                    const sites = needsSiteOrderMigration ? sortSitesWithFeaturedFirst(mergedSites) : mergedSites;
                     const engines = normalizeEngines(parsed.engines);
                     const selectedEngine = engines.some(engine => engine.id === parsed.selectedEngine) ? parsed.selectedEngine : 'bing';
                     const nextState = {
@@ -2037,7 +2460,7 @@
                         serverSites: cloneServerSiteSnapshots(shouldSyncSites || !previousServerSites.length ? currentServerSites : previousServerSites),
                         settings
                     };
-                    if (!previousServerSites.length || shouldSyncSites) {
+                    if (!previousServerSites.length || shouldSyncSites || repairedSites.changed || needsSiteOrderMigration) {
                         persistStateData(nextState);
                     }
                     return nextState;
@@ -2051,8 +2474,43 @@
                 persistStateData(state);
             }
 
+            function loadThemePreference() {
+                const saved = localStorage.getItem(THEME_KEY);
+                return saved === 'dark' ? 'dark' : 'light';
+            }
+
+            function saveThemePreference(theme) {
+                localStorage.setItem(THEME_KEY, theme === 'dark' ? 'dark' : 'light');
+            }
+
+            function applyTheme(theme) {
+                const nextTheme = theme === 'dark' ? 'dark' : 'light';
+                document.body.classList.toggle('light-theme', nextTheme === 'light');
+                document.body.classList.toggle('dark-theme', nextTheme === 'dark');
+                if (themeToggleBtn) {
+                    themeToggleBtn.title = nextTheme === 'light' ? '切换到深色模式' : '切换到浅色模式';
+                    themeToggleBtn.setAttribute('aria-label', nextTheme === 'light' ? '切换到深色模式' : '切换到浅色模式');
+                    themeToggleBtn.innerHTML = nextTheme === 'light'
+                        ? '<i data-lucide="moon-star" style="width:18px;height:18px;"></i>'
+                        : '<i data-lucide="sun-medium" style="width:18px;height:18px;"></i>';
+                }
+                document.documentElement.style.setProperty('--theme-mode', nextTheme);
+                saveThemePreference(nextTheme);
+            }
+
+            function toggleTheme() {
+                applyTheme(document.body.classList.contains('light-theme') ? 'dark' : 'light');
+                renderGroups();
+                renderCards();
+                renderManager();
+                renderGroupManager();
+                renderEngines();
+                lucide.createIcons();
+            }
+
             function persistStateData(data) {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    version: STATE_VERSION,
                     sites: data.sites,
                     engines: data.engines,
                     selectedEngine: data.selectedEngine,
@@ -2067,7 +2525,7 @@
             }
 
             function cloneDefaultSites() {
-                return currentServerSites.map(site => createLocalSiteFromServer(site));
+                return sortSitesWithFeaturedFirst(currentServerSites.map(site => createLocalSiteFromServer(site)));
             }
 
             function normalizeSite(site) {
@@ -2247,6 +2705,67 @@
                 return String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
             }
 
+            function normalizeLegacyGroupKey(value) {
+                return String(value || '')
+                    .trim()
+                    .replace(/^#+/, '')
+                    .replace(/[。．.!！?？、,，\s]+/g, '')
+                    .toLowerCase();
+            }
+
+            function isRemovedLegacyGroup(value) {
+                return REMOVED_LEGACY_GROUP_KEYS.has(normalizeLegacyGroupKey(value));
+            }
+
+            function compareSiteNames(left, right) {
+                const leftName = String(left && left.name || '').trim();
+                const rightName = String(right && right.name || '').trim();
+                const byName = siteNameCollator.compare(leftName, rightName);
+                if (byName) return byName;
+                const byDomain = siteNameCollator.compare(String(left && left.domain || ''), String(right && right.domain || ''));
+                if (byDomain) return byDomain;
+                return siteNameCollator.compare(String(left && left.url || ''), String(right && right.url || ''));
+            }
+
+            function sortSitesWithFeaturedFirst(sites) {
+                const featuredSites = [];
+                const regularSites = [];
+                (Array.isArray(sites) ? sites : []).forEach(site => {
+                    if (!site) return;
+                    if (site.featured) featuredSites.push(site);
+                    else regularSites.push(site);
+                });
+                regularSites.sort(compareSiteNames);
+                return [...featuredSites, ...regularSites];
+            }
+
+            function repairLegacySiteGroupAssignments(sites, serverSites) {
+                const serverByKey = mapServerSitesByKey(serverSites);
+                let changed = false;
+                const repairedSites = (Array.isArray(sites) ? sites : []).map(site => {
+                    const normalizedSite = normalizeSite(site || {});
+                    const sourceKey = normalizedSite.sourceKey || getSiteIdentityKey(normalizedSite);
+                    const matchedServerSite = sourceKey ? serverByKey.get(sourceKey) : null;
+                    const rawGroups = [
+                        ...(Array.isArray(site && site.tags) ? site.tags : []),
+                        site && site.group
+                    ].filter(value => String(value || '').trim());
+                    const hasOnlyRemovedLegacyGroups = rawGroups.length > 0 && rawGroups.every(isRemovedLegacyGroup);
+                    const hasFallbackOnlyTag = normalizedSite.tags.length === 1 && normalizedSite.tags[0] === '未分组';
+                    if (!matchedServerSite || (!hasOnlyRemovedLegacyGroups && !hasFallbackOnlyTag)) {
+                        return normalizedSite;
+                    }
+                    changed = true;
+                    return normalizeSite({
+                        ...normalizedSite,
+                        sourceKey: normalizedSite.sourceKey || matchedServerSite.key,
+                        tags: matchedServerSite.tags,
+                        group: matchedServerSite.group
+                    });
+                });
+                return { sites: repairedSites, changed };
+            }
+
             function normalizeEngines(engines) {
                 const storedEngines = Array.isArray(engines) ? engines : [];
                 const builtins = cloneDefaultEngines().map(engine => {
@@ -2313,6 +2832,8 @@
                 const rawTags = Array.isArray(value) ? value : String(value || '').split(/[\s,，、/|]+/);
                 const tags = rawTags
                     .map(tag => String(tag).trim().replace(/^#+/, ''))
+                    .map(tag => groupAliasMap[tag] || tag)
+                    .filter(tag => !isRemovedLegacyGroup(tag))
                     .filter(tag => tag !== '全部' && tag !== '常用')
                     .filter(Boolean);
                 return [...new Set(tags)].length ? [...new Set(tags)] : ['未分组'];
@@ -2324,17 +2845,25 @@
                     .replace(/^#+/, '')
                     .split(/[\s,，、/|]+/)[0]
                     .trim();
-                return isManagedGroup(name) ? name : '';
+                const mapped = groupAliasMap[name] || name;
+                if (isRemovedLegacyGroup(mapped)) return '';
+                return isManagedGroup(mapped) ? mapped : '';
             }
 
             function buildGroupOrder(sites) {
-                return [...new Set(sites.flatMap(site => normalizeTags(site.tags || site.group || '未分组')))];
+                const derived = [...new Set(sites.flatMap(site => normalizeTags(site.tags || site.group || '未分组')))];
+                return [
+                    ...preferredGroupOrder.filter(group => derived.includes(group)),
+                    ...derived.filter(group => !preferredGroupOrder.includes(group))
+                ];
             }
 
             function normalizeGroupOrder(order, sites) {
                 const existing = Array.isArray(order) ? order.map(normalizeGroupName).filter(Boolean) : [];
                 const derived = buildGroupOrder(sites);
-                return [...new Set([...existing, ...derived])];
+                const preferred = preferredGroupOrder.filter(group => existing.includes(group) || derived.includes(group));
+                const extras = [...new Set([...existing, ...derived])].filter(group => !preferredGroupOrder.includes(group));
+                return [...new Set([...preferred, ...extras])];
             }
 
             function ensureGroups(tags) {
@@ -2644,26 +3173,10 @@
                 state.settings.background = background;
                 document.documentElement.style.setProperty('--custom-background-image', background.type === 'image' && background.value ? `url("${escapeCssUrl(background.value)}")` : 'none');
                 document.body.classList.toggle('has-custom-background', background.type === 'image' && Boolean(background.value));
-                renderBackgroundPreview();
             }
 
             function escapeCssUrl(value) {
                 return String(value || '').replace(/"/g, '\\"');
-            }
-
-            function renderBackgroundPreview() {
-                if (!backgroundPreview) return;
-                const background = normalizeBackgroundSettings(state.settings.background);
-                if (background.type === 'image' && background.value) {
-                    backgroundPreview.classList.add('has-image');
-                    backgroundPreview.style.backgroundImage = `url("${escapeCssUrl(background.value)}")`;
-                    backgroundPreview.textContent = background.value.startsWith('data:image/') ? '本地图片已设置' : background.value;
-                } else {
-                    backgroundPreview.classList.remove('has-image');
-                    backgroundPreview.style.backgroundImage = 'none';
-                    backgroundPreview.textContent = '未设置背景';
-                }
-                if (backgroundUrlInput) backgroundUrlInput.value = background.type === 'image' ? background.value : '';
             }
 
             function renderSettingsPanel() {
@@ -2671,7 +3184,6 @@
                 cardsPerRowInput.value = String(state.settings.cardsPerRow);
                 cardsMaxWidthInput.value = String(state.settings.cardsMaxWidth);
                 if (backgroundUrlInput) backgroundUrlInput.value = state.settings.background?.type === 'image' ? state.settings.background.value : '';
-                renderBackgroundPreview();
             }
 
             function setSettingsStatus(message, isError = false) {
@@ -2803,6 +3315,8 @@
 
             async function fetchAllSiteIcons() {
                 fetchAllIconsBtn.disabled = true;
+                if (iconWarmupBtn) iconWarmupBtn.disabled = true;
+                const toast = createToast('获取图标', '正在获取全部网站图标');
                 let saved = 0;
                 let failed = 0;
                 try {
@@ -2816,6 +3330,7 @@
                         } else {
                             failed += 1;
                         }
+                        updateToastProgress(toast, (index + 1) / state.sites.length, `${index + 1} / ${state.sites.length}`);
                     }
                     saveState();
                     renderCards();
@@ -2823,6 +3338,13 @@
                     setSettingsStatus(`图标获取完成：保存 ${saved} 个，失败 ${failed} 个。`, failed > 0);
                 } finally {
                     fetchAllIconsBtn.disabled = false;
+                    if (iconWarmupBtn) iconWarmupBtn.disabled = false;
+                    if (toast) {
+                        updateToast(toast, 1, '图标获取完成');
+                        window.setTimeout(() => removeToast(toast), 2200);
+                    }
+                    localStorage.setItem(FIRST_ICON_WARMUP_KEY, '1');
+                    syncIconWarmupHintVisibility();
                 }
             }
 
@@ -2867,7 +3389,7 @@
 
             function exportBackup() {
                 const backup = {
-                    app: 'Lucent Hub',
+                    app: '站点仓',
                     version: 1,
                     exportedAt: new Date().toISOString(),
                     state: createBackupState()
@@ -2893,6 +3415,11 @@
                     serverSites: state.serverSites,
                     settings: state.settings
                 };
+            }
+
+            function syncIconWarmupHintVisibility() {
+                if (!iconWarmupHint) return;
+                iconWarmupHint.hidden = Boolean(localStorage.getItem(FIRST_ICON_WARMUP_KEY));
             }
 
             function runFirstLaunchIconWarmup() {
@@ -3077,7 +3604,30 @@
                 return state.sites.find(site => site.id === selectedSiteId) || null;
             }
 
+            function needsProxyBadge(site) {
+                const name = normalizeSiteKey(site && site.name);
+                const domain = normalizeSiteKey(site && site.domain);
+                const url = normalizeSiteKey(site && site.url);
+                return [
+                    { name: 'bluesky', domains: ['bsky.app'] },
+                    { name: 'github', domains: ['github.com'] },
+                    { name: 'gmail', domains: ['google.com', 'mail.google.com'], urlParts: ['/gmail'] },
+                    { name: 'nodeseek', domains: ['nodeseek.com'] },
+                    { name: 'iwara', domains: ['iwara.tv'] },
+                    { name: 'mega', domains: ['mega.nz'] },
+                    { name: '一个朋友', domains: ['ygpy.net'] }
+                ].some(rule => {
+                    if (name === rule.name) return true;
+                    if ((rule.domains || []).some(item => domain === item || domain.includes(item) || url.includes(item))) return true;
+                    if ((rule.urlParts || []).some(part => url.includes(part))) return true;
+                    return false;
+                });
+            }
+
             function renderCards() {
+                const searchQuery = searchInput.value.trim();
+                const suppressCardAnimation = Boolean(searchQuery);
+                cardsGrid.classList.toggle('searching', suppressCardAnimation);
                 const filtered = getFilteredSites();
                 if (!filtered.length && !isEditMode) {
                     cardsGrid.innerHTML = `
@@ -3197,6 +3747,7 @@
                     'site-card',
                     site.featured ? 'featured' : '',
                     site.size === 'wide' ? 'size-wide' : '',
+                    needsProxyBadge(site) ? 'proxy-needed' : '',
                     site.id === selectedSiteId ? 'selected' : '',
                     site.id === draggingSiteId ? 'dragging' : ''
                 ].filter(Boolean).join(' ');
@@ -3681,6 +4232,7 @@
                     }
                 }, { passive: true });
 
+                if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
                 manageBtn.addEventListener('click', () => toggleEditMode());
                 settingsBtn.addEventListener('click', () => openDrawer('settings'));
                 closeDrawerBtn.addEventListener('click', closeDrawer);
@@ -3760,6 +4312,7 @@
                 if (backgroundApplyUrlBtn) backgroundApplyUrlBtn.addEventListener('click', handleBackgroundUrlApply);
                 if (backgroundClearBtn) backgroundClearBtn.addEventListener('click', handleBackgroundClear);
                 fetchAllIconsBtn.addEventListener('click', fetchAllSiteIcons);
+                if (iconWarmupBtn) iconWarmupBtn.addEventListener('click', fetchAllSiteIcons);
                 resetSettingsBtn.addEventListener('click', resetSettings);
                 exportBackupBtn.addEventListener('click', exportBackup);
                 importBackupBtn.addEventListener('click', () => backupImportInput.click());
@@ -3989,6 +4542,7 @@
                 renderCards();
                 renderManager();
                 renderGroupManager();
+                syncIconWarmupHintVisibility();
             }
 
             function renderGroupSiteList(group) {
@@ -4408,14 +4962,21 @@
 
             function drawParticles() {
                 pCtx.clearRect(0, 0, particleCanvasW, particleCanvasH);
+                const lightTheme = document.body.classList.contains('light-theme');
                 for (const p of particles) {
                     const alpha = p.life * 0.8;
                     const hue = p.hue || 225;
                     pCtx.beginPath();
                     pCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-                    pCtx.fillStyle = `hsla(${hue}, 70%, 70%, ${alpha})`;
-                    pCtx.shadowColor = `hsla(${hue}, 80%, 65%, ${alpha * 0.7})`;
-                    pCtx.shadowBlur = p.size * p.life * 4;
+                    if (lightTheme) {
+                        pCtx.fillStyle = `hsla(${hue}, 65%, 52%, ${alpha * 0.42})`;
+                        pCtx.shadowColor = `hsla(${hue}, 70%, 56%, ${alpha * 0.18})`;
+                        pCtx.shadowBlur = p.size * p.life * 2;
+                    } else {
+                        pCtx.fillStyle = `hsla(${hue}, 70%, 70%, ${alpha})`;
+                        pCtx.shadowColor = `hsla(${hue}, 80%, 65%, ${alpha * 0.7})`;
+                        pCtx.shadowBlur = p.size * p.life * 4;
+                    }
                     pCtx.fill();
                     pCtx.shadowBlur = 0;
                 }
@@ -4438,7 +4999,7 @@
 
             function drawHexGrid(offsetX, offsetY) {
                 hCtx.clearRect(0, 0, hexW, hexH);
-                hCtx.strokeStyle = 'rgba(255,255,255,0.025)';
+                hCtx.strokeStyle = document.body.classList.contains('light-theme') ? 'rgba(37,99,235,0.055)' : 'rgba(255,255,255,0.025)';
                 hCtx.lineWidth = 0.6;
                 const cols = Math.ceil(hexW / hexColWidth) + 2;
                 const rows = Math.ceil(hexH / hexRowHeight) + 2;
@@ -4471,6 +5032,8 @@
                 drawHexGrid(parallaxX, parallaxY);
                 requestAnimationFrame(hexLoop);
             }
+
+            init();
         })();
     </script>
 </body>
